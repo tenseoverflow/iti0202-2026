@@ -73,6 +73,10 @@ public class Introduction {
         int lastCharCount = 0;
         int triples = 0;
 
+        if (word.length() <= 1) {
+            return triples;
+        }
+
         for (int i = 1; i < word.length(); i++) {
             if (lastCharCount == 2 && lastChar != word.charAt(i)) {
                 triples++;
@@ -174,6 +178,10 @@ public class Introduction {
      * @return sum of three vectors if vectors were valid, otherwise null
      */
     public int[] addThreeVectors(int[] v1, int[] v2, int[] v3) {
+        if (v1.length != v2.length && v2.length != v3.length && v1.length != v3.length) {
+            return null;
+        }
+
         int size = v1.length;
         int[] result = new int[size];
 
