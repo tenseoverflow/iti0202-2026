@@ -176,8 +176,8 @@ public class PasswordValidator {
         for (int i = 0; i < (newPassword.length() - halfLength + 1); i++) {
             String newPasswordHalf = newPassword.substring(i, i + halfLength).toLowerCase();
 
-            if (oldPassword.toLowerCase().contains(newPasswordHalf) ||
-                    reversedOldPassword.toLowerCase().contains(newPasswordHalf)) {
+            if (oldPassword.toLowerCase().contains(newPasswordHalf)
+                    || reversedOldPassword.toLowerCase().contains(newPasswordHalf)) {
                 return false;
             }
         }
