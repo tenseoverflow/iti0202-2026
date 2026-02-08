@@ -176,7 +176,8 @@ public class PasswordValidator {
         for (int i = 0; i < (newPassword.length() - halfLength + 1); i++) {
             String newPasswordHalf = newPassword.substring(i, i + halfLength).toLowerCase();
 
-            if (oldPassword.toLowerCase().contains(newPasswordHalf) || reversedOldPassword.toLowerCase().contains(newPasswordHalf)) {
+            if (oldPassword.toLowerCase().contains(newPasswordHalf) ||
+                    reversedOldPassword.toLowerCase().contains(newPasswordHalf)) {
                 return false;
             }
         }
@@ -275,6 +276,9 @@ public class PasswordValidator {
      * @return true if the password is valid, false otherwise
      */
     public boolean isPasswordValid(String newPassword, String oldPassword, String name, String birthDate) {
-        return isCorrectLength(newPassword) && includesUppercase(newPassword) && includesLowercase(newPassword) && includesSpecial(newPassword) && includesNumber(newPassword) && isDifferentFromOldPassword(oldPassword, newPassword) && !isNameInPassword(newPassword, name) && !isBirthdayInPassword(newPassword, birthDate);
+        return isCorrectLength(newPassword) && includesUppercase(newPassword) && includesLowercase(newPassword) &&
+                includesSpecial(newPassword) && includesNumber(newPassword) &&
+                isDifferentFromOldPassword(oldPassword, newPassword) && !isNameInPassword(newPassword, name) &&
+                !isBirthdayInPassword(newPassword, birthDate);
     }
 }
