@@ -220,17 +220,17 @@ public class Introduction {
             return null;
         }
 
-        if (v1.length != v2.length && v2.length != v3.length && v1.length != v3.length) {
+        if (v1.length == v2.length && v2.length == v3.length) {
+            int size = v1.length;
+            int[] result = new int[size];
+
+            for (int i = 0; i < size; i++) {
+                result[i] = v1[i] + v2[i] + v3[i];
+            }
+
+            return result;
+        } else {
             return null;
         }
-
-        int size = v1.length;
-        int[] result = new int[size];
-
-        for (int i = 0; i < size; i++) {
-            result[i] = v1[i] + v2[i] + v3[i];
-        }
-
-        return result;
     }
 }
