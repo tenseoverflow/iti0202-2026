@@ -108,7 +108,11 @@ public class PasswordValidator {
      */
     public boolean includesLowercase(String password) {
         char[] chars = password.toCharArray();
-        for (char i : chars) if (Character.isLowerCase(i)) return true;
+        for (char i : chars) {
+            if (Character.isLowerCase(i)) {
+                return true;
+            }
+        }
         return false;
     }
 
