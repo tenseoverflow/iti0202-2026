@@ -73,7 +73,7 @@ public class Introduction {
         int lastCharCount = 0;
         int triples = 0;
 
-        if (word.length() <= 1) {
+        if (word.length() <= 2) {
             return triples;
         }
 
@@ -179,6 +179,10 @@ public class Introduction {
      */
     public int[] addThreeVectors(int[] v1, int[] v2, int[] v3) {
         if (v1.length != v2.length && v2.length != v3.length && v1.length != v3.length) {
+            return null;
+        }
+
+        if (v1 == null || v2 == null || v3 == null) {
             return null;
         }
 
