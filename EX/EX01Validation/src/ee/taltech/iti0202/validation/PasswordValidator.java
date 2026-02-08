@@ -276,9 +276,9 @@ public class PasswordValidator {
      * @return true if the password is valid, false otherwise
      */
     public boolean isPasswordValid(String newPassword, String oldPassword, String name, String birthDate) {
-        return isCorrectLength(newPassword) && includesUppercase(newPassword) && includesLowercase(newPassword) &&
-                includesSpecial(newPassword) && includesNumber(newPassword) &&
-                isDifferentFromOldPassword(oldPassword, newPassword) && !isNameInPassword(newPassword, name) &&
-                !isBirthdayInPassword(newPassword, birthDate);
+        return isCorrectLength(newPassword) && includesUppercase(newPassword) && includesLowercase(newPassword)
+                && includesSpecial(newPassword) && includesNumber(newPassword)
+                && isDifferentFromOldPassword(oldPassword, newPassword) && !isNameInPassword(newPassword, name)
+                && !isBirthdayInPassword(newPassword, birthDate);
     }
 }
