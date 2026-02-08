@@ -6,6 +6,40 @@ public class Introduction {
 
 
     /**
+     * Run tests.
+     *
+     * @param args Arguments from command line.
+     */
+    public static void main(String[] args) {
+        Introduction introduction = new Introduction();
+        System.out.println(introduction.howIsOutcome(3, 6)); // "bad"
+        System.out.println(introduction.howIsOutcome(6, 7));
+
+        int[] array = {9, 0, 24, -6, 3};
+        System.out.println(Arrays.toString(introduction.findEvenNumbersArray(array))); // [0, 24, -6]
+
+        System.out.println(introduction.countTripleChars("aaabbbabbb"));  // 3
+        System.out.println(introduction.countTripleChars("aaa"));  // 1
+        System.out.println(introduction.countTripleChars("aaaa"));  // 0
+        System.out.println(introduction.countTripleChars("aaaabbbabbbcCc"));  // 2
+
+
+        System.out.println(introduction.generateCollatzSequence(5)); // 6 -> [5, 16, 8, 4, 2, 1]
+        System.out.println(introduction.generateCollatzSequence(20)); // 8 -> [20, 10, 5, 16, 8, 4, 2, 1]
+        System.out.println(
+                introduction.generateCollatzSequence(17)); // 13 -> [17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1]
+
+        System.out.println(introduction.gcd(54, 24)); // 6
+        System.out.println(introduction.gcd(-54, 24)); // 6
+        System.out.println(introduction.gcd(0, 5)); // null
+        System.out.println(introduction.gcd(null, 7)); // null
+
+        System.out.println(Arrays.toString(
+                introduction.addThreeVectors(new int[]{1, 2, 3}, new int[]{4, 5, 6}, new int[]{7, 8, 9})
+        )); // [12, 15, 18]
+    }
+
+    /**
      * Method gets two numbers as parameters.
      * Method must answer if the given pair gives bad, normal or good outcome.
      * Outcome is "bad" if any of values is less than 5.
@@ -69,7 +103,7 @@ public class Introduction {
      * @return The number of triples
      */
     public int countTripleChars(String word) {
-        if (word == null) {
+        if (word == null || word.isEmpty()) {
             return 0;
         }
 
@@ -182,7 +216,7 @@ public class Introduction {
      * @return sum of three vectors if vectors were valid, otherwise null
      */
     public int[] addThreeVectors(int[] v1, int[] v2, int[] v3) {
-        if (v1 == null || v2== null || v3== null) {
+        if (v1 == null || v2 == null || v3 == null) {
             return null;
         }
 
@@ -198,39 +232,5 @@ public class Introduction {
         }
 
         return result;
-    }
-
-    /**
-     * Run tests.
-     *
-     * @param args Arguments from command line.
-     */
-    public static void main(String[] args) {
-        Introduction introduction = new Introduction();
-        System.out.println(introduction.howIsOutcome(3, 6)); // "bad"
-        System.out.println(introduction.howIsOutcome(6, 7));
-
-        int[] array = {9, 0, 24, -6, 3};
-        System.out.println(Arrays.toString(introduction.findEvenNumbersArray(array))); // [0, 24, -6]
-
-        System.out.println(introduction.countTripleChars("aaabbbabbb"));  // 3
-        System.out.println(introduction.countTripleChars("aaa"));  // 1
-        System.out.println(introduction.countTripleChars("aaaa"));  // 0
-        System.out.println(introduction.countTripleChars("aaaabbbabbbcCc"));  // 2
-
-
-        System.out.println(introduction.generateCollatzSequence(5)); // 6 -> [5, 16, 8, 4, 2, 1]
-        System.out.println(introduction.generateCollatzSequence(20)); // 8 -> [20, 10, 5, 16, 8, 4, 2, 1]
-        System.out.println(
-                introduction.generateCollatzSequence(17)); // 13 -> [17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1]
-
-        System.out.println(introduction.gcd(54, 24)); // 6
-        System.out.println(introduction.gcd(-54, 24)); // 6
-        System.out.println(introduction.gcd(0, 5)); // null
-        System.out.println(introduction.gcd(null, 7)); // null
-
-        System.out.println(Arrays.toString(
-                introduction.addThreeVectors(new int[]{1, 2, 3}, new int[]{4, 5, 6}, new int[]{7, 8, 9})
-        )); // [12, 15, 18]
     }
 }
