@@ -1,10 +1,11 @@
 package ee.taltech.iti0202.validation;
 
+@SuppressWarnings("StringConcatenationInLoop")
 public class PasswordValidator {
 
     // Below here are test cases.
     // Java program entry point - Your code executes from here
-    public static void main(String[] args) {
+    static void main(String[] args) {
         // Make class into usable object, otherwise we can't access what we wrote
         PasswordValidator validator = new PasswordValidator();
 
@@ -70,6 +71,9 @@ public class PasswordValidator {
                 "12.04.2003")); // false
     }
 
+    public static final int MAX_PASS_LEN = 64;
+    public static final int MIN_PASS_LEN = 8;
+
     /**
      * Check if the password's length is within the valid range.
      * <p>
@@ -79,7 +83,7 @@ public class PasswordValidator {
      * @return true, if password's length is within the valid range, false otherwise
      */
     public boolean isCorrectLength(String password) {
-        return false;
+        return password.length() >= MIN_PASS_LEN && password.length() <= MAX_PASS_LEN;
     }
 
     /**
@@ -89,6 +93,10 @@ public class PasswordValidator {
      * @return true, if the password contains at least one uppercase letter, false otherwise
      */
     public boolean includesUppercase(String password) {
+        char[] chars = password.toCharArray();
+        for (char i : chars) {
+            if (Character.isUpperCase(i)) return true;
+        }
         return false;
     }
 
@@ -99,6 +107,8 @@ public class PasswordValidator {
      * @return true, if the password contains at least one lowercase letter, false otherwise
      */
     public boolean includesLowercase(String password) {
+        char[] chars = password.toCharArray();
+        for (char i : chars) if (Character.isLowerCase(i)) return true;
         return false;
     }
 
@@ -110,6 +120,12 @@ public class PasswordValidator {
      * @return true, if the password contains at least one special character, false otherwise
      */
     public boolean includesSpecial(String password) {
+        char[] chars = password.toCharArray();
+
+        for (char i : chars) {
+            if (!Character.isLetter(i) && !Character.isDigit(i)) return true;
+        }
+
         return false;
     }
 
@@ -120,6 +136,12 @@ public class PasswordValidator {
      * @return true, if the password contains at least one numeric digit, false otherwise
      */
     public boolean includesNumber(String password) {
+        char[] chars = password.toCharArray();
+
+        for (char i : chars) {
+            if (Character.isDigit(i)) return true;
+        }
+
         return false;
     }
 
@@ -140,7 +162,22 @@ public class PasswordValidator {
      * @return true, if the new password is different enough, False otherwise
      */
     public boolean isDifferentFromOldPassword(String oldPassword, String newPassword) {
-        return false;
+        int halfLength = (int) Math.ceil((double) newPassword.length() / 2);
+
+        String reversedOldPassword = "";
+        for (int i = 0; i < oldPassword.length(); i++) {
+            reversedOldPassword = oldPassword.charAt(i) + reversedOldPassword;
+        }
+
+        for (int i = 0; i < (newPassword.length() - halfLength + 1); i++) {
+            String newPasswordHalf = newPassword.substring(i, i + halfLength).toLowerCase();
+
+            if (oldPassword.toLowerCase().contains(newPasswordHalf) || reversedOldPassword.toLowerCase().contains(newPasswordHalf)) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     /**
@@ -157,6 +194,20 @@ public class PasswordValidator {
      * @return true, if the name is present in the password, false otherwise
      */
     public boolean isNameInPassword(String password, String name) {
+        String replacedName = name.replace('-', ' ');
+        String[] splittedName = replacedName.toLowerCase().split(" ");
+
+        for (String i : splittedName) {
+            String reverseI = "";
+            for (char y = 0; y < i.length(); y++) {
+                reverseI = i.charAt(y) + reverseI;
+            }
+
+            if (password.toLowerCase().contains(i) || password.toLowerCase().contains(reverseI)) {
+                return true;
+            }
+        }
+
         return false;
     }
 
@@ -181,7 +232,22 @@ public class PasswordValidator {
      * @return true, if the birthday is present in the password, false otherwise
      */
     public boolean isBirthdayInPassword(String password, String birthDate) {
-        return false;
+        String[] date = birthDate.split("\\.");
+
+        for (String i : date) {
+            if (password.contains(i)) {
+                return true;
+            }
+        }
+
+        String reversedYear = "";
+        for (char y = 0; y < date[2].length(); y++) {
+            reversedYear = date[2].charAt(y) + reversedYear;
+        }
+
+        String lastYearDigit = date[2].substring(2);
+
+        return password.contains(reversedYear) || password.contains(lastYearDigit);
     }
 
     /**
@@ -205,6 +271,6 @@ public class PasswordValidator {
      * @return true if the password is valid, false otherwise
      */
     public boolean isPasswordValid(String newPassword, String oldPassword, String name, String birthDate) {
-        return false;
+        return isCorrectLength(newPassword) && includesUppercase(newPassword) && includesLowercase(newPassword) && includesSpecial(newPassword) && includesNumber(newPassword) && isDifferentFromOldPassword(oldPassword, newPassword) && !isNameInPassword(newPassword, name) && !isBirthdayInPassword(newPassword, birthDate);
     }
 }
