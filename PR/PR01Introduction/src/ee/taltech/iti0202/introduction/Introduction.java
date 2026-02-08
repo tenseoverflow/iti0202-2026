@@ -1,5 +1,7 @@
 package ee.taltech.iti0202.introduction;
 
+import org.jetbrains.annotations.NotNull;
+
 import java.util.Arrays;
 
 public class Introduction {
@@ -37,7 +39,7 @@ public class Introduction {
      * @param numbers given array that contains numbers.
      * @return array of even numbers.
      */
-    public int[] findEvenNumbersArray(int[] numbers) {
+    public int[] findEvenNumbersArray(int @NotNull [] numbers) {
         int[] temp = new int[numbers.length];
         int lengthy = 0;
         for (int i = 0; i < numbers.length; i++) {
@@ -68,9 +70,31 @@ public class Introduction {
      * @param word String
      * @return The number of triples
      */
-    public int countTripleChars(String word) {
+    public int countTripleChars(@NotNull String word) {
+        char lastChar = word.charAt(0);
+        int lastCharCount = 0;
+        int triples = 0;
 
-        return 0;
+        for (int i = 1; i < word.length(); i++) {
+            if (lastCharCount == 2 && lastChar != word.charAt(i)) {
+                triples++;
+            }
+
+            if (word.charAt(i) == lastChar) {
+                lastCharCount++;
+            } else {
+                lastChar = word.charAt(i);
+                lastCharCount = 0;
+            }
+
+//            System.out.println(triples + " " + lastCharCount + " " + word.charAt(i));
+        }
+
+        if (lastCharCount == 2) {
+            triples++;
+        }
+
+        return triples;
     }
 
     /**
@@ -79,7 +103,7 @@ public class Introduction {
      * @param values an array of integer values
      * @return the average
      */
-    public double calculateAverageValue(int[] values) {
+    public double calculateAverageValue(int @NotNull [] values) {
         double sum = 0;
         for (int i : values) {
             sum += i;
@@ -125,9 +149,10 @@ public class Introduction {
         }
 
         if (a < 0) {
-            a -= 2 * a;
-        } else if (b < 0) {
-            b -= 2 * b;
+            a *= -1;
+        }
+        if (b < 0) {
+            b *= -1;
         }
 
         int r;
@@ -150,8 +175,8 @@ public class Introduction {
      * @param v3 third vector
      * @return sum of three vectors if vectors were valid, otherwise null
      */
-    public int[] addThreeVectors(int[] v1, int[] v2, int[] v3) {
-        int size = 3;
+    public int[] addThreeVectors(int @NotNull [] v1, int[] v2, int[] v3) {
+        int size = v1.length;
         int[] result = new int[size];
 
         for (int i = 0; i < size; i++) {
