@@ -1,7 +1,5 @@
 package ee.taltech.iti0202.introduction;
 
-import org.jetbrains.annotations.NotNull;
-
 import java.util.Arrays;
 
 public class Introduction {
@@ -39,7 +37,7 @@ public class Introduction {
      * @param numbers given array that contains numbers.
      * @return array of even numbers.
      */
-    public int[] findEvenNumbersArray(int @NotNull [] numbers) {
+    public int[] findEvenNumbersArray(int[] numbers) {
         int[] temp = new int[numbers.length];
         int lengthy = 0;
         for (int i = 0; i < numbers.length; i++) {
@@ -70,7 +68,7 @@ public class Introduction {
      * @param word String
      * @return The number of triples
      */
-    public int countTripleChars(@NotNull String word) {
+    public int countTripleChars(String word) {
         char lastChar = word.charAt(0);
         int lastCharCount = 0;
         int triples = 0;
@@ -103,7 +101,7 @@ public class Introduction {
      * @param values an array of integer values
      * @return the average
      */
-    public double calculateAverageValue(int @NotNull [] values) {
+    public double calculateAverageValue(int[] values) {
         double sum = 0;
         for (int i : values) {
             sum += i;
@@ -175,7 +173,7 @@ public class Introduction {
      * @param v3 third vector
      * @return sum of three vectors if vectors were valid, otherwise null
      */
-    public int[] addThreeVectors(int @NotNull [] v1, int[] v2, int[] v3) {
+    public int[] addThreeVectors(int[] v1, int[] v2, int[] v3) {
         int size = v1.length;
         int[] result = new int[size];
 
