@@ -1,6 +1,11 @@
 package ee.taltech.iti0202.datastructures;
 
-import java.util.*;
+import java.util.ArrayDeque;
+import java.util.Arrays;
+import java.util.Deque;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class DataStructures {
 
@@ -23,7 +28,17 @@ public class DataStructures {
      * @return the longest String from input
      */
     public static String findLongestWord(final String sentence) {
-        return null;
+        String[] sentenceSplit = sentence.split(" ");
+
+        String longestWord = "";
+        for (String i : sentenceSplit) {
+            if ((longestWord.compareTo(i) > 0 && longestWord.length() == i.length())
+                    || longestWord.length() < i.length()) {
+                longestWord = i;
+            }
+        }
+
+        return longestWord;
     }
 
     /**
@@ -121,8 +136,7 @@ public class DataStructures {
      * @param remainingTime  time until the shop closes (minutes)
      * @return the number of the client who is served last
      */
-    public static Integer whoIsLastClient(final Deque<Integer> alreadyInQueue,
-                                          final Deque<Integer> newClients,
+    public static Integer whoIsLastClient(final Deque<Integer> alreadyInQueue, final Deque<Integer> newClients,
                                           final int remainingTime) {
         return null;
     }
@@ -149,8 +163,8 @@ public class DataStructures {
         System.out.println(findLongestWord("aaa bbbbb"));  // "bbbbb"
         System.out.println(findLongestWord("hello ahllo")); // "ahllo"
 
-        System.out.println(wordCount(new String[]{})); // empty
-        System.out.println(wordCount(new String[]{"eggs", "SPAM", "eggs", "bacon", "SPAM", "bacon", "SPAM"}));
+        System.out.println(wordCount(new String[] {})); // empty
+        System.out.println(wordCount(new String[] {"eggs", "SPAM", "eggs", "bacon", "SPAM", "bacon", "SPAM"}));
         // {bacon=2, eggs=2, SPAM=3}
 
         System.out.println(onlyEvenWords(Arrays.asList("foo", "bar", "baz", "baz", "bar", "foo")));
