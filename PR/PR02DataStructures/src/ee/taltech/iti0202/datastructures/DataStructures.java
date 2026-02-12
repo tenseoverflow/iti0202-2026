@@ -1,15 +1,21 @@
 package ee.taltech.iti0202.datastructures;
 
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Deque;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public class DataStructures {
 
     private final Map<String, List<Integer>> students = new HashMap<>();
+    private Collection<?> Collection;
 
     /**
      * The given String is a sentence with some words.
@@ -50,7 +56,15 @@ public class DataStructures {
      * @return map containing all word to count mappings.
      */
     public static Map<String, Integer> wordCount(final String[] sentence) {
-        return null;
+        Map<String, Integer> sentenceLengths = new HashMap<>();
+
+        for (String i : sentence) {
+            Integer splitWordsLength = i.length();
+
+            sentenceLengths.put(i, splitWordsLength);
+        }
+
+        return sentenceLengths;
     }
 
     /**
@@ -65,7 +79,22 @@ public class DataStructures {
      * @return list of strings matching criteria
      */
     public static List<String> onlyEvenWords(final List<String> words) {
-        return null;
+        List<String> evenWords = new ArrayList<>();
+
+        for (String i : words) {
+            int count = 0;
+            for (String j : words) {
+                if (i.equals(j)) {
+                    count++;
+                }
+            }
+
+            if (count % 2 == 0 && !evenWords.contains(i)) {
+                evenWords.add(i);
+            }
+        }
+
+        return evenWords;
     }
 
     /**
@@ -75,7 +104,9 @@ public class DataStructures {
      * @return list of strings matching criteria
      */
     public static List<String> filterDuplicates(final List<String> words) {
-        return null;
+        Set<String> setWords = new HashSet<>(words);
+
+        return new ArrayList<>(setWords);
     }
 
     /**
@@ -90,7 +121,9 @@ public class DataStructures {
      * @return list of strings matching criteria
      */
     public static List<String> filterDuplicatesPreserveOrder(final List<String> words) {
-        return null;
+        Set<String> setWords = new LinkedHashSet<>(words);
+
+        return new ArrayList<>(setWords);
     }
 
     /**
@@ -109,7 +142,16 @@ public class DataStructures {
      * @return the book matching the criteria
      */
     public static String getNthBookFromStack(final Deque<String> books, final int n) {
-        return null;
+        String poppedBook = "";
+
+        for (int i = 1; i < (n + 1); i++) {
+            if (books.isEmpty()) {
+                return "";
+            }
+            poppedBook = books.pop();
+        }
+
+        return poppedBook;
     }
 
     /**
@@ -138,7 +180,19 @@ public class DataStructures {
      */
     public static Integer whoIsLastClient(final Deque<Integer> alreadyInQueue, final Deque<Integer> newClients,
                                           final int remainingTime) {
-        return null;
+        for (int i = 1; i < remainingTime; i++) {
+            if (alreadyInQueue.isEmpty()) {
+                return null;
+            }
+
+            if (!newClients.isEmpty()) {
+                alreadyInQueue.addLast(newClients.pop());
+            }
+
+            alreadyInQueue.pop();
+        }
+
+        return alreadyInQueue.peekFirst();
     }
 
     /**
@@ -150,7 +204,16 @@ public class DataStructures {
      * @return single string of dash-separated words
      */
     public static String formatWithStringBuilder(final List<String> words) {
-        return null;
+        StringBuilder newString = new StringBuilder();
+
+        for (int i = 0; i < words.size(); i++) {
+            newString.append(words.get(i));
+            if (i != (words.size() - 1)) {
+                newString.append("-");
+            }
+        }
+
+        return newString.toString();
     }
 
     /**
@@ -219,7 +282,14 @@ public class DataStructures {
      * @param studentInfo String with a pattern (name:grade:grade:grade:...)
      */
     public void addStudent(final String studentInfo) {
+        List<String> studentInfoSplit = new ArrayList<>(List.of(studentInfo.split(":")));
 
+        List<Integer> studentGradeList = new ArrayList<>(studentInfoSplit.subList(0, studentInfoSplit.size()).size());
+        for (String i : studentInfoSplit.subList(0, studentInfoSplit.size())) {
+            studentGradeList.add(Integer.valueOf(i));
+        }
+
+        students.put(studentInfoSplit.getFirst(), studentGradeList);
     }
 
     /**
@@ -231,7 +301,11 @@ public class DataStructures {
      * @return a list of student's grades.
      */
     public List<Integer> getStudentGrades(final String name) {
-        return null;
+        if (students.get(name).isEmpty()) {
+            return new ArrayList<Integer>();
+        }
+
+        return students.get(name);
     }
 
     /**
@@ -241,6 +315,15 @@ public class DataStructures {
      * @return the name of the student whose grades make for the largest sum
      */
     public String getStudentNameWithLargestGradeSum() {
-        return null;
+        String biggestName = "";
+        int biggestCount = 0;
+        for (Map.Entry<String, List<Integer>> i : students.entrySet()) {
+            int count = i.getValue().size();
+            if (count > biggestCount) {
+                biggestCount = count;
+                biggestName = i.getKey();
+            }
+        }
+        return biggestName;
     }
 }
