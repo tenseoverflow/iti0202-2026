@@ -281,7 +281,7 @@ public class DataStructures {
     public void addStudent(final String studentInfo) {
         List<String> studentInfoSplit = new ArrayList<>(List.of(studentInfo.split(":")));
 
-        List<Integer> studentGradeList = new ArrayList<>(studentInfoSplit.subList(1, studentInfoSplit.size()).size());
+        List<Integer> studentGradeList = new ArrayList<>();
 
         List<Integer> goodGrades = new ArrayList<>(Arrays.asList(0, 1, 2, 3, 4, 5));
         for (String i : studentInfoSplit.subList(1, studentInfoSplit.size())) {
@@ -302,7 +302,7 @@ public class DataStructures {
      * @return a list of student's grades.
      */
     public List<Integer> getStudentGrades(final String name) {
-        if (students.get(name).isEmpty()) {
+        if (students.get(name) == null || students.get(name).isEmpty()) {
             return new ArrayList<>();
         }
 
