@@ -281,7 +281,9 @@ public class DataStructures {
     public void addStudent(final String studentInfo) {
         List<String> studentInfoSplit = new ArrayList<>(List.of(studentInfo.split(":")));
 
-        List<Integer> studentGradeList = new ArrayList<>();
+        String studentName = studentInfoSplit.getFirst();
+
+        List<Integer> studentGradeList = students.getOrDefault(studentName, new ArrayList<>());
 
         List<Integer> goodGrades = new ArrayList<>(Arrays.asList(0, 1, 2, 3, 4, 5));
         for (String i : studentInfoSplit.subList(1, studentInfoSplit.size())) {
@@ -290,7 +292,7 @@ public class DataStructures {
             }
         }
 
-        students.put(studentInfoSplit.getFirst(), studentGradeList);
+        students.put(studentName, studentGradeList);
     }
 
     /**
