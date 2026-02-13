@@ -3,7 +3,6 @@ package ee.taltech.iti0202.datastructures;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.Deque;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -82,11 +81,15 @@ public class DataStructures {
     public static List<String> onlyEvenWords(final List<String> words) {
         List<String> evenWords = new ArrayList<>();
 
+        List<String> onceWord = new ArrayList<>();
+
         for (String i : words) {
-            if (Collections.frequency(words, i) % 2 == 0 && Collections.frequency(words, i) != 0) {
-                if (!evenWords.contains(i)) {
-                    evenWords.add(i);
-                }
+            if (onceWord.contains(i)) {
+                onceWord.remove(i);
+
+                evenWords.add(i);
+            } else {
+                onceWord.add(i);
             }
         }
 
@@ -178,15 +181,16 @@ public class DataStructures {
                                           final int remainingTime) {
         alreadyInQueue.addAll(newClients);
 
-        for (int i = 1; i < remainingTime; i++) {
+        Integer lastClient = 0;
+        for (int i = 0; i < remainingTime; i++) {
             if (alreadyInQueue.isEmpty()) {
                 return null;
             }
 
-            alreadyInQueue.pop();
+            lastClient = alreadyInQueue.pop();
         }
 
-        return alreadyInQueue.peekFirst();
+        return lastClient;
     }
 
     /**
@@ -315,7 +319,11 @@ public class DataStructures {
         String biggestName = "";
         int biggestCount = 0;
         for (Map.Entry<String, List<Integer>> i : students.entrySet()) {
-            int count = i.getValue().size();
+            int count = 0;
+            for (Integer j : i.getValue()) {
+                count += j;
+            }
+
             if (count > biggestCount) {
                 biggestCount = count;
                 biggestName = i.getKey();
