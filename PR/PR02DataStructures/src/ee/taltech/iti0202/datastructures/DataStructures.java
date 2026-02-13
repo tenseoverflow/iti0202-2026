@@ -3,7 +3,7 @@ package ee.taltech.iti0202.datastructures;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collection;
+import java.util.Collections;
 import java.util.Deque;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -15,7 +15,6 @@ import java.util.Set;
 public class DataStructures {
 
     private final Map<String, List<Integer>> students = new HashMap<>();
-    private Collection<?> Collection;
 
     /**
      * The given String is a sentence with some words.
@@ -59,9 +58,11 @@ public class DataStructures {
         Map<String, Integer> sentenceLengths = new HashMap<>();
 
         for (String i : sentence) {
-            Integer splitWordsLength = i.length();
-
-            sentenceLengths.put(i, splitWordsLength);
+            if (sentenceLengths.containsKey(i)) {
+                sentenceLengths.replace(i, sentenceLengths.get(i) + 1);
+            } else {
+                sentenceLengths.put(i, 1);
+            }
         }
 
         return sentenceLengths;
@@ -82,15 +83,10 @@ public class DataStructures {
         List<String> evenWords = new ArrayList<>();
 
         for (String i : words) {
-            int count = 0;
-            for (String j : words) {
-                if (i.equals(j)) {
-                    count++;
+            if (Collections.frequency(words, i) % 2 == 0 && Collections.frequency(words, i) != 0) {
+                if (!evenWords.contains(i)) {
+                    evenWords.add(i);
                 }
-            }
-
-            if (count % 2 == 0 && !evenWords.contains(i)) {
-                evenWords.add(i);
             }
         }
 
@@ -180,13 +176,11 @@ public class DataStructures {
      */
     public static Integer whoIsLastClient(final Deque<Integer> alreadyInQueue, final Deque<Integer> newClients,
                                           final int remainingTime) {
+        alreadyInQueue.addAll(newClients);
+
         for (int i = 1; i < remainingTime; i++) {
             if (alreadyInQueue.isEmpty()) {
                 return null;
-            }
-
-            if (!newClients.isEmpty()) {
-                alreadyInQueue.addLast(newClients.pop());
             }
 
             alreadyInQueue.pop();
@@ -219,9 +213,8 @@ public class DataStructures {
     /**
      * Main.
      *
-     * @param args Command line arguments.
      */
-    public static void main(String[] args) {
+    static void main() {
         System.out.println(findLongestWord("nimi on salastatud"));  // "salastatud"
         System.out.println(findLongestWord("aaa bbbbb"));  // "bbbbb"
         System.out.println(findLongestWord("hello ahllo")); // "ahllo"
@@ -284,9 +277,13 @@ public class DataStructures {
     public void addStudent(final String studentInfo) {
         List<String> studentInfoSplit = new ArrayList<>(List.of(studentInfo.split(":")));
 
-        List<Integer> studentGradeList = new ArrayList<>(studentInfoSplit.subList(0, studentInfoSplit.size()).size());
-        for (String i : studentInfoSplit.subList(0, studentInfoSplit.size())) {
-            studentGradeList.add(Integer.valueOf(i));
+        List<Integer> studentGradeList = new ArrayList<>(studentInfoSplit.subList(1, studentInfoSplit.size()).size());
+
+        List<Integer> goodGrades = new ArrayList<>(Arrays.asList(0, 1, 2, 3, 4, 5));
+        for (String i : studentInfoSplit.subList(1, studentInfoSplit.size())) {
+            if (goodGrades.contains(Integer.valueOf(i))) {
+                studentGradeList.add(Integer.valueOf(i));
+            }
         }
 
         students.put(studentInfoSplit.getFirst(), studentGradeList);
@@ -302,7 +299,7 @@ public class DataStructures {
      */
     public List<Integer> getStudentGrades(final String name) {
         if (students.get(name).isEmpty()) {
-            return new ArrayList<Integer>();
+            return new ArrayList<>();
         }
 
         return students.get(name);
