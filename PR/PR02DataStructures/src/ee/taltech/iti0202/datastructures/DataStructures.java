@@ -285,7 +285,7 @@ public class DataStructures {
 
         List<Integer> goodGrades = new ArrayList<>(Arrays.asList(0, 1, 2, 3, 4, 5));
         for (String i : studentInfoSplit.subList(1, studentInfoSplit.size())) {
-            if (goodGrades.contains(Integer.valueOf(i))) {
+            if (i != null && !i.isEmpty() && i.matches("-?\\d+") && goodGrades.contains(Integer.valueOf(i))) {
                 studentGradeList.add(Integer.valueOf(i));
             }
         }
