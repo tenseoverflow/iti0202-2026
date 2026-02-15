@@ -2,7 +2,6 @@ package ee.taltech.iti0202.webbrowser;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Deque;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -160,26 +159,46 @@ public class WebBrowser {
      * @return a String that contains top three visited pages separated with a newline "\n"
      */
     public String getTop3VisitedPages() {
-        Map<String, Integer> visitsPerUrlTemp = new LinkedHashMap<>(visitsPerUrl);
+        //        Map<String, Integer> visitsPerUrlTemp = new LinkedHashMap<>(visitsPerUrl);
+        //
+        //        List<Integer> maxValue = new ArrayList<>();
+        //
+        //        int maximumLen = Math.min(3, visitsPerUrlTemp.size());
+        //        for (int i = 0; i < maximumLen; i++) {
+        //            Integer max = Collections.max(visitsPerUrlTemp.values());
+        //            maxValue.add(max);
+        //            visitsPerUrlTemp.values().remove(max);
+        //        }
+        //
+        //        StringBuilder visits = new StringBuilder();
+        //        for (Map.Entry<String, Integer> entry : visitsPerUrl.entrySet()) {
+        //            for (Integer integer : maxValue) {
+        //                if (entry.getValue().equals(integer)) {
+        //                    visits.append("\n").append(entry.getKey()).append(" - ").append(entry.getValue())
+        //                            .append(entry.getValue().equals(1) ? " visit" : " visits");
+        //                    break;
+        //                }
+        //            }
+        //        }
+        //
+        //        return visits.toString();
 
-        List<Integer> maxValue = new ArrayList<>();
+        List<Map.Entry<String, Integer>> entries = new ArrayList<>(visitsPerUrl.entrySet());
 
-        int maximumLen = Math.min(3, visitsPerUrlTemp.size());
-        for (int i = 0; i < maximumLen; i++) {
-            Integer max = Collections.max(visitsPerUrlTemp.values());
-            maxValue.add(max);
-            visitsPerUrlTemp.values().remove(max);
-        }
+        //        Collections.sort(entries, new Comparator<Map.Entry<String, Integer>>() {
+        //            @Override
+        //            public int compare(Map.Entry<String, Integer> o1, Map.Entry<String, Integer> o2) {
+        //                return o2.getValue().compareTo(o1.getValue());
+        //            }
+        //        });
+
+        entries.sort((o1, o2) -> o2.getValue().compareTo(o1.getValue()));
 
         StringBuilder visits = new StringBuilder();
-        for (Map.Entry<String, Integer> entry : visitsPerUrl.entrySet()) {
-            for (Integer integer : maxValue) {
-                if (entry.getValue().equals(integer)) {
-                    visits.append("\n").append(entry.getKey()).append(" - ").append(entry.getValue())
-                            .append(entry.getValue().equals(1) ? " visit" : " visits");
-                    break;
-                }
-            }
+        for (int i = 0; i < Math.min(3, entries.size()); i++) {
+            Map.Entry<String, Integer> entry = entries.get(i);
+            visits.append("\n").append(entry.getKey()).append(" - ").append(entry.getValue())
+                    .append(entry.getValue().equals(1) ? " visit" : " visits");
         }
 
         return visits.toString();
