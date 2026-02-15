@@ -1,30 +1,36 @@
 package ee.taltech.iti0202.webbrowser;
 
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Deque;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Stack;
 
 public class WebBrowser {
 
-    private String homePage = "google.com";
+    private final String homePage = "google.com";
 
-    // replace question marks with the most suitable data structures for each variable
-    // i.e. private final List<String> abc = new ArrayList()<>;
-    // These attributes are commented out to prevent compilation errors, please uncomment them.
+    String currentPage = homePage;
 
-    // private final ???<String> bookmarks = new ???;
-    // private final ???<String, Integer> visitsPerUrl = new ???;
-    // private final ???<String> history = new ???;
-    // private final ???<String> pathBack = new ???;
-    // private final ???<String> pathForward = new ???;
+    private final List<String> bookmarks = new ArrayList<>();
+    private final Map<String, Integer> visitsPerUrl = new LinkedHashMap<>();
+    private final Stack<String> history = new Stack<>();
+    private final Deque<String> pathBack = new ArrayDeque<>();
+    private final Deque<String> pathForward = new ArrayDeque<>();
 
     /**
      * Constructor.
      * Register the initial homePage ("google.com") in your datastructures.
      */
     public WebBrowser() {
-        //TODO: implement
+        String webHomePage = homePage;
+
+        updateStats(webHomePage);
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         final WebBrowser webBrowser = new WebBrowser();
         System.out.println(webBrowser.getCurrentUrl());  // google.com
         webBrowser.setHomePage("neti.ee");
@@ -51,8 +57,7 @@ public class WebBrowser {
      * @return the current url
      */
     public String getCurrentUrl() {
-        //TODO: implement
-        return null;
+        return currentPage;
     }
 
     /**
@@ -61,14 +66,19 @@ public class WebBrowser {
      * @param url where to go
      */
     public void goTo(String url) {
-        //TODO: implement
+        history.push(currentPage);
+
+        currentPage = url;
     }
 
     /**
      * Goes back to previous page.
      */
     public void back() {
-        //TODO: implement
+
+
+        currentPage = pathBack.pop();
+
     }
 
     /**
@@ -82,7 +92,7 @@ public class WebBrowser {
      * Goes to the homepage.
      */
     public void homePage() {
-        //TODO: implement
+        goTo(homePage);
     }
 
     /**
@@ -91,7 +101,7 @@ public class WebBrowser {
      * @param homePage a new value for homePage variable.
      */
     public void setHomePage(String homePage) {
-        //TODO: implement
+        //TODO
     }
 
     /**
@@ -105,8 +115,7 @@ public class WebBrowser {
      * @return list of all visited pages
      */
     public List<String> getHistory() {
-        //TODO: implement
-        return null;
+        return history;
     }
 
     /**
@@ -130,10 +139,26 @@ public class WebBrowser {
     }
 
     /**
+     * Helper.
+     *
+     * @param url
+     */
+    private void updateStats(String url) {
+        history.push(url);
+        pathBack.push(url);
+
+        if (visitsPerUrl.containsKey(url)) {
+            visitsPerUrl.put(url, visitsPerUrl.get(url) + 1);
+        } else {
+            visitsPerUrl.put(url, 1);
+        }
+    }
+
+    /**
      * Add the current webpage as a bookmark.
      */
     public void addAsBookmark() {
-        //TODO: implement
+        bookmarks.add(currentPage);
     }
 
     /**
@@ -142,11 +167,10 @@ public class WebBrowser {
      * @param bookmark to remove
      */
     public void removeBookmark(String bookmark) {
-        //TODO: implement
+        bookmarks.remove(bookmark);
     }
 
     public List<String> getBookmarks() {
-        //TODO: implement
-        return null;
+        return bookmarks;
     }
 }
