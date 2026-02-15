@@ -71,6 +71,10 @@ public class WebBrowser {
      * @param url where to go
      */
     public void goTo(String url) {
+        if (currentPage.equals(url)) {
+            return;
+        }
+
         pathBack.push(currentPage);
 
         currentPage = url;
