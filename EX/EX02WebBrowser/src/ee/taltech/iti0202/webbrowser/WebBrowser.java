@@ -173,11 +173,15 @@ public class WebBrowser {
 
         StringBuilder visits = new StringBuilder();
         for (Map.Entry<String, Integer> entry : visitsPerUrl.entrySet()) {
-            if (maxValue.contains(entry.getValue())) {
-                if (entry.getValue().equals(1)) {
-                    visits.append("\n").append(entry.getKey()).append(" - ").append(entry.getValue()).append(" visit");
-                } else {
-                    visits.append("\n").append(entry.getKey()).append(" - ").append(entry.getValue()).append(" visits");
+            for (Integer integer : maxValue) {
+                if (entry.getValue().equals(integer)) {
+                    if (entry.getValue().equals(1)) {
+                        visits.append("\n").append(entry.getKey()).append(" - ").append(entry.getValue())
+                                .append(" visit");
+                    } else {
+                        visits.append("\n").append(entry.getKey()).append(" - ").append(entry.getValue())
+                                .append(" visits");
+                    }
                 }
             }
         }
