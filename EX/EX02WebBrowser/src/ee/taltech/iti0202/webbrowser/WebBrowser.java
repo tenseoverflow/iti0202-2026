@@ -2,32 +2,34 @@ package ee.taltech.iti0202.webbrowser;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Deque;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Stack;
+import java.util.Set;
 
 public class WebBrowser {
 
-    private final String homePage = "google.com";
+    private String homePage = "google.com";
 
     String currentPage = homePage;
 
-    private final List<String> bookmarks = new ArrayList<>();
+    private final Set<String> bookmarks = new LinkedHashSet<>();
     private final Map<String, Integer> visitsPerUrl = new LinkedHashMap<>();
-    private final Stack<String> history = new Stack<>();
-    private final Deque<String> pathBack = new ArrayDeque<>();
-    private final Deque<String> pathForward = new ArrayDeque<>();
+    private final List<String> history = new ArrayList<>();
+    private final Deque<String> pathBack = new ArrayDeque<>(); // Stack
+    private final Deque<String> pathForward = new ArrayDeque<>(); // Pinu
 
     /**
      * Constructor.
      * Register the initial homePage ("google.com") in your datastructures.
      */
     public WebBrowser() {
-        String webHomePage = homePage;
+        currentPage = homePage;
 
-        updateStats(webHomePage);
+        updateStats(homePage);
     }
 
     static void main(String[] args) {
@@ -38,6 +40,7 @@ public class WebBrowser {
         webBrowser.back();
         webBrowser.back();
         System.out.println(webBrowser.getHistory());  // [google.com, facebook.com, google.com]
+        System.out.println(webBrowser.getTop3VisitedPages());
 
         final WebBrowser otherBrowser = new WebBrowser();
         System.out.println(otherBrowser.getCurrentUrl());  // google.com
@@ -49,6 +52,8 @@ public class WebBrowser {
         System.out.println(otherBrowser.getCurrentUrl());  // facebook.com
 
         System.out.println(otherBrowser.getHistory()); // [google.com, facebook.com, google.com, facebook.com]
+
+        System.out.println(otherBrowser.getTop3VisitedPages());
     }
 
     /**
@@ -66,26 +71,41 @@ public class WebBrowser {
      * @param url where to go
      */
     public void goTo(String url) {
-        history.push(currentPage);
+        pathBack.push(currentPage);
 
         currentPage = url;
+
+        updateStats(currentPage);
     }
 
     /**
      * Goes back to previous page.
      */
     public void back() {
+        if (pathBack.isEmpty()) {
+            return;
+        }
 
+        pathForward.offer(currentPage);
 
         currentPage = pathBack.pop();
 
+        updateStats(currentPage);
     }
 
     /**
      * Goes forward to next page.
      */
     public void forward() {
-        //TODO: implement
+        if (pathForward.isEmpty()) {
+            return;
+        }
+
+        pathBack.push(currentPage);
+
+        currentPage = pathForward.poll();
+
+        updateStats(currentPage);
     }
 
     /**
@@ -101,7 +121,7 @@ public class WebBrowser {
      * @param homePage a new value for homePage variable.
      */
     public void setHomePage(String homePage) {
-        //TODO
+        this.homePage = homePage;
     }
 
     /**
@@ -134,18 +154,38 @@ public class WebBrowser {
      * @return a String that contains top three visited pages separated with a newline "\n"
      */
     public String getTop3VisitedPages() {
-        //TODO: implement
-        return null;
+        Map<String, Integer> visitsPerUrlTemp = new LinkedHashMap<>(visitsPerUrl);
+
+        List<Integer> maxValue = new ArrayList<>();
+
+        int maximumLen = Math.min(3, visitsPerUrlTemp.size());
+        for (int i = 0; i < maximumLen; i++) {
+            Integer max = Collections.max(visitsPerUrlTemp.values());
+            maxValue.add(max);
+            visitsPerUrlTemp.values().remove(max);
+        }
+
+        StringBuilder visits = new StringBuilder();
+        for (Map.Entry<String, Integer> entry : visitsPerUrl.entrySet()) {
+            if (maxValue.contains(entry.getValue())) {
+                if (entry.getValue().equals(1)) {
+                    visits.append("\n").append(entry.getKey()).append(" - ").append(entry.getValue()).append(" visit");
+                } else {
+                    visits.append("\n").append(entry.getKey()).append(" - ").append(entry.getValue()).append(" visits");
+                }
+            }
+        }
+
+        return visits.toString();
     }
 
     /**
      * Helper.
      *
-     * @param url
+     * @param url Url.
      */
     private void updateStats(String url) {
-        history.push(url);
-        pathBack.push(url);
+        history.add(url);
 
         if (visitsPerUrl.containsKey(url)) {
             visitsPerUrl.put(url, visitsPerUrl.get(url) + 1);
@@ -171,6 +211,6 @@ public class WebBrowser {
     }
 
     public List<String> getBookmarks() {
-        return bookmarks;
+        return new ArrayList<>(bookmarks);
     }
 }
