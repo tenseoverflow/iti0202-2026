@@ -79,6 +79,8 @@ public class WebBrowser {
 
         currentPage = url;
 
+        pathForward.clear();
+
         updateStats(currentPage);
     }
 
