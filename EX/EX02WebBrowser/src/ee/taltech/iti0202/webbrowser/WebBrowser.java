@@ -19,7 +19,7 @@ public class WebBrowser {
     private final Map<String, Integer> visitsPerUrl = new LinkedHashMap<>();
     private final List<String> history = new ArrayList<>();
     private final Deque<String> pathBack = new ArrayDeque<>(); // Stack
-    private final Deque<String> pathForward = new ArrayDeque<>(); // Pinu
+    private final Deque<String> pathForward = new ArrayDeque<>(); // Stack
 
     /**
      * Constructor.
@@ -105,8 +105,6 @@ public class WebBrowser {
         if (pathForward.isEmpty()) {
             return;
         }
-
-        System.out.println("pathForward = " + pathForward);
 
         pathBack.push(currentPage);
 
