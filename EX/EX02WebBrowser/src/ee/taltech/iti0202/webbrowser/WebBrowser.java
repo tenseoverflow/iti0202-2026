@@ -91,7 +91,7 @@ public class WebBrowser {
             return;
         }
 
-        pathForward.offer(currentPage);
+        pathForward.push(currentPage);
 
         currentPage = pathBack.pop();
 
@@ -106,9 +106,11 @@ public class WebBrowser {
             return;
         }
 
+        System.out.println("pathForward = " + pathForward);
+
         pathBack.push(currentPage);
 
-        currentPage = pathForward.poll();
+        currentPage = pathForward.pop();
 
         updateStats(currentPage);
     }
