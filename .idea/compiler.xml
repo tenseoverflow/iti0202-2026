@@ -9,6 +9,7 @@
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
+      <module name="PR03Scheduler" target="25" />
       <module name="untitled" target="25" />
     </bytecodeTargetLevel>
   </component>

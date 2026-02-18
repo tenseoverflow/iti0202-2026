@@ -5,8 +5,10 @@
       <module fileurl="file://$PROJECT_DIR$/EX/EX00Hello/EX00Hello.iml" filepath="$PROJECT_DIR$/EX/EX00Hello/EX00Hello.iml" />
       <module fileurl="file://$PROJECT_DIR$/EX/EX01Validation/EX01Validation.iml" filepath="$PROJECT_DIR$/EX/EX01Validation/EX01Validation.iml" />
       <module fileurl="file://$PROJECT_DIR$/EX/EX02WebBrowser/EX02WebBrowser.iml" filepath="$PROJECT_DIR$/EX/EX02WebBrowser/EX02WebBrowser.iml" />
+      <module fileurl="file://$PROJECT_DIR$/EX/EX03Library/EX03Library.iml" filepath="$PROJECT_DIR$/EX/EX03Library/EX03Library.iml" />
       <module fileurl="file://$PROJECT_DIR$/PR/PR01Introduction/PR01Introduction.iml" filepath="$PROJECT_DIR$/PR/PR01Introduction/PR01Introduction.iml" />
       <module fileurl="file://$PROJECT_DIR$/PR/PR02DataStructures/PR02DataStructures.iml" filepath="$PROJECT_DIR$/PR/PR02DataStructures/PR02DataStructures.iml" />
+      <module fileurl="file://$PROJECT_DIR$/PR/PR03Scheduler/PR03Scheduler.iml" filepath="$PROJECT_DIR$/PR/PR03Scheduler/PR03Scheduler.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/iti-2026.iml" filepath="$PROJECT_DIR$/.idea/iti-2026.iml" />
     </modules>
   </component>
