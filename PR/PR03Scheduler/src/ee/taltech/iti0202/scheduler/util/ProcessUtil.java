@@ -34,11 +34,15 @@ public final class ProcessUtil {
      * @return a string representing the table of processes, or null if the list is empty
      */
     public static String getProcessTable(List<Process> processes) {
+        if (processes.isEmpty()) {
+            return null;
+        }
+
         StringBuilder processTable = new StringBuilder("Name | Prio | Work | Age\n-----------------------\n");
 
         for (Process i : processes) {
             processTable.append(i.getName()).append(" | ").append(i.getPriority()).append(" | ")
-                    .append(i.getWorkRemaining()).append(" | ").append(i.getAge());
+                    .append(i.getWorkRemaining()).append(" | ").append(i.getAge()).append("\n");
         }
 
         return processTable.toString();

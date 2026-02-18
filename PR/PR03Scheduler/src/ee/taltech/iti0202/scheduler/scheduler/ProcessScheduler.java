@@ -74,7 +74,13 @@ public class ProcessScheduler {
      * @return a list of process names in the order they were executed
      */
     public List<String> runUntilDone() {
-        return null;
+        List<String> doneProcesses = new ArrayList<>();
+
+        while (processes.isEmpty()) {
+            doneProcesses.add(step());
+        }
+
+        return doneProcesses;
     }
 
     /**

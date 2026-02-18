@@ -74,7 +74,7 @@ public class Process {
      * and the age counter is reset to 0.
      */
     public void ageProcess() {
-        if (age >= 3) {
+        if (age >= 2) {
             this.priority++;
             this.age = 0;
         } else {
