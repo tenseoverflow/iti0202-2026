@@ -55,8 +55,10 @@ public class ProcessScheduler {
 
         sortedProcesses.getFirst().doWork(TIME_SLICE);
 
-        for (int i = 1; i < sortedProcesses.size(); i++) {
-            sortedProcesses.get(i).ageProcess();
+        for (int i = 0; i < sortedProcesses.size(); i++) {
+            if (i > 0) {
+                sortedProcesses.get(i).ageProcess();
+            }
 
             if (sortedProcesses.get(i).isFinished()) {
                 processes.remove(i);
@@ -76,7 +78,7 @@ public class ProcessScheduler {
     public List<String> runUntilDone() {
         List<String> doneProcesses = new ArrayList<>();
 
-        while (processes.isEmpty()) {
+        while (!processes.isEmpty()) {
             doneProcesses.add(step());
         }
 
