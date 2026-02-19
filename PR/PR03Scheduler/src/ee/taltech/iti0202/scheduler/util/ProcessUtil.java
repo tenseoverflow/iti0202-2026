@@ -12,6 +12,8 @@ import java.util.List;
  */
 public final class ProcessUtil {
 
+    private ProcessUtil() { }
+
     /**
      * Returns a string representing the given list of processes as a table.
      * <p>
