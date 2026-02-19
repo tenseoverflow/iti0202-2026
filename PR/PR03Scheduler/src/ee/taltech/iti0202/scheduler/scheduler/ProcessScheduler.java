@@ -61,7 +61,7 @@ public class ProcessScheduler {
             }
 
             if (sortedProcesses.get(i).isFinished()) {
-                processes.remove(i);
+                processes.remove(sortedProcesses.get(i));
             }
         }
 
