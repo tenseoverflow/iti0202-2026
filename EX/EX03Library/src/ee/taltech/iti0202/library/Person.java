@@ -8,8 +8,8 @@ import java.util.Objects;
  */
 public class Person {
     private static int nextMemberId = 1;
-    private String name;
-    private int memberId;
+    private final String name;
+    private final int memberId;
 
     /**
      * Creates a new library member with the given name.

@@ -1,16 +1,19 @@
 package ee.taltech.iti0202.library;
 
+import java.time.Year;
+import java.util.Objects;
+
 /**
  * Represents a library book.
  * Each book has a unique ID that is automatically generated.
  */
 public class Book {
     private static int nextId = 1;
-    private int id;
-    private String title;
-    private String author;
-    private String isbn;
-    private int publicationYear;
+    private final int id;
+    private final String title;
+    private final String author;
+    private final String isbn;
+    private final int publicationYear;
     private Person borrower;
     private BookStatus status;
     private Library owner;
@@ -24,7 +27,12 @@ public class Book {
      * @param publicationYear book publication year
      */
     public Book(String title, String author, String isbn, int publicationYear) {
-
+        this.title = title;
+        this.author = author;
+        this.isbn = isbn;
+        this.publicationYear = publicationYear;
+        this.id = getAndIncrementNextId();
+        this.status = BookStatus.AVAILABLE;
     }
 
     /**
@@ -35,7 +43,7 @@ public class Book {
      * @param publicationYear book publication year
      */
     public Book(String title, String author, int publicationYear) {
-
+        this(title, author, null, publicationYear);
     }
 
     /**
@@ -46,7 +54,7 @@ public class Book {
      * @param author book author
      */
     public Book(String title, String author) {
-
+        this(title, author, null, Year.now().getValue());
     }
 
     /**
@@ -177,6 +185,10 @@ public class Book {
      */
     @Override
     public boolean equals(Object obj) {
+        if (obj instanceof Book other) {
+            return this.title.equals(other.getTitle()) && this.author.equals(other.getAuthor())
+                    && this.publicationYear == other.getPublicationYear();
+        }
         return false;
     }
 
@@ -188,7 +200,7 @@ public class Book {
      */
     @Override
     public int hashCode() {
-        return -1;
+        return Objects.hash(title, author, publicationYear);
     }
 
     /**
@@ -198,6 +210,7 @@ public class Book {
      */
     @Override
     public String toString() {
-        return super.toString();
+        return "Book{id=" + id + ", title='" + title + "', author='" + author + "', year=" + publicationYear
+                + ", status=" + status + "}";
     }
 }

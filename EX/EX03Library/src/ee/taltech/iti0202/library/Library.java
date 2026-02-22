@@ -1,12 +1,17 @@
 package ee.taltech.iti0202.library;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * Represents a library that manages books and borrowing operations.
  * Each library instance maintains its own inventory and borrowing records.
  */
 public class Library {
+    private final String name;
+    private List<Book> booksInventory;
+    private List<Book> booksBorrowed;
+    private Map<Person, List<Book>> borrowingRecords;
 
     /**
      * Creates a new library with the given name.
@@ -15,7 +20,7 @@ public class Library {
      * @param name library name
      */
     public Library(String name) {
-
+        this.name = name;
     }
 
     /**
@@ -60,7 +65,7 @@ public class Library {
      * @return library name
      */
     public String getName() {
-        return null;
+        return this.name;
     }
 
     /**
@@ -72,7 +77,13 @@ public class Library {
      * @return true if book was added successfully, false if book is null, already exists, or belongs to another library
      */
     public boolean addBook(Book book) {
-        return false;
+        if (book == null || book.getOwner() != null || booksInventory.contains(book)) {
+            return false;
+        }
+
+        booksInventory.add(book);
+        book.setOwner(this);
+        return true;
     }
 
     /**
@@ -83,7 +94,13 @@ public class Library {
      * @return true if book was removed successfully, false otherwise
      */
     public boolean removeBook(Book book) {
-        return false;
+        if (book == null || book.getOwner() != this || !booksInventory.contains(book)) {
+            return false;
+        }
+
+        booksInventory.remove(book);
+        book.setOwner(null);
+        return true;
     }
 
     /**
