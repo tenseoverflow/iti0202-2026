@@ -1,5 +1,6 @@
 package ee.taltech.iti0202.library;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -9,8 +10,8 @@ import java.util.Map;
  */
 public class Library {
     private final String name;
-    private List<Book> booksInventory;
-    private List<Book> booksBorrowed;
+    private final List<Book> booksInventory = new ArrayList<>();
+    private final List<Book> booksBorrowed = new ArrayList<>();
     private Map<Person, List<Book>> borrowingRecords;
 
     /**
