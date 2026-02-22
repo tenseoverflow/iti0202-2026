@@ -165,7 +165,7 @@ public class Library {
      * @return total borrow count for this library
      */
     public int getTotalBorrows() {
-        return -1;
+        return booksBorrowed.size();
     }
 
     /**
@@ -175,7 +175,7 @@ public class Library {
      * @return total book count for this library
      */
     public int getTotalBooks() {
-        return -1;
+        return this.booksInventory.size();
     }
 
     /**
@@ -184,6 +184,10 @@ public class Library {
      * @return list of all books
      */
     public List<Book> getAllBooks() {
-        return null;
+        List<Book> allBooks = new ArrayList<>(this.booksInventory);
+
+        allBooks.addAll(this.booksBorrowed);
+
+        return allBooks;
     }
 }
