@@ -14,6 +14,8 @@ public class Library {
     private final List<Book> booksBorrowed = new ArrayList<>();
     private final Map<Person, List<Book>> borrowingRecords = new java.util.HashMap<>();
 
+    private int borrowedCount = 0;
+
     private static final List<Library> ALL_LIBRARIES = new ArrayList<>();
 
     /**
@@ -149,6 +151,8 @@ public class Library {
         book.setStatus(BookStatus.BORROWED);
         book.setBorrower(person);
 
+        borrowedCount++;
+
         return true;
     }
 
@@ -233,7 +237,7 @@ public class Library {
      * @return total borrow count for this library
      */
     public int getTotalBorrows() {
-        return booksBorrowed.size();
+        return borrowedCount;
     }
 
     /**
