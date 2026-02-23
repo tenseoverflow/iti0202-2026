@@ -247,7 +247,7 @@ public class Library {
      * @return total book count for this library
      */
     public int getTotalBooks() {
-        return this.booksInventory.size();
+        return this.booksInventory.size() + this.booksBorrowed.size();
     }
 
     /**
