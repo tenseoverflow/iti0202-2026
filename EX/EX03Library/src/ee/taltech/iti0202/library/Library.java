@@ -184,7 +184,9 @@ public class Library {
         booksBorrowed.remove(book);
         booksInventory.add(book);
 
-        borrowingRecords.get(book.getBorrower()).remove(book);
+        if (borrowingRecords.containsKey(book.getBorrower())) {
+            borrowingRecords.get(book.getBorrower()).remove(book);
+        }
 
         book.setStatus(BookStatus.AVAILABLE);
         book.setBorrower(null);
