@@ -116,7 +116,8 @@ public class Library {
      * @return true if book was removed successfully, false otherwise
      */
     public boolean removeBook(Book book) {
-        if (book == null || book.getOwner() != this || !booksInventory.contains(book) || booksBorrowed.contains(book)) {
+        if (book == null || book.getOwner() != this || !booksInventory.contains(book) || book.getStatus()
+                .equals(BookStatus.AVAILABLE)) {
             return false;
         }
 
@@ -175,7 +176,7 @@ public class Library {
      * @return true if return was successful, false otherwise
      */
     public boolean returnBook(Book book) {
-        if (!booksBorrowed.contains(book) || book == null || book.getOwner() != this) {
+        if (book == null || book.getOwner() != this || book.getStatus() != BookStatus.BORROWED) {
             return false;
         }
 
