@@ -116,12 +116,11 @@ public class Library {
      * @return true if book was removed successfully, false otherwise
      */
     public boolean removeBook(Book book) {
-        if (book == null || book.getOwner() != this || !booksInventory.contains(book)) {
+        if (book == null || book.getOwner() != this || !booksInventory.contains(book) || booksBorrowed.contains(book)) {
             return false;
         }
 
         booksInventory.remove(book);
-        booksBorrowed.remove(book);
         book.setOwner(null);
         return true;
     }
