@@ -12,7 +12,9 @@ public class Library {
     private final String name;
     private final List<Book> booksInventory = new ArrayList<>();
     private final List<Book> booksBorrowed = new ArrayList<>();
-    private Map<Person, List<Book>> borrowingRecords;
+    private final Map<Person, List<Book>> borrowingRecords = new java.util.HashMap<>();
+
+    private static final List<Library> ALL_LIBRARIES = new ArrayList<>();
 
     /**
      * Creates a new library with the given name.
@@ -22,6 +24,7 @@ public class Library {
      */
     public Library(String name) {
         this.name = name;
+        ALL_LIBRARIES.add(this);
     }
 
     /**
@@ -31,7 +34,7 @@ public class Library {
      * @return list of all libraries
      */
     public static List<Library> getAllLibraries() {
-        return null;
+        return ALL_LIBRARIES;
     }
 
     /**
@@ -46,7 +49,17 @@ public class Library {
      * @return list of unique books across all libraries
      */
     public static List<Book> getAllUniqueBooks() {
-        return null;
+        List<Book> listOfBooks = new ArrayList<>();
+
+        for (Library library : ALL_LIBRARIES) {
+            for (Book book : library.getAllBooks()) {
+                if (!listOfBooks.contains(book)) {
+                    listOfBooks.add(book);
+                }
+            }
+        }
+
+        return listOfBooks;
     }
 
     /**
@@ -57,7 +70,15 @@ public class Library {
      * @return list of all books borrowed by the person from any library, empty list if none
      */
     public static List<Book> getAllBooksBorrowedBy(Person person) {
-        return null;
+        List<Book> booksBorrowed = new ArrayList<>();
+
+        for (Library library : ALL_LIBRARIES) {
+            if (library.getBooksBorrowedBy(person) != null) {
+                booksBorrowed.addAll(library.getBooksBorrowedBy(person));
+            }
+        }
+
+        return booksBorrowed;
     }
 
     /**
@@ -113,7 +134,21 @@ public class Library {
      * @return true if borrowing was successful, false otherwise
      */
     public boolean borrowBook(Book book, Person person) {
-        return false;
+        if (book == null || person == null || !booksInventory.contains(book) || booksBorrowed.contains(book)) {
+            return false;
+        }
+
+        booksInventory.remove(book);
+        booksBorrowed.add(book);
+        if (!borrowingRecords.containsKey(person)) {
+            borrowingRecords.put(person, new ArrayList<>());
+        }
+        borrowingRecords.get(person).add(book);
+
+        book.setStatus(BookStatus.BORROWED);
+        book.setBorrower(person);
+
+        return true;
     }
 
     /**
@@ -125,7 +160,12 @@ public class Library {
      * @return true if borrowing was successful, false otherwise
      */
     public boolean borrowBook(int bookId, Person person) {
-        return false;
+        Book bookToBorrow = findBookById(bookId);
+        if (bookToBorrow == null) {
+            return false;
+        }
+
+        return borrowBook(bookToBorrow, person);
     }
 
     /**
@@ -135,7 +175,17 @@ public class Library {
      * @return true if return was successful, false otherwise
      */
     public boolean returnBook(Book book) {
-        return false;
+        if (!booksBorrowed.contains(book) || book == null || book.getOwner() != this) {
+            return false;
+        }
+
+        booksBorrowed.remove(book);
+        booksInventory.add(book);
+
+        book.setStatus(BookStatus.AVAILABLE);
+        book.setBorrower(null);
+
+        return true;
     }
 
     /**
@@ -145,6 +195,12 @@ public class Library {
      * @return book with the given ID, or null if not found
      */
     public Book findBookById(int id) {
+        for (Book book : booksInventory) {
+            if (book.getId() == id) {
+                return book;
+            }
+        }
+
         return null;
     }
 
@@ -155,7 +211,7 @@ public class Library {
      * @return list of books borrowed by the person, empty list if none
      */
     public List<Book> getBooksBorrowedBy(Person person) {
-        return null;
+        return borrowingRecords.getOrDefault(person, new ArrayList<>());
     }
 
     /**
