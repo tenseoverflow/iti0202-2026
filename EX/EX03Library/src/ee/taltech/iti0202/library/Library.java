@@ -205,6 +205,12 @@ public class Library {
             }
         }
 
+        for (Book book : booksBorrowed) {
+            if (book.getId() == id) {
+                return book;
+            }
+        }
+
         return null;
     }
 
