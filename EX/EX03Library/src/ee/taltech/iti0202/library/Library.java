@@ -121,6 +121,7 @@ public class Library {
         }
 
         booksInventory.remove(book);
+        booksBorrowed.remove(book);
         book.setOwner(null);
         return true;
     }
