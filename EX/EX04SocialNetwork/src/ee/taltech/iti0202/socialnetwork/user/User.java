@@ -26,7 +26,7 @@ public class User {
     }
 
     public void addGroup(Group group) {
-        
+
     }
 
     public void removeGroup(Group group) {
