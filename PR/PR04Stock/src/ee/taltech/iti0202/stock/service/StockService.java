@@ -40,7 +40,7 @@ public class StockService {
 
             return true;
         } catch (Exception e) {
-            throw new ProductRegistrationException(e.getMessage(), e);
+            throw new ProductRegistrationException("Register failed: " + e.getMessage(), e);
         }
     }
 }
