@@ -4,7 +4,7 @@ import ee.taltech.iti0202.stock.exceptions.StockException;
 
 public class Product {
 
-    private static int prevId = 0;
+    private static int prevId = 1;
     private final String name;
     private final int price;
     private final int productId;
