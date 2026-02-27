@@ -97,11 +97,11 @@ public class Stock {
      */
 
     public Optional<Product> removeProduct(String name) {
-        for (Product producty : new ArrayList<>(productList)) {
-            if (producty.getName().equals(name)) {
-                productList.remove(producty);
-                return Optional.of(producty);
-            }
+        Optional<Product> producty = this.getProduct(name);
+
+        if (producty.isPresent()) {
+            productList.remove(producty.get());
+            return producty;
         }
 
         return Optional.empty();
