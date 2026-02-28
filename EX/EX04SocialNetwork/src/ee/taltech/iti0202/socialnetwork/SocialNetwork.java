@@ -2,6 +2,7 @@ package ee.taltech.iti0202.socialnetwork;
 
 import ee.taltech.iti0202.socialnetwork.feed.Feed;
 import ee.taltech.iti0202.socialnetwork.group.Group;
+import ee.taltech.iti0202.socialnetwork.message.Message;
 import ee.taltech.iti0202.socialnetwork.user.User;
 
 import java.util.HashSet;
@@ -20,10 +21,21 @@ public class SocialNetwork {
     }
 
     public Feed getFeedForUser(User user) {
-        return null;
+        Set<Message> messagesForUser = new HashSet<>();
+        for (Group group : groupList) {
+            if (group.getParticipants().contains(user)) {
+                messagesForUser.addAll(group.getMessages());
+            }
+        }
+
+        return new Feed(user, messagesForUser);
     }
 
     public void banUser(User user) {
-
+        for (Group group : groupList) {
+            if (group.getParticipants().contains(user)) {
+                group.banUser(user);
+            }
+        }
     }
 }
