@@ -33,9 +33,7 @@ public class SocialNetwork {
 
     public void banUser(User user) {
         for (Group group : groupList) {
-            if (group.getParticipants().contains(user)) {
-                group.banUser(user);
-            }
+            group.banUser(user);
         }
     }
 }

@@ -15,7 +15,7 @@ public class Group {
     private final List<User> userList = new ArrayList<>();
     private final List<Message> messageList = new ArrayList<>();
 
-    Set<User> bannedUsers = new HashSet<>();
+    private final Set<User> bannedUsers = new HashSet<>();
 
     public Group(String name, User owner) {
         this.name = name;
