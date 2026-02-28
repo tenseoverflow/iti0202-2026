@@ -18,7 +18,7 @@ public class Admin extends User {
             return;
         }
 
-
+        socialNetwork.banUser(user);
     }
 
     @Override
