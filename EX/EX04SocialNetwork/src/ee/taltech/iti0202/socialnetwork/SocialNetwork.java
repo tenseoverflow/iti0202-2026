@@ -10,7 +10,7 @@ import java.util.Set;
 
 public class SocialNetwork {
 
-    Set<Group> groupList = new HashSet<>();
+    private final Set<Group> groupList = new HashSet<>();
 
     public void registerGroup(Group group) {
         groupList.add(group);

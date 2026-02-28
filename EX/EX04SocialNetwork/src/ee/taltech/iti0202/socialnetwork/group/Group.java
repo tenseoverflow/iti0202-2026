@@ -10,10 +10,10 @@ import java.util.Set;
 
 public class Group {
 
-    String name;
-    User owner;
-    List<User> userList = new ArrayList<>();
-    List<Message> messageList = new ArrayList<>();
+    private String name;
+    private User owner;
+    private final List<User> userList = new ArrayList<>();
+    private final List<Message> messageList = new ArrayList<>();
 
     Set<User> bannedUsers = new HashSet<>();
 
@@ -36,6 +36,8 @@ public class Group {
     }
 
     public void setOwner(User user) {
+        this.addUser(user);
+
         if (userList.contains(user)) {
             owner = user;
         }
