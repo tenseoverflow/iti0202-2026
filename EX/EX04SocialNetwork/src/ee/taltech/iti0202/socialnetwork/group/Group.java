@@ -36,8 +36,6 @@ public class Group {
     }
 
     public void setOwner(User user) {
-        this.addUser(user);
-
         if (userList.contains(user)) {
             owner = user;
         }
