@@ -4,6 +4,7 @@ import ee.taltech.iti0202.socialnetwork.message.Message;
 import ee.taltech.iti0202.socialnetwork.user.User;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -13,6 +14,8 @@ public class Group {
     User owner;
     List<User> userList = new ArrayList<>();
     List<Message> messageList = new ArrayList<>();
+
+    Set<User> bannedUsers = new HashSet<>();
 
     public Group(String name, User owner) {
         this.name = name;
@@ -39,7 +42,7 @@ public class Group {
     }
 
     public void addUser(User user) {
-        if (!userList.contains(user)) {
+        if (!userList.contains(user) && !bannedUsers.contains(user)) {
             userList.add(user);
         }
     }
@@ -59,15 +62,34 @@ public class Group {
     }
 
     public void removeUser(User user) {
+        if (userList.contains(user)) {
+            userList.remove(user);
 
+            if (user.equals(owner)) {
+                if (userList.isEmpty()) {
+                    owner = null;
+                } else {
+                    owner = userList.getFirst();
+                }
+            }
+
+            // for (Message message : messageList) {
+            //     if (message.getAuthor().equals(user)) {
+            //         messageList.remove(message);
+            //     }
+            // }
+            messageList.removeIf(message -> message.getAuthor().equals(user));
+        }
     }
 
     public void banUser(User user) {
+        this.removeUser(user);
 
+        bannedUsers.add(user);
     }
 
     public Set<User> getBannedUsers() {
-        return null;
+        return bannedUsers;
     }
 
 }
