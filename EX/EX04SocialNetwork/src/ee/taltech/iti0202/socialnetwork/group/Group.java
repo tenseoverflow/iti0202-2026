@@ -21,6 +21,7 @@ public class Group {
         this.name = name;
         this.owner = owner;
         this.userList.add(owner);
+        owner.addGroup(this);
     }
 
     public String getName() {
