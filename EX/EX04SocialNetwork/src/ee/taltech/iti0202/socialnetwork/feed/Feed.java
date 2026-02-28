@@ -18,7 +18,7 @@ public class Feed {
         return messages;
     }
 
-    public User getUser(User user) {
+    public User getUser() {
         return this.user;
     }
 }
