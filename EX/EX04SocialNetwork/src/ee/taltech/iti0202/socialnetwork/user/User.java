@@ -28,12 +28,10 @@ public class User {
     }
 
     public void addGroup(Group group) {
-        group.addUser(this);
         groups.add(group);
     }
 
     public void removeGroup(Group group) {
-        group.removeUser(this);
         groups.remove(group);
     }
 

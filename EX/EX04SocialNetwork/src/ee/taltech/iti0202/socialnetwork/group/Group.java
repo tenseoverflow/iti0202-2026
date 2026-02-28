@@ -44,6 +44,7 @@ public class Group {
     public void addUser(User user) {
         if (!userList.contains(user) && !bannedUsers.contains(user)) {
             userList.add(user);
+            user.addGroup(this);
         }
     }
 
@@ -79,6 +80,8 @@ public class Group {
             //     }
             // }
             messageList.removeIf(message -> message.getAuthor().equals(user));
+
+            user.removeGroup(this);
         }
     }
 
