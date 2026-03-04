@@ -48,12 +48,12 @@ public class AnimalStore {
             }
 
             for (Animal animal : getProvide) {
+                if (animal.getColor().equals(color)) {
+                    providedAnimals.add(animal);
+                }
                 if (providedAnimals.size() >= count) {
                     notProvided = false;
                     break;
-                }
-                if (animal.getColor().equals(color)) {
-                    providedAnimals.add(animal);
                 }
             }
         }
