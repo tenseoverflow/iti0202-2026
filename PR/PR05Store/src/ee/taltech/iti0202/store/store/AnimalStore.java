@@ -3,7 +3,9 @@ package ee.taltech.iti0202.store.store;
 import ee.taltech.iti0202.store.animal.Animal;
 import ee.taltech.iti0202.store.animalprovider.AnimalProvider;
 
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 public class AnimalStore {
 
@@ -35,6 +37,16 @@ public class AnimalStore {
      * @return Maximum {count} number of animals with the given type and colour.
      */
     public List<Animal> getAnimals(final Animal.Type animalType, final String color, final int count) {
-        return null;
+        Set<Animal> providedAnimals = new LinkedHashSet<>();
+        boolean notProvided = true;
+        while (notProvided) {
+            List<Animal> getProvide = animalProvider.provide(animalType);
+
+            if (getProvide.isEmpty()) {
+                break;
+            }
+
+
+        }
     }
 }

@@ -22,6 +22,6 @@ public class BuggyAnimalProvider implements AnimalProvider {
     @Override
     public List<Animal> provide(final Animal.Type type) {
         //TODO
-
+        return null;
     }
 }
