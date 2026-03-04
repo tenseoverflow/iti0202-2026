@@ -21,13 +21,15 @@ public class AdvancedThreatScanner extends BaseScanner {
     protected boolean doScan(final Data data) {
         String dataLower = data.content().toLowerCase();
 
+        boolean containsTerm = false;
         for (String term : BLACKLISTED_TERMS) {
             if (dataLower.contains(term)) {
-                return false;
+                containsTerm = true;
+                break;
             }
         }
 
-        return data.content().length() <= MAX_CONTENT_LENGTH || !this.containsSimpleThreats(data);
+        return !containsTerm && data.content().length() <= MAX_CONTENT_LENGTH && !this.containsSimpleThreats(data);
     }
 }
 
