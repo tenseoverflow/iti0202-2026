@@ -3,6 +3,7 @@ package ee.taltech.iti0202.store.store;
 import ee.taltech.iti0202.store.animal.Animal;
 import ee.taltech.iti0202.store.animalprovider.AnimalProvider;
 
+import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
@@ -46,7 +47,17 @@ public class AnimalStore {
                 break;
             }
 
-
+            for (Animal animal : getProvide) {
+                if (providedAnimals.size() >= count) {
+                    notProvided = false;
+                    break;
+                }
+                if (animal.getColor().equals(color)) {
+                    providedAnimals.add(animal);
+                }
+            }
         }
+
+        return new ArrayList<>(providedAnimals);
     }
 }
