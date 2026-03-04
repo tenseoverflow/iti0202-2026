@@ -19,8 +19,15 @@ public class AdvancedThreatScanner extends BaseScanner {
      */
     @Override
     protected boolean doScan(final Data data) {
-        // TODO solution goes here.
-        return false;
+        String dataLower = data.content().toLowerCase();
+
+        for (String term : BLACKLISTED_TERMS) {
+            if (dataLower.toLowerCase().contains(term)) {
+                return true;
+            }
+        }
+
+        return dataLower.length() >= MAX_CONTENT_LENGTH || this.containsSimpleThreats(data);
     }
 }
 

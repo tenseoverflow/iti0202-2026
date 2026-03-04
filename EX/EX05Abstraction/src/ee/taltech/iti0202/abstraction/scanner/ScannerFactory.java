@@ -22,8 +22,7 @@ public class ScannerFactory {
      * @return selected scanner
      */
     public Scanner getScanner(final boolean inProduction) {
-        // TODO solution goes here.
-        return null;
+        return inProduction ? threatScanner : advancedScanner;
     }
 }
 

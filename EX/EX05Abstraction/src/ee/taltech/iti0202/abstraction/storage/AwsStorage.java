@@ -21,7 +21,7 @@ public class AwsStorage implements Storage {
      */
     @Override
     public void upload(final String data) {
-        // TODO solution goes here.
+        bucket.put("aws-object-" + bucket.size(), data);
     }
 
     /**

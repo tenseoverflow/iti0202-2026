@@ -17,8 +17,7 @@ public class EncryptorFactory {
      * @return encryptor implementation
      */
     public Encryptor getEncryptor() {
-        // TODO solution goes here.
-        return null;
+        return customEncryptor;
     }
 }
 

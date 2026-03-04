@@ -25,9 +25,7 @@ public record Data(UUID id, String name, String owner, String content, LocalDate
      * @return new Data object
      */
     public static Data create(final String name, final String owner, final String content) {
-        // TODO solution goes here.
-        return null;
-
+        return new Data(UUID.randomUUID(), name, owner, content, LocalDateTime.now(), Priority.LOW);
     }
 
     /**
@@ -45,8 +43,7 @@ public record Data(UUID id, String name, String owner, String content, LocalDate
      * @return new Data object
      */
     public static Data create(final String name, final String owner, final String content, final Priority priority) {
-        // TODO solution go here.
-        return null;
+        return new Data(UUID.randomUUID(), name, owner, content, LocalDateTime.now(), priority);
     }
 
     /**
@@ -60,8 +57,13 @@ public record Data(UUID id, String name, String owner, String content, LocalDate
      */
     @Override
     public int compareTo(final Data other) {
-        // TODO solution goes here.
-        return 0;
+        if (this.priority.equals(other.priority)) {
+            return 0;
+        } else if (this.priority.equals(Priority.HIGH) && other.priority.equals(Priority.LOW)) {
+            return -1;
+        } else {
+            return 1;
+        }
     }
 }
 

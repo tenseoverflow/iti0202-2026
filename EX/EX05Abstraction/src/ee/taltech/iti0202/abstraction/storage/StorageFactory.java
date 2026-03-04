@@ -28,8 +28,18 @@ public class StorageFactory {
      * @throws IllegalStateException if credentials do not match any supported storage type
      */
     public Storage getStorage(final Map<String, String> credentials) {
-        // TODO solution goes here.
-        return null;
+        if (credentials.containsKey("accessKeyId") && credentials.containsKey("secretAccessKey")
+                && credentials.containsKey("bucketName")) {
+            return awsStorage;
+        } else if (credentials.containsKey("host") && credentials.containsKey("port") && credentials.containsKey(
+                "username") && credentials.containsKey("password") && credentials.containsKey("remotePath")) {
+            return sftpStorage;
+        } else if (credentials.containsKey("url") && credentials.containsKey("username") && credentials.containsKey(
+                "password") && credentials.containsKey("folderPath")) {
+            return webDavStorage;
+        } else {
+            throw new IllegalStateException("Unsupported storage type: missing required credential fields");
+        }
     }
 }
 

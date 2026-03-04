@@ -24,7 +24,12 @@ public class SftpStorage implements Storage {
      */
     @Override
     public void upload(final String data) {
-        // TODO solution goes here.
+        if (directories.isEmpty() || directories.get("uploads" + directories.size()).size() % 10 == 0) {
+            directories.put("uploads" + (directories.size() + 1), new HashMap<>());
+        }
+
+        directories.get("uploads" + directories.size())
+                .put("file-" + (directories.get("uploads" + directories.size()).size() + 1) + ".dat", data);
     }
 
     /**

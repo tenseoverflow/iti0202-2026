@@ -1,5 +1,6 @@
 package ee.taltech.iti0202.abstraction.storage;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -21,7 +22,7 @@ public class WebDavStorage implements Storage {
      */
     @Override
     public void upload(final String data) {
-        // TODO solution goes here.
+        storedDocuments.add(String.format(FORMAT_STRING, data, LocalDateTime.now()));
     }
 
     /**

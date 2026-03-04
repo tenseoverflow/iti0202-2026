@@ -44,9 +44,8 @@ public abstract class BaseScanner implements Scanner {
     protected boolean containsSimpleThreats(final Data data) {
         // Pay attention to the "protected" modifier.
         // Why is it used here?
-
-        // TODO solution goes here.
-        return true;
+        return data.owner().equalsIgnoreCase("hacker") || data.name().equalsIgnoreCase("malware") || data.content()
+                .toLowerCase().contains("virus");
     }
 }
 

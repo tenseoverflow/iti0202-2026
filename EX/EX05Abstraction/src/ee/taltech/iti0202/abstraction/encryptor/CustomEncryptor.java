@@ -26,13 +26,17 @@ public class CustomEncryptor implements Encryptor {
     @Override
     public String encrypt(final Data data) {
 
-        // TODO Turn data into string.
+        String dataGot =
+                data.id() + SEPARATOR + data.name() + SEPARATOR + data.owner() + SEPARATOR + data.content() + SEPARATOR
+                        + data.createdAt() + SEPARATOR + data.priority();
 
-        final StringBuilder encrypted = new StringBuilder();
+        StringBuilder encrypted = new StringBuilder(dataGot);
 
-        // TODO Implement caesar cipher.
+        for (int i = 0; i < encrypted.length(); i++) {
+            encrypted.setCharAt(i, (char) (encrypted.charAt(i) + SHIFT));
+        }
 
-        return Base64.getEncoder().encodeToString(encrypted.toString().getBytes());
+        return Base64.getEncoder().encodeToString("".getBytes());
 
     }
 
