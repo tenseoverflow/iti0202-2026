@@ -18,7 +18,10 @@ public abstract class BaseScanner implements Scanner {
     @Override
     public boolean scan(final Data data) {
         // Common logic for all scanners.
-        // TODO check if data or any of its fields are null.
+        if (data == null || data.owner() == null || data.name() == null || data.content() == null || data.id() == null
+                || data.priority() == null || data.createdAt() == null) {
+            return false;
+        }
 
         return doScan(data);
     }

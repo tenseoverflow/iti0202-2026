@@ -23,11 +23,11 @@ public class AdvancedThreatScanner extends BaseScanner {
 
         for (String term : BLACKLISTED_TERMS) {
             if (dataLower.toLowerCase().contains(term)) {
-                return true;
+                return false;
             }
         }
 
-        return dataLower.length() >= MAX_CONTENT_LENGTH || this.containsSimpleThreats(data);
+        return dataLower.length() <= MAX_CONTENT_LENGTH || !this.containsSimpleThreats(data);
     }
 }
 

@@ -16,7 +16,7 @@ public class ThreatScanner extends BaseScanner {
      */
     @Override
     protected boolean doScan(final Data data) {
-        return this.containsSimpleThreats(data);
+        return !this.containsSimpleThreats(data);
     }
 }
 
