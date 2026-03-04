@@ -1,9 +1,6 @@
 package ee.taltech.iti0202.store.animalprovider;
 
 import ee.taltech.iti0202.store.animal.Animal;
-import ee.taltech.iti0202.store.animal.Hirola;
-import ee.taltech.iti0202.store.animal.Tarantula;
-import ee.taltech.iti0202.store.animal.Wombat;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -41,21 +38,17 @@ public class BuggyAnimalProvider implements AnimalProvider {
             return new LinkedList<>();
         }
 
-        List<Animal> randomAnimals = new LinkedList<>(
-                List.of(new Wombat("red"), new Hirola("blue"), new Tarantula("red"), new Hirola("red"),
-                        new Wombat("black")));
-
         List<Animal> tempList = new ArrayList<>();
-
-        //        for (int i = 0; i < Math.random() * 5; i++) {
-        //            tempList.add(randomAnimals.get(i));
-        //        }
 
         for (Map.Entry<Animal.Type, List<Animal>> entry : animalDatabase.entrySet()) {
             if (entry.getKey().equals(type)) {
                 animalLimit.put(type, animalLimit.get(type) + 1);
                 tempList.addAll(entry.getValue());
             }
+        }
+
+        for (int i = 0; i < Math.random() * 5; i++) {
+            tempList.add(tempList.get(i));
         }
 
         return tempList;
