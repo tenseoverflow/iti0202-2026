@@ -36,7 +36,7 @@ public class CustomEncryptor implements Encryptor {
             encrypted.setCharAt(i, (char) (encrypted.charAt(i) + SHIFT));
         }
 
-        return Base64.getEncoder().encodeToString("".getBytes());
+        return Base64.getEncoder().encodeToString(encrypted.toString().getBytes());
 
     }
 
