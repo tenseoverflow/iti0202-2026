@@ -11,6 +11,8 @@ public class SftpStorage implements Storage {
 
     private final Map<String, Map<String, String>> directories = new HashMap<>();
 
+    private Integer counter = 1;
+
     /**
      * Upload the payload as a new file into the current directory.
      * Files are named "file-{number}.dat" with incrementing numbers.
@@ -28,8 +30,9 @@ public class SftpStorage implements Storage {
             directories.put("uploads" + (directories.size() + 1), new HashMap<>());
         }
 
-        directories.get("uploads" + directories.size())
-                .put("file-" + (directories.get("uploads" + directories.size()).size() + 1) + ".dat", data);
+        Map<String, String> getTheKey = directories.get("uploads" + directories.size());
+
+        getTheKey.put("file-" + (counter++) + ".dat", data);
     }
 
     /**
