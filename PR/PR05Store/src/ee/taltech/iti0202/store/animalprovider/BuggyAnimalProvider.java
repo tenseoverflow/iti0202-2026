@@ -47,9 +47,9 @@ public class BuggyAnimalProvider implements AnimalProvider {
 
         List<Animal> tempList = new ArrayList<>();
 
-        for (int i = 0; i < Math.random() * 5; i++) {
-            tempList.add(randomAnimals.get(i));
-        }
+        //        for (int i = 0; i < Math.random() * 5; i++) {
+        //            tempList.add(randomAnimals.get(i));
+        //        }
 
         for (Map.Entry<Animal.Type, List<Animal>> entry : animalDatabase.entrySet()) {
             if (entry.getKey().equals(type)) {
