@@ -28,7 +28,13 @@ public class Hash2Map<RootKey, K, V> {
      * @return number of values in all inner maps that are instances of the given class
      */
     public static int countValuesOfType(Hash2Map<?, ?, ?> h2m, Class<?> clazz) {
-        return 0;
+        int counter = 0;
+        for (var inner : h2m.getAllValues()) {
+            if (clazz.isAssignableFrom(inner.getClass())) {
+                counter++;
+            }
+        }
+        return counter;
     }
 
     /**
@@ -40,10 +46,15 @@ public class Hash2Map<RootKey, K, V> {
      * @param v   inner map value
      */
     void put(RootKey key, K k, V v) {
-        var innerMap = new HashMap<K, V>();
-        innerMap.put(k, v);
 
-        this.map.put(key, innerMap);
+        if (this.map.containsKey(key)) {
+            this.map.get(key).put(k, v);
+        } else {
+            var innerMap = new HashMap<K, V>();
+            innerMap.put(k, v);
+
+            this.map.put(key, innerMap);
+        }
     }
 
     /**
@@ -62,7 +73,7 @@ public class Hash2Map<RootKey, K, V> {
      * @return set of inner map keys
      */
     Set<K> getKeys(RootKey rootKey) {
-        return map.get(rootKey).keySet();
+        return map.getOrDefault(rootKey, new HashMap<>()).keySet();
     }
 
     /**
@@ -110,7 +121,16 @@ public class Hash2Map<RootKey, K, V> {
      * @return total number of key-value pairs in all inner maps
      */
     public static int countAllEntries(Hash2Map<?, ?, ?> h2m) {
-        return 0;
+        int counter = 0;
+        for (var outer : h2m.getKeys()) {
+            counter++;
+        }
+
+        for (var inner : h2m.getAllValues()) {
+            counter++;
+        }
+
+        return counter;
     }
 
     /**
@@ -125,7 +145,16 @@ public class Hash2Map<RootKey, K, V> {
     public final void merge(Hash2Map<? extends RootKey, ? extends K, ? extends V>... others) {
         for (var other : others) {  // var infers Hash2Map<? extends RootKey, ? extends K, ? extends V>
             for (var entry : other.map.entrySet()) {
-                return;
+                var localRootKey = entry.getKey();
+                if (map.containsKey(localRootKey)) {
+                    for (var inner : entry.getValue().entrySet()) {
+                        map.get(localRootKey).put(inner.getKey(), inner.getValue());
+                    }
+                } else {
+                    for (var inner : entry.getValue().entrySet()) {
+                        this.put(localRootKey, inner.getKey(), inner.getValue());
+                    }
+                }
             }
         }
     }
@@ -161,9 +190,9 @@ public class Hash2Map<RootKey, K, V> {
 
 
         // Kontrolli ka, et kõik järgnevad koodiribad EI kompileeruks:
-        // map1.put(1, 2, "sdf");
-        // List<String> allValues = map1.getAllValues();
-        // Set<Map> keys = map1.getKeys();
-        // map1.getMap(1);
+        //        map1.put(1, 2, "sdf");
+        //        List<String> allValues = map1.getAllValues();
+        //        Set<Map> keys = map1.getKeys();
+        //        map1.getMap(1);
     }
 }
