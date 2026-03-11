@@ -1,5 +1,6 @@
 package ee.taltech.iti0202.generics;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -16,6 +17,19 @@ public class Hash2Map<RootKey, K, V> {
         map = new HashMap<>();
     }
 
+    /**
+     * Count the number of values of a specific type across all inner maps.
+     * <p>
+     * Hint: Class<?> has a method called isAssignableFrom, which checks if
+     * said class is of certain type (or is a child of it)
+     *
+     * @param h2m   the Hash2Map to search
+     * @param clazz the Class object representing the type to count
+     * @return number of values in all inner maps that are instances of the given class
+     */
+    public static int countValuesOfType(Hash2Map<?, ?, ?> h2m, Class<?> clazz) {
+        return 0;
+    }
 
     /**
      * Add key-value pair to inner map
@@ -26,7 +40,10 @@ public class Hash2Map<RootKey, K, V> {
      * @param v   inner map value
      */
     void put(RootKey key, K k, V v) {
-        
+        var innerMap = new HashMap<K, V>();
+        innerMap.put(k, v);
+
+        this.map.put(key, innerMap);
     }
 
     /**
@@ -35,7 +52,7 @@ public class Hash2Map<RootKey, K, V> {
      * @return all root map keys
      */
     Set<RootKey> getKeys() {
-        return null;
+        return map.keySet();
     }
 
     /**
@@ -45,7 +62,7 @@ public class Hash2Map<RootKey, K, V> {
      * @return set of inner map keys
      */
     Set<K> getKeys(RootKey rootKey) {
-        return null;
+        return map.get(rootKey).keySet();
     }
 
     /**
@@ -56,7 +73,7 @@ public class Hash2Map<RootKey, K, V> {
      * @return value
      */
     V get(RootKey rootKey, K k) {
-        return null;
+        return map.get(rootKey).get(k);
     }
 
     /**
@@ -67,7 +84,7 @@ public class Hash2Map<RootKey, K, V> {
      * @return inner map of key-value pairs for the given root key, or an empty map if not found
      */
     Map<K, V> getMap(RootKey rootKey) {
-        return null;
+        return map.getOrDefault(rootKey, new HashMap<>());
     }
 
     /**
@@ -76,7 +93,24 @@ public class Hash2Map<RootKey, K, V> {
      * @return list
      */
     List<V> getAllValues() {
-        return null;
+        var allValues = new ArrayList<V>();
+        for (var entry : map.entrySet()) { // Map.Entry<RootKey, Map<K, V>> asendus, aga tõenäoliselt kehv stiil
+            //            for (V value : entry.getValue().values()) {
+            //                allValues.add(value);
+            //            }
+            allValues.addAll(entry.getValue().values());
+        }
+        return allValues;
+    }
+
+    /**
+     * Count all entries across all root keys and their inner maps.
+     *
+     * @param h2m the Hash2Map to count entries from
+     * @return total number of key-value pairs in all inner maps
+     */
+    public static int countAllEntries(Hash2Map<?, ?, ?> h2m) {
+        return 0;
     }
 
     /**
@@ -91,33 +125,9 @@ public class Hash2Map<RootKey, K, V> {
     public final void merge(Hash2Map<? extends RootKey, ? extends K, ? extends V>... others) {
         for (var other : others) {  // var infers Hash2Map<? extends RootKey, ? extends K, ? extends V>
             for (var entry : other.map.entrySet()) {
-                // TODO
+                return;
             }
         }
-    }
-
-    /**
-     * Count all entries across all root keys and their inner maps.
-     *
-     * @param h2m the Hash2Map to count entries from
-     * @return total number of key-value pairs in all inner maps
-     */
-    public static int countAllEntries(Hash2Map<?, ?, ?> h2m) {
-        return 0;
-    }
-
-    /**
-     * Count the number of values of a specific type across all inner maps.
-     *
-     * Hint: Class<?> has a method called isAssignableFrom, which checks if
-     * said class is of certain type (or is a child of it)
-     *
-     * @param h2m   the Hash2Map to search
-     * @param clazz the Class object representing the type to count
-     * @return number of values in all inner maps that are instances of the given class
-     */
-    public static int countValuesOfType(Hash2Map<?, ?, ?> h2m, Class<?> clazz) {
-        return 0;
     }
 
     public static void main(String[] args) {
