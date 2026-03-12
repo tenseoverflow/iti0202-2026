@@ -3,6 +3,9 @@ package ee.taltech.iti0202.weatherapp.port;
 import ee.taltech.iti0202.weatherapp.measurement.Measurement;
 import ee.taltech.iti0202.weatherapp.observer.Observer;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Default implementation of InputPort.
  * Stores the last written Measurement and notifies registered Observers
@@ -12,6 +15,12 @@ import ee.taltech.iti0202.weatherapp.observer.Observer;
  */
 public class InputPortImpl<T extends Measurement> implements InputPort<T> {
 
+    T lastWritten;
+    List<Observer> observables = new ArrayList<>();
+
+    public InputPortImpl() {
+    }
+
     /**
      * Write data to the port.
      *
@@ -19,12 +28,12 @@ public class InputPortImpl<T extends Measurement> implements InputPort<T> {
      */
     @Override
     public void writeTo(final T data) {
-        // TODO solution goes here.
+        lastWritten = data;
     }
 
     /**
      * Read data from the port.
-     *
+     * <p>
      * Returns the exact same object reference that was last written.
      * The port does not create copies of the data.
      *
@@ -32,8 +41,7 @@ public class InputPortImpl<T extends Measurement> implements InputPort<T> {
      */
     @Override
     public T readFrom() {
-        // TODO solution goes here.
-        return null;
+        return lastWritten;
     }
 
     /**
@@ -43,7 +51,7 @@ public class InputPortImpl<T extends Measurement> implements InputPort<T> {
      */
     @Override
     public void registerObserver(final Observer observer) {
-        // TODO solution goes here.
+        observables.add(observer);
     }
 
     /**
@@ -51,7 +59,9 @@ public class InputPortImpl<T extends Measurement> implements InputPort<T> {
      */
     @Override
     public void notifyObservers() {
-        // TODO solution goes here.
+        for (Observer observer : observables) {
+            observer.onDataAvailable();
+        }
     }
 }
 

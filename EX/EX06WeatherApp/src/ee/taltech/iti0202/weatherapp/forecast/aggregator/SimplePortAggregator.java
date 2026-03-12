@@ -12,28 +12,32 @@ import java.util.List;
 /**
  * Aggregator that listens to three input ports (temperature, humidity, pressure) and groups
  * their latest values into EngineInput objects.
- *
+ * <p>
  * The class is both an Aggregator (data source for the engine) and an Observer
  * (it reacts to new data arriving to any of the ports).
  */
 public class SimplePortAggregator implements Aggregator, Observer {
 
+    InputPort<TemperatureMeasurement> temperatureMeasurementInputPort;
+    InputPort<HumidityMeasurement> humidityMeasurementInputPort;
+    InputPort<PressureMeasurement> pressureMeasurementInputPort;
+
     /**
      * Construct an aggregator bound to the three input ports.
-     *
+     * <p>
      * The aggregator registers itself as an observer on all provided ports
      * so that onDataAvailable() is called when any port receives new data.
      *
      * @param temperaturePort port providing temperature measurements
-     * @param humidityPort port providing humidity measurements
-     * @param pressurePort port providing pressure measurements
+     * @param humidityPort    port providing humidity measurements
+     * @param pressurePort    port providing pressure measurements
      */
-    public SimplePortAggregator(
-            final InputPort<TemperatureMeasurement> temperaturePort,
-            final InputPort<HumidityMeasurement> humidityPort,
-            final InputPort<PressureMeasurement> pressurePort
-    ) {
-        // TODO solution goes here.
+    public SimplePortAggregator(final InputPort<TemperatureMeasurement> temperaturePort,
+                                final InputPort<HumidityMeasurement> humidityPort,
+                                final InputPort<PressureMeasurement> pressurePort) {
+        this.temperatureMeasurementInputPort = temperaturePort;
+        this.humidityMeasurementInputPort = humidityPort;
+        this.pressureMeasurementInputPort = pressurePort;
 
         // register this aggregator as observer to all ports immediately
         register();
@@ -43,7 +47,6 @@ public class SimplePortAggregator implements Aggregator, Observer {
      * Register this aggregator as an observer for all three ports.
      */
     private void register() {
-        // TODO solution goes here.
     }
 
     /**

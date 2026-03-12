@@ -2,8 +2,8 @@ package ee.taltech.iti0202.weatherapp.sensor;
 
 /**
  * Represents a raw data source in the system.
- *
- * A sensor produces non-normalized values that must be converted by an Adapter
+ * <p>
+ * A sensor produces non-normalised values that must be converted by an Adapter
  * into domain-specific Measurement objects before entering the core system.
  *
  * @param <T> type of raw value produced by the sensor

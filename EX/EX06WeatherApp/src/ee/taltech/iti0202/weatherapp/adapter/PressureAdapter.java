@@ -4,7 +4,7 @@ import ee.taltech.iti0202.weatherapp.measurement.PressureMeasurement;
 
 /**
  * Adapter that converts raw pressure data into a PressureMeasurement.
- *
+ * <p>
  * The pressure sensor sends values with a fixed offset removed (actual pressure - 10_000).
  * This adapter restores the real pressure value and produces a domain measurement object.
  */
@@ -19,8 +19,7 @@ public class PressureAdapter implements RawDataAdapter<Integer, PressureMeasurem
      */
     @Override
     public PressureMeasurement adapt(Integer input) {
-        // TODO solution goes here.
-        return null;
+        return new PressureMeasurement(input + 10000);
     }
 }
 

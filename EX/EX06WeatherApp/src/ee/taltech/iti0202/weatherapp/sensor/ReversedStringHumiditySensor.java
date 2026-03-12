@@ -14,8 +14,7 @@ public class ReversedStringHumiditySensor implements Sensor<String> {
      */
     @Override
     public String readData(int data) {
-        // TODO solution goes here.
-        return "";
+        return new StringBuilder(Integer.toString(data)).reverse().toString();
     }
 }
 

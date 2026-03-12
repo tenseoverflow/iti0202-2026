@@ -2,7 +2,7 @@ package ee.taltech.iti0202.weatherapp.adapter;
 
 /**
  * Port adapter that converts external/raw data into a domain representation.
- *
+ * <p>
  * Implementations translate data received from external systems (sensors, APIs, etc.)
  * into internal domain objects used by the application core.
  *

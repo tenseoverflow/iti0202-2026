@@ -15,8 +15,7 @@ public class FahrenheitTemperatureSensor implements Sensor<Integer> {
      */
     @Override
     public Integer readData(int data) {
-        // TODO solution goes here.
-        return 0;
+        return (data * 9 / 5) + 32;
     }
 }
 

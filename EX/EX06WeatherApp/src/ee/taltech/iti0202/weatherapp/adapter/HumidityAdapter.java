@@ -4,7 +4,7 @@ import ee.taltech.iti0202.weatherapp.measurement.HumidityMeasurement;
 
 /**
  * Adapter that converts raw humidity data (reversed string) into a HumidityMeasurement (integer).
- *
+ * <p>
  * The humidity sensor sends values as a reversed numeric string (e.g. "05" represents 50).
  * This adapter restores the original value and produces a domain measurement object.
  */
@@ -19,8 +19,11 @@ public class HumidityAdapter implements RawDataAdapter<String, HumidityMeasureme
      */
     @Override
     public HumidityMeasurement adapt(String input) {
-        // TODO solution goes here.
-        return null;
+        var newStringBuilder = new StringBuilder(input);
+
+        var measurmentReversed = newStringBuilder.reverse().toString();
+
+        return new HumidityMeasurement(Integer.parseInt(measurmentReversed));
     }
 }
 

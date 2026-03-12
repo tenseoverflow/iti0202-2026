@@ -8,6 +8,8 @@ import ee.taltech.iti0202.weatherapp.forecast.Forecast;
  */
 public class OutputPortImpl implements OutputPort {
 
+    Forecast lastProducedForecast;
+
     /**
      * Write data to the port.
      *
@@ -15,7 +17,7 @@ public class OutputPortImpl implements OutputPort {
      */
     @Override
     public void writeTo(final Forecast data) {
-        // TODO solution goes here.
+        lastProducedForecast = data;
     }
 
     /**
@@ -25,8 +27,7 @@ public class OutputPortImpl implements OutputPort {
      */
     @Override
     public Forecast readFrom() {
-        // TODO solution goes here.
-        return null;
+        return lastProducedForecast;
     }
 }
 
