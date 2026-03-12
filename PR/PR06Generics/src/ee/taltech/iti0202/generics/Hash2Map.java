@@ -84,6 +84,10 @@ public class Hash2Map<RootKey, K, V> {
      * @return value
      */
     V get(RootKey rootKey, K k) {
+        if (!map.containsKey(rootKey) || !map.get(rootKey).containsKey(k)) {
+            return null;
+        }
+
         return map.get(rootKey).get(k);
     }
 
