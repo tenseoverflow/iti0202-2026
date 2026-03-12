@@ -122,9 +122,9 @@ public class Hash2Map<RootKey, K, V> {
      */
     public static int countAllEntries(Hash2Map<?, ?, ?> h2m) {
         int counter = 0;
-        for (var outer : h2m.getKeys()) {
-            counter++;
-        }
+        //        for (var outer : h2m.getKeys()) {
+        //            counter++;
+        //        }
 
         for (var inner : h2m.getAllValues()) {
             counter++;
@@ -159,7 +159,7 @@ public class Hash2Map<RootKey, K, V> {
         }
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         var map1 = new Hash2Map<String, String, Integer>();
         map1.put("Estonia", "Paul", 12);
         map1.put("Estonia", "Mari", 17);
