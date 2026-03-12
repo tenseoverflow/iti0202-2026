@@ -30,6 +30,9 @@ public class Hash2Map<RootKey, K, V> {
     public static int countValuesOfType(Hash2Map<?, ?, ?> h2m, Class<?> clazz) {
         int counter = 0;
         for (var inner : h2m.getAllValues()) {
+            if (inner == null) {
+                continue;
+            }
             if (clazz.isAssignableFrom(inner.getClass())) {
                 counter++;
             }
