@@ -85,8 +85,18 @@ public class SimplePortAggregator implements Aggregator, Observer {
         var pressureMeasurement = pressureMeasurementInputPort.readFrom();
         var humidityMeasurement = humidityMeasurementInputPort.readFrom();
 
-        aggregatedData.add(new EngineInput(tempeartureMeasurement.temperature(), pressureMeasurement.pressure(),
-                humidityMeasurement.humidity()));
+        if (pressureMeasurement == null) {
+            return;
+        }
+        if (tempeartureMeasurement == null) {
+            return;
+        }
+        if (humidityMeasurement == null) {
+            return;
+        }
+
+        aggregatedData.add(new EngineInput(tempeartureMeasurement.temperature(), humidityMeasurement.humidity(),
+                pressureMeasurement.pressure()));
     }
 }
 
