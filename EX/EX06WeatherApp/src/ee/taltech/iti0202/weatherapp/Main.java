@@ -28,7 +28,7 @@ public class Main {
      *
      * @param args not used
      */
-    public static void main(final String[] args) {
+    static void main(final String[] args) {
         final FahrenheitTemperatureSensor temperatureSensor = new FahrenheitTemperatureSensor();
         final ReversedStringHumiditySensor humiditySensor = new ReversedStringHumiditySensor();
         final OffsetPressureSensor pressureSensor = new OffsetPressureSensor();
@@ -42,9 +42,7 @@ public class Main {
         final InputPort<PressureMeasurement> pressurePort = new InputPortImpl<>();
         final OutputPort outputPort = new OutputPortImpl();
 
-        final Aggregator aggregator = new SimplePortAggregator(
-                temperaturePort, humidityPort, pressurePort
-        );
+        final Aggregator aggregator = new SimplePortAggregator(temperaturePort, humidityPort, pressurePort);
 
         final NaiveForecastEngine forecastEngine = new NaiveForecastEngine(aggregator);
         final ForecastSystem system = new ForecastSystem(forecastEngine, outputPort);
@@ -62,10 +60,14 @@ public class Main {
             final var rawHumidity = humiditySensor.readData(humidityData.get(i));
             final var rawPressure = pressureSensor.readData(pressureData.get(i));
 
-            // Adapters normalize the data
+            System.out.println("rawTemp = " + rawTemp);
+
+            // Adapters normalise the data
             final var temp = temperatureAdapter.adapt(rawTemp);
             final var humidity = humidityAdapter.adapt(rawHumidity);
             final var pressure = pressureAdapter.adapt(rawPressure);
+
+            System.out.println("temp = " + temp);
 
             // Write normalized data to input ports
             temperaturePort.writeTo(temp);

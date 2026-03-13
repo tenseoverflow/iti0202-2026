@@ -29,6 +29,7 @@ public class InputPortImpl<T extends Measurement> implements InputPort<T> {
     @Override
     public void writeTo(final T data) {
         lastWritten = data;
+        this.notifyObservers();
     }
 
     /**

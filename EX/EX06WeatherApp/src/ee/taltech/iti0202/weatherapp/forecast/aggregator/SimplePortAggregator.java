@@ -7,6 +7,7 @@ import ee.taltech.iti0202.weatherapp.measurement.TemperatureMeasurement;
 import ee.taltech.iti0202.weatherapp.observer.Observer;
 import ee.taltech.iti0202.weatherapp.port.InputPort;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -21,6 +22,8 @@ public class SimplePortAggregator implements Aggregator, Observer {
     InputPort<TemperatureMeasurement> temperatureMeasurementInputPort;
     InputPort<HumidityMeasurement> humidityMeasurementInputPort;
     InputPort<PressureMeasurement> pressureMeasurementInputPort;
+
+    List<EngineInput> aggregatedData = new ArrayList<>();
 
     /**
      * Construct an aggregator bound to the three input ports.
@@ -47,6 +50,9 @@ public class SimplePortAggregator implements Aggregator, Observer {
      * Register this aggregator as an observer for all three ports.
      */
     private void register() {
+        this.temperatureMeasurementInputPort.registerObserver(this);
+        this.pressureMeasurementInputPort.registerObserver(this);
+        this.humidityMeasurementInputPort.registerObserver(this);
     }
 
     /**
@@ -58,8 +64,14 @@ public class SimplePortAggregator implements Aggregator, Observer {
      */
     @Override
     public List<EngineInput> getData() {
-        // TODO solution goes here.
-        return null;
+        var aggregatedDataFinal = new ArrayList<>(aggregatedData);
+        System.out.println("aggregatedData = " + aggregatedData);
+        aggregatedData.removeAll(aggregatedData);
+
+        System.out.println("aggregatedDataFinal = " + aggregatedDataFinal);
+
+
+        return aggregatedDataFinal;
     }
 
     /**
@@ -69,7 +81,12 @@ public class SimplePortAggregator implements Aggregator, Observer {
      */
     @Override
     public void onDataAvailable() {
-        // TODO solution goes here.
+        var tempeartureMeasurement = temperatureMeasurementInputPort.readFrom();
+        var pressureMeasurement = pressureMeasurementInputPort.readFrom();
+        var humidityMeasurement = humidityMeasurementInputPort.readFrom();
+
+        aggregatedData.add(new EngineInput(tempeartureMeasurement.temperature(), pressureMeasurement.pressure(),
+                humidityMeasurement.humidity()));
     }
 }
 

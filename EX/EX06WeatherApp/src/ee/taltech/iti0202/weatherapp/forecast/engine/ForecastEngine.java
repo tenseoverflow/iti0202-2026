@@ -5,9 +5,9 @@ import ee.taltech.iti0202.weatherapp.forecast.aggregator.Aggregator;
 
 /**
  * Base class for all forecast engines.
- *
+ * <p>
  * The engine retrieves aggregated measurement data from the Aggregator and produces a Forecast.
- *
+ * <p>
  * The aggregator acts as a buffered data source — each forecast call consumes
  * the currently available data batch.
  */
