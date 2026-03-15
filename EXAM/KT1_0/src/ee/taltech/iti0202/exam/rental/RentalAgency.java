@@ -71,6 +71,7 @@ public class RentalAgency {
             if (property.equals(propertyAgency) && !propertyAgency.isRented()) {
                 propertyAgency.setRentedForDays(nights);
                 propertyAgency.setClientID(clientID);
+                property.changeAvailability();
 
                 return true;
             }

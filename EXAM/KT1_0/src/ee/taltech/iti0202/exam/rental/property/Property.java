@@ -4,12 +4,13 @@ package ee.taltech.iti0202.exam.rental.property;
  * Represents a general rental unit.
  */
 public class Property {
-    private int id;
+    private final int id;
     private boolean isRented = false;
     private Integer rentedForDays;
     private final String location;
     private final float pricePerNight;
     private Integer clientID;
+    private static int lastId = 0;
 
     /**
      * Constructor for Property.
@@ -20,6 +21,7 @@ public class Property {
     public Property(String location, float pricePerNight) {
         this.location = location;
         this.pricePerNight = pricePerNight;
+        this.id = lastId++;
     }
 
     /**
