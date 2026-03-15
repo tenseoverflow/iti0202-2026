@@ -95,6 +95,6 @@ public class RentalAgency {
 
         property.changeAvailability();
 
-        return money;
+        return money / 2;
     }
 }
