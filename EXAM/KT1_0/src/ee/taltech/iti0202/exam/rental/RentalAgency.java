@@ -1,5 +1,7 @@
 package ee.taltech.iti0202.exam.rental;
 
+import ee.taltech.iti0202.exam.rental.property.Property;
+
 import java.util.ArrayList;
 import java.util.List;
 

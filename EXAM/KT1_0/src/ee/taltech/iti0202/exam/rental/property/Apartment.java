@@ -1,4 +1,4 @@
-package ee.taltech.iti0202.exam.rental;
+package ee.taltech.iti0202.exam.rental.property;
 
 /**
  * Represents a rental apartment located on a certain floor.

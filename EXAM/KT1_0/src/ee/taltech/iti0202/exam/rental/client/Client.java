@@ -1,4 +1,7 @@
-package ee.taltech.iti0202.exam.rental;
+package ee.taltech.iti0202.exam.rental.client;
+
+import ee.taltech.iti0202.exam.rental.RentalAgency;
+import ee.taltech.iti0202.exam.rental.property.Property;
 
 /**
  * Represents a person who can book or cancel rental properties.
