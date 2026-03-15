@@ -86,7 +86,7 @@ public class RentalAgency {
      * @return the amount refunded (0 if the return was invalid)
      */
     public float returnProperty(Property property, int clientID) {
-        if (!this.getAllProperties().contains(property) && !property.isRented() && property.getClientID() != clientID) {
+        if (!this.getAllProperties().contains(property) || !property.isRented() || property.getClientID() != clientID) {
             return 0;
         }
 
