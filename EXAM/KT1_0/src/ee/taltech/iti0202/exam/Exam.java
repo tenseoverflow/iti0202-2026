@@ -45,30 +45,42 @@ public class Exam {
 
         var listOfStrings = new ArrayList<String>();
         for (String word : words) {
+            if (!word.isEmpty()) {
+                continue;
+            }
+
             word = word.toLowerCase();
 
             boolean first = false;
             boolean second = false;
             boolean third = false;
 
-            if (word.contains(firstRow)) {
-                first = true;
-            }
-            if (word.contains(secondRow)) {
-                if (first) {
-                    continue;
+            for (char letter : word.toCharArray()) {
+                for (char fir : firstRow.toCharArray()) {
+                    if (fir == letter) {
+                        first = true;
+                        break;
+                    }
                 }
-                second = true;
-            }
-            if (word.contains(thirdRow)) {
-                if (first || second) {
-                    continue;
+                for (char fir : secondRow.toCharArray()) {
+                    if (fir == letter) {
+                        second = true;
+                        break;
+                    }
                 }
-                third = true;
+                for (char fir : thirdRow.toCharArray()) {
+                    if (fir == letter) {
+                        third = true;
+                        break;
+                    }
+                }
             }
-            if (first || second || third) {
-                listOfStrings.add(word);
+
+            if (first && second || second && third || first && third) {
+                continue;
             }
+
+            listOfStrings.add(word);
         }
         return listOfStrings;
     }
