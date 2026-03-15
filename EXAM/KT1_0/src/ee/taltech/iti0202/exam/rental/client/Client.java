@@ -7,8 +7,9 @@ import ee.taltech.iti0202.exam.rental.property.Property;
  * Represents a person who can book or cancel rental properties.
  */
 public class Client {
-    private int id;
+    private final int id;
     private float money;
+    private static int lastId = 0;
 
     /**
      * Constructor for the Client.
@@ -17,6 +18,7 @@ public class Client {
      */
     public Client(float money) {
         this.money = money;
+        this.id = lastId++;
     }
 
     /**
