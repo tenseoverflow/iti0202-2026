@@ -26,6 +26,10 @@ public class RentalAgency {
      * @param property the property to add to the agency
      */
     public void addProperty(Property property) {
+        if (this.getAllProperties().contains(property)) {
+            return;
+        }
+
         allProperties.add(property);
     }
 

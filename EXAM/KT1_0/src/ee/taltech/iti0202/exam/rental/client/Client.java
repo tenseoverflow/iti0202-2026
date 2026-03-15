@@ -49,9 +49,9 @@ public class Client {
     /**
      * Attempts to book a property through the agency.
      *
-     * @param agency  the rental agency to book through
+     * @param agency   the rental agency to book through
      * @param property the property to book
-     * @param nights  number of nights to book
+     * @param nights   number of nights to book
      * @return true if booking succeeded, false otherwise
      */
     public boolean bookProperty(RentalAgency agency, Property property, int nights) {
@@ -69,12 +69,14 @@ public class Client {
     /**
      * Cancels a previously booked property.
      *
-     * @param agency the rental agency where the booking was made
+     * @param agency   the rental agency where the booking was made
      * @param property the property to cancel
      * @return true if cancellation succeeded and a refund was issued, false otherwise
      */
     public boolean cancelBooking(RentalAgency agency, Property property) {
         float theMoney = agency.returnProperty(property, this.getId());
+
+        money += theMoney;
 
         return theMoney != 0;
     }
