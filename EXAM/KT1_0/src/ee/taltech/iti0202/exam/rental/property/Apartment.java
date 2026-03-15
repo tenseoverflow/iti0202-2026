@@ -9,9 +9,9 @@ public class Apartment extends Property {
     /**
      * Constructor for the Apartment.
      *
-     * @param location     the location of the apartment
+     * @param location      the location of the apartment
      * @param pricePerNight the price per night for the apartment
-     * @param floorNr      the floor number the apartment is located on
+     * @param floorNr       the floor number the apartment is located on
      */
     public Apartment(String location, float pricePerNight, int floorNr) {
         super(location, pricePerNight);
@@ -25,7 +25,7 @@ public class Apartment extends Property {
     public float calculatePrice(int nights) {
         float price = super.calculatePrice(nights);
 
-        return price * (1 + (floorNr / 100));
+        return price * (1 + ((float) floorNr / 100));
     }
 
     /**
