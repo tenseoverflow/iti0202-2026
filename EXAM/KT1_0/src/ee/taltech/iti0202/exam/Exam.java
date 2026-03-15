@@ -39,49 +39,80 @@ public class Exam {
      * @return words that can be typed using only one row of the keyboard.
      */
     public static List<String> canBeWrittenInOneRow(List<String> words) {
-        final String firstRow = "qwertyuiop";
-        final String secondRow = "asdfghjkl";
-        final String thirdRow = "zxcvbnm";
+        final char[] firstRow = "qwertyuiop".toCharArray();
+        final char[] secondRow = "asdfghjkl".toCharArray();
+        final char[] thirdRow = "zxcvbnm".toCharArray();
 
         var listOfStrings = new ArrayList<String>();
+
         for (String word : words) {
-            if (!word.isEmpty()) {
-                continue;
+            char[] wordArray = word.toLowerCase().toCharArray();
+
+            int state = 0;
+
+            for (char i : firstRow) {
+                if (wordArray[0] == i) {
+                    state = 1;
+                    break;
+                }
             }
-
-            word = word.toLowerCase();
-
-            boolean first = false;
-            boolean second = false;
-            boolean third = false;
-
-            for (char letter : word.toCharArray()) {
-                for (char fir : firstRow.toCharArray()) {
-                    if (fir == letter) {
-                        first = true;
-                        break;
-                    }
+            for (char i : secondRow) {
+                if (wordArray[0] == i) {
+                    state = 2;
+                    break;
                 }
-                for (char fir : secondRow.toCharArray()) {
-                    if (fir == letter) {
-                        second = true;
-                        break;
-                    }
-                }
-                for (char fir : thirdRow.toCharArray()) {
-                    if (fir == letter) {
-                        third = true;
-                        break;
-                    }
+            }
+            for (char i : thirdRow) {
+                if (wordArray[0] == i) {
+                    state = 3;
+                    break;
                 }
             }
 
-            if (first && second || second && third || first && third) {
-                continue;
+            boolean foundy = false;
+
+            for (char i : wordArray) {
+                switch (state) {
+                    case 1:
+                        for (char y : firstRow) {
+                            if (i == y) {
+                                foundy = true;
+                                break;
+                            }
+                        }
+                        if (!foundy) {
+                            break;
+                        }
+                    case 2:
+                        for (char y : secondRow) {
+                            if (i == y) {
+                                foundy = true;
+                                break;
+                            }
+                        }
+                        if (!foundy) {
+                            break;
+                        }
+                    case 3:
+                        for (char y : thirdRow) {
+                            if (i == y) {
+                                foundy = true;
+                                break;
+                            }
+                        }
+                        if (!foundy) {
+                            break;
+                        }
+                    default:
+                        break;
+                }
             }
 
-            listOfStrings.add(word);
+            if (foundy) {
+                listOfStrings.add(word);
+            }
         }
+
         return listOfStrings;
     }
 
