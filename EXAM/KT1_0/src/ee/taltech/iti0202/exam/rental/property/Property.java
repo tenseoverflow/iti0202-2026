@@ -13,6 +13,9 @@ public class Property {
 
     /**
      * Constructor for Property.
+     *
+     * @param location      the location of the property
+     * @param pricePerNight the price charged per night
      */
     public Property(String location, float pricePerNight) {
         this.location = location;
@@ -21,6 +24,8 @@ public class Property {
 
     /**
      * Returns the property ID.
+     *
+     * @return the id of the property
      */
     public int getId() {
         return id;
@@ -28,6 +33,8 @@ public class Property {
 
     /**
      * Returns the price per night.
+     *
+     * @return the price charged per night for this property
      */
     public float getPricePerNight() {
         return pricePerNight;
@@ -35,6 +42,8 @@ public class Property {
 
     /**
      * Returns the location of the property.
+     *
+     * @return the location of the property
      */
     public String getLocation() {
         return location;
@@ -42,6 +51,8 @@ public class Property {
 
     /**
      * Returns the ID of the client renting the property.
+     *
+     * @return the id of the client renting this property, or null if not rented
      */
     public Integer getClientID() {
         return clientID;
@@ -49,6 +60,8 @@ public class Property {
 
     /**
      * Returns the number of nights the property is rented for.
+     *
+     * @return number of nights this property is rented for, or null if not rented
      */
     public Integer getRentedForDays() {
         return rentedForDays;
@@ -56,13 +69,17 @@ public class Property {
 
     /**
      * Returns whether the property is currently rented.
+     *
+     * @return true if the property is currently rented, false otherwise
      */
     public boolean isRented() {
         return isRented;
     }
 
     /**
-     * "* Sets the ID of the client renting the property.
+     * Sets the ID of the client renting the property.
+     *
+     * @param clientID id of the client who is renting the property
      */
     public void setClientID(int clientID) {
         this.clientID = clientID;
@@ -70,6 +87,8 @@ public class Property {
 
     /**
      * Sets how many nights the property is rented for.
+     *
+     * @param rentedForDays number of nights the property will be rented for
      */
     public void setRentedForDays(Integer rentedForDays) {
         this.rentedForDays = rentedForDays;
@@ -91,6 +110,9 @@ public class Property {
 
     /**
      * Calculates the total price for a given number of nights.
+     *
+     * @param nights number of nights to calculate price for
+     * @return total price for the given number of nights
      */
     public float calculatePrice(int nights) {
         return nights * this.pricePerNight;
@@ -98,6 +120,8 @@ public class Property {
 
     /**
      * Returns a formatted string with property details.
+     *
+     * @return formatted details of the property
      */
     public String getPropertyDetails() {
         return "Property " + id + " located in " + location + ",\nprice per night: " + pricePerNight + ",\navailable: "

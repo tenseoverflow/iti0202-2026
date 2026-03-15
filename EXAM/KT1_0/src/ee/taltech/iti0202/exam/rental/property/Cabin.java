@@ -8,6 +8,10 @@ public class Cabin extends Property {
 
     /**
      * Constructor for the Cabin
+     *
+     * @param location     the location of the cabin
+     * @param pricePerNight the price per night for the cabin
+     * @param hasFirePlace whether the cabin has a fireplace
      */
     public Cabin(String location, float pricePerNight, boolean hasFirePlace) {
         super(location, pricePerNight);

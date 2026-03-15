@@ -8,6 +8,10 @@ public class Apartment extends Property {
 
     /**
      * Constructor for the Apartment.
+     *
+     * @param location     the location of the apartment
+     * @param pricePerNight the price per night for the apartment
+     * @param floorNr      the floor number the apartment is located on
      */
     public Apartment(String location, float pricePerNight, int floorNr) {
         super(location, pricePerNight);
