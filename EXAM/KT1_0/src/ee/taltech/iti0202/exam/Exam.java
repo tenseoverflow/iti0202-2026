@@ -18,12 +18,12 @@ public class Exam {
      * replaced by that multiple until another multiple is found
      */
     public static int[] tenRun(int[] nums) {
-        int thereIsOne = 0;
+        int thereIsOne = 1;
         for (int i = 0; i < nums.length; i++) {
             if (nums[i] % 10 == 0) {
                 thereIsOne = nums[i];
             }
-            if (thereIsOne != 0) {
+            if (thereIsOne != 1) {
                 nums[i] = thereIsOne;
             }
         }
