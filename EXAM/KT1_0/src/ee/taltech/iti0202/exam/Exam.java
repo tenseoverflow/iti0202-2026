@@ -69,51 +69,50 @@ public class Exam {
                 }
             }
 
-            boolean foundy = false;
+            boolean foundy;
 
-            for (char i : wordArray) {
-                switch (state) {
-                    case 1:
-                        for (char y : firstRow) {
-                            if (i == y) {
-                                foundy = true;
-                                break;
-                            }
-                        }
-                        if (!foundy) {
-                            break;
-                        }
-                    case 2:
-                        for (char y : secondRow) {
-                            if (i == y) {
-                                foundy = true;
-                                break;
-                            }
-                        }
-                        if (!foundy) {
-                            break;
-                        }
-                    case 3:
-                        for (char y : thirdRow) {
-                            if (i == y) {
-                                foundy = true;
-                                break;
-                            }
-                        }
-                        if (!foundy) {
-                            break;
-                        }
-                    default:
-                        break;
-                }
-            }
-
-            if (foundy) {
-                listOfStrings.add(word);
+            switch (state) {
+                case 1:
+                    foundy = isFoundy(firstRow, wordArray);
+                    if (foundy) {
+                        listOfStrings.add(word);
+                    }
+                    break;
+                case 2:
+                    foundy = isFoundy(secondRow, wordArray);
+                    if (foundy) {
+                        listOfStrings.add(word);
+                    }
+                    break;
+                case 3:
+                    foundy = isFoundy(thirdRow, wordArray);
+                    if (foundy) {
+                        listOfStrings.add(word);
+                    }
+                    break;
+                default:
+                    break;
             }
         }
 
         return listOfStrings;
+    }
+
+    private static boolean isFoundy(char[] thirdRow, char[] wordArray) {
+        boolean foundy = false;
+        for (char i : wordArray) {
+            foundy = false;
+            for (char y : thirdRow) {
+                if (i == y) {
+                    foundy = true;
+                    break;
+                }
+            }
+            if (!foundy) {
+                break;
+            }
+        }
+        return foundy;
     }
 
     static void main(String[] args) {
