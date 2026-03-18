@@ -24,7 +24,7 @@ public class CreditAccount extends Account {
     @Override
     public boolean withdraw(int amount) {
         if (this.getBalance() - amount < -creditLimit) {
-            throw new IllegalArgumentException();
+            return false;
         }
 
         return super.withdraw(amount);
