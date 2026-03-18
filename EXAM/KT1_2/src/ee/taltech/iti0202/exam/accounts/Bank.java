@@ -1,7 +1,6 @@
 package ee.taltech.iti0202.exam.accounts;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 public class Bank {
