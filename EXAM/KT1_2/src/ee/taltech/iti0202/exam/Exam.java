@@ -1,7 +1,11 @@
 package ee.taltech.iti0202.exam;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class Exam {
 
@@ -73,7 +77,26 @@ public class Exam {
      * @return list of words that have the maximum frequency
      */
     public List<String> mostFrequentWords(List<String> words) {
-        return null;
+        if (words == null) {
+            return new ArrayList<>();
+        }
+        Map<String, Integer> temp = new HashMap<>();
+        for (String word : words) {
+            if (word == null) {
+                continue;
+            }
+            if (temp.containsKey(word)) {
+                temp.put(word, temp.get(word) + 1);
+            } else {
+                temp.put(word, 1);
+            }
+        }
+
+        System.out.println("temp = " + temp);
+
+        List<String> maxList = new ArrayList<>();
+
+        return maxList;
     }
 
     public static void main(String[] args) {
