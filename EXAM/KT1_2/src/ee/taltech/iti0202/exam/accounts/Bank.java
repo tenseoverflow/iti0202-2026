@@ -14,6 +14,10 @@ public class Bank {
      * @param account account to add
      */
     public void addAccount(Account account) {
+        if (account == null) {
+            return;
+        }
+
         accounts.add(account);
     }
 
