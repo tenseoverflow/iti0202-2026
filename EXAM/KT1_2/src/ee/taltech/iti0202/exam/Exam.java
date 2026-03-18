@@ -2,6 +2,7 @@ package ee.taltech.iti0202.exam;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -91,9 +92,19 @@ public class Exam {
             }
         }
 
-        System.out.println("temp = " + temp);
+        if (temp.isEmpty()) {
+            return new ArrayList<>();
+        }
 
         List<String> maxList = new ArrayList<>();
+
+        int maxValue = Collections.max(temp.values());
+
+        for (Map.Entry<String, Integer> entry : temp.entrySet()) {
+            if (entry.getValue().equals(maxValue)) {
+                maxList.add(entry.getKey());
+            }
+        }
 
         return maxList;
     }
