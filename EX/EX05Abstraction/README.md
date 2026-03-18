@@ -269,7 +269,7 @@ Ja lõpuks on _Main_ klass, mis näitab, kuidas kogu see süsteem töötab.
 Soovitan ka läbi lugeda kommentaarid _Main_ klassis. Nemad räägivad
 ideedest, millel põhineb selle süsteemi disain.
 
-### Klass `Main`
+### Klass `ee.taltech.iti0202.exam.Main`
 
 Pakk: `ee.taltech.iti0202.abstraction`
 

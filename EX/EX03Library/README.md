@@ -31,7 +31,7 @@ Kolmas klass on osaliselt valmis tehtud ning neljandas klassis peate täies mahu
 - [Meetodi ülelaadimine](https://javadoc.pages.taltech.ee/v2/materials/java-intro/method/method-overload)
 - [Enum - konstantide kogumik](https://javadoc.pages.taltech.ee/v2/materials/oop/enum)
 
-### Klass `Main`
+### Klass `ee.taltech.iti0202.exam.Main`
 
 Klass mille kaudu saate katsetada, kas põhifunktsionaalsus toimib.
 

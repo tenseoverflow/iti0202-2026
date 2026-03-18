@@ -38,7 +38,7 @@ See on põhjusega tehtud nii.
 Kuna nimeruum ei ole teadlik klassidest, mida kasutama peab, siis need peab eraldi sisse importima.
 IntelliJ peaks parandust ise soovitama.
 
-### Klass `Main`
+### Klass `ee.taltech.iti0202.exam.Main`
 
 Klass mille kaudu saate katsetada, kas põhifunktsionaalsus toimib.
 

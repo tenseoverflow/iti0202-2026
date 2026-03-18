@@ -136,7 +136,7 @@ import ee.taltech.iti0202.store.animal.Animal;
 import ee.taltech.iti0202.store.animalprovider.TestAnimalProvider;
 import ee.taltech.iti0202.store.store.AnimalStore;
 
-public class Main {
+public class ee.taltech.iti0202.exam.Main {
     public static void main(final String[] args) {
         final AnimalStore store = new AnimalStore(new TestAnimalProvider());
         System.out.println(store.getAnimals(Animal.Type.WOMBAT, "red", 10));
