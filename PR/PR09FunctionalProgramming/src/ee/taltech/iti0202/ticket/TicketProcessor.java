@@ -157,11 +157,8 @@ public class TicketProcessor {
      * @return true if valid, false otherwise
      */
     public boolean isTicketValid(Ticket ticket) {
-        TicketValidator hasNonEmptyTitle =
-                ticket1 -> (!(ticket1.getTitle() == null) || !(ticket1.getTitle().isEmpty()));
-
-        TicketValidator hasPriorityBetween1And5 = ticket1 -> (ticket1.getPriority() <= 5 && ticket1.getPriority() >= 1);
-
-        return validateTicket(ticket, hasNonEmptyTitle) && validateTicket(ticket, hasPriorityBetween1And5);
+        return validateTicket(ticket, ticket1 -> !(ticket1.getTitle() == null)) || validateTicket(ticket,
+                ticket2 -> !(ticket2.getTitle() == null)) || validateTicket(ticket,
+                ticket3 -> (ticket3.getPriority() <= 5 && ticket3.getPriority() >= 1));
     }
 }
