@@ -131,7 +131,7 @@ public class TicketProcessor {
     public List<Ticket> assignUnassignedTickets(List<Ticket> tickets, String assignee) {
         return transformTickets(tickets,
                 ticket -> new Ticket(ticket.getId(), ticket.getTitle(), ticket.getDescription(), ticket.getPriority(),
-                        ticket.getStatus(), ticket.getAssignee().isEmpty() ? assignee : ticket.getAssignee()));
+                        ticket.getStatus(), ticket.getAssignee() == null ? assignee : ticket.getAssignee()));
     }
 
     /**
@@ -159,7 +159,7 @@ public class TicketProcessor {
     public boolean isTicketValid(Ticket ticket) {
         TicketValidator hasNonEmptyTitle = ticket1 -> (!ticket1.getTitle().isEmpty() || !ticket1.getTitle().isBlank());
 
-        TicketValidator hasPriorityBetween1And5 = ticket1 -> (ticket1.getPriority() <= 5 || ticket1.getPriority() >= 1);
+        TicketValidator hasPriorityBetween1And5 = ticket1 -> (ticket1.getPriority() <= 5 && ticket1.getPriority() >= 1);
 
         return validateTicket(ticket, hasNonEmptyTitle) && validateTicket(ticket, hasPriorityBetween1And5);
     }
