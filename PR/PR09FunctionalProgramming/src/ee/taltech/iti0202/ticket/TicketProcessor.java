@@ -157,8 +157,8 @@ public class TicketProcessor {
      * @return true if valid, false otherwise
      */
     public boolean isTicketValid(Ticket ticket) {
-        return validateTicket(ticket, ticket1 -> !(ticket1.getTitle() == null)) || validateTicket(ticket,
-                ticket2 -> !(ticket2.getTitle() == null)) || validateTicket(ticket,
+        return validateTicket(ticket, ticket1 -> !(ticket1.getTitle() == null)) && validateTicket(ticket,
+                ticket2 -> !(ticket2.getTitle() == null)) && validateTicket(ticket,
                 ticket3 -> (ticket3.getPriority() <= 5 && ticket3.getPriority() >= 1));
     }
 }
