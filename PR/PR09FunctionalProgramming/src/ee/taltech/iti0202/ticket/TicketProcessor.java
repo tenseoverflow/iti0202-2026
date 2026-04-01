@@ -99,7 +99,12 @@ public class TicketProcessor {
      * @return tickets that are both high priority and open
      */
     public List<Ticket> getUrgentTickets(List<Ticket> tickets) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        TicketFilter isUrgent = ticket -> ticket.getPriority() >= 4;
+        TicketFilter isOpen = ticket -> ticket.getStatus().equals(TicketStatus.OPEN);
+
+        TicketFilter isUrgentAndOpen = isUrgent.and(isOpen);
+
+        return filterTickets(tickets, isUrgentAndOpen);
     }
 
     /**
@@ -110,7 +115,9 @@ public class TicketProcessor {
      * @return new list with escalated tickets
      */
     public List<Ticket> escalateAllTickets(List<Ticket> tickets) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return transformTickets(tickets,
+                ticket -> new Ticket(ticket.getId(), ticket.getTitle(), ticket.getDescription(),
+                        ticket.getPriority() + 1, ticket.getStatus(), ticket.getAssignee()));
     }
 
     /**
@@ -122,7 +129,9 @@ public class TicketProcessor {
      * @return new list with assignments applied
      */
     public List<Ticket> assignUnassignedTickets(List<Ticket> tickets, String assignee) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return transformTickets(tickets,
+                ticket -> new Ticket(ticket.getId(), ticket.getTitle(), ticket.getDescription(), ticket.getPriority(),
+                        ticket.getStatus(), assignee));
     }
 
     /**
@@ -132,7 +141,8 @@ public class TicketProcessor {
      * @param tickets list of tickets to print
      */
     public void printAllTickets(List<Ticket> tickets) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        processAllTickets(tickets, ticket -> System.out.println(
+                "[" + ticket.getId() + "] " + ticket.getTitle() + " (P" + ticket.getPriority() + ")"));
     }
 
     /**
@@ -147,6 +157,10 @@ public class TicketProcessor {
      * @return true if valid, false otherwise
      */
     public boolean isTicketValid(Ticket ticket) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        TicketValidator hasNonEmptyTitle = ticket1 -> (!ticket1.getTitle().isBlank() || !ticket1.getTitle().isEmpty());
+
+        TicketValidator hasPriorityBetween1And5 = ticket1 -> (ticket1.getPriority() <= 5 || ticket1.getPriority() >= 1);
+
+        return validateTicket(ticket, hasNonEmptyTitle) && validateTicket(ticket, hasPriorityBetween1And5);
     }
 }
