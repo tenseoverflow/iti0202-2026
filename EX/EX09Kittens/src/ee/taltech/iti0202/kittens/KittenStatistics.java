@@ -51,7 +51,7 @@ public final class KittenStatistics {
      * @return an unmodifiable map with kitten IDs as keys and kitten objects as values
      */
     public static Map<Long, Kitten> convertToIdKittenMap(List<Kitten> kittens) {
-        return kittens.stream().collect(Collectors.toMap(Kitten::id, kitten -> kitten));
+        return kittens.stream().collect(Collectors.toUnmodifiableMap(Kitten::id, kitten -> kitten));
     }
 
     /**
