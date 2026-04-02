@@ -3,6 +3,7 @@ package ee.taltech.iti0202.kittens;
 import ee.taltech.iti0202.kittens.http.HttpException;
 import ee.taltech.iti0202.kittens.http.Response;
 
+import java.math.BigDecimal;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.Month;
@@ -159,8 +160,8 @@ public final class KittenStatistics {
      * @param maxLimit the maximum wealth threshold (kittens with wealth greater than this are excluded)
      * @return a list of kittens sorted by wallet balance in descending order, excluding those above the limit
      */
-    public static List<Kitten> sortKittensRichestFirst(List<Kitten> kittens, int maxLimit) {
-        return kittens.stream().filter(kitten -> kitten.wallet() >= maxLimit)
+    public static List<Kitten> sortKittensRichestFirst(List<Kitten> kittens, BigDecimal maxLimit) {
+        return kittens.stream().filter(kitten -> kitten.wallet().compareTo(maxLimit) < 0)
                 .sorted(Comparator.comparing(Kitten::wallet)).toList();
     }
 
@@ -172,8 +173,8 @@ public final class KittenStatistics {
      * @param kittens the list of kittens to analyse
      * @return the total wealth of up to three richest kittens
      */
-    public static int calculateTotalWealthOfUpToThreeRichestKittens(List<Kitten> kittens) {
-        return kittens.stream().sorted(Comparator.comparing(Kitten::wallet)).mapToInt(Kitten::wallet).limit(3).sum();
+    public static BigDecimal calculateTotalWealthOfUpToThreeRichestKittens(List<Kitten> kittens) {
+        return kittens.stream().sorted(Comparator.comparing(Kitten::wallet)).map(Kitten::wallet).limit(3)
+                .reduce(BigDecimal::add).get();
     }
-
 }
