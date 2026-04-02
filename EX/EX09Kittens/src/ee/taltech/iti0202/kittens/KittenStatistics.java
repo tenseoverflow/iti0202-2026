@@ -62,7 +62,7 @@ public final class KittenStatistics {
      * @return a new list with kittens sorted in ascending order by age (younger first)
      */
     public static List<Kitten> sortKittensYoungerFirst(List<Kitten> kittens) {
-        return kittens.stream().sorted(Comparator.comparing(Kitten::birthDate)).toList();
+        return kittens.stream().sorted(Comparator.comparing(Kitten::birthDate).reversed()).toList();
     }
 
     /**
