@@ -7,6 +7,7 @@ import java.math.BigDecimal;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.Month;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
@@ -146,6 +147,10 @@ public final class KittenStatistics {
                                                                        // @formatter:off
 Supplier<Response<FreeHealthcheckCriteria>> criteriaFetcher) {
         // @formatter:on
+        if (kittens.isEmpty()) {
+            return new ArrayList<>();
+        }
+
         var fetchCriteria = criteriaFetcher.get();
 
         if (!fetchCriteria.isOk()) {
