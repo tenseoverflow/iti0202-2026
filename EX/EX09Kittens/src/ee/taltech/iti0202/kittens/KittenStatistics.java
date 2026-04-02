@@ -153,14 +153,14 @@ public final class KittenStatistics {
                                                                        // @formatter:off
 Supplier<Response<FreeHealthcheckCriteria>> criteriaFetcher) {
         // @formatter:on
+        if (kittens.isEmpty()) {
+            return kittens;
+        }
+
         var fetchCriteria = criteriaFetcher.get();
 
         if (!fetchCriteria.isOk()) {
             throw new HttpException(fetchCriteria.httpStatus());
-        }
-
-        if (kittens.isEmpty()) {
-            return kittens;
         }
 
         return kittens.stream().filter(kitten -> (kitten.gender().equals(fetchCriteria.body().gender())
