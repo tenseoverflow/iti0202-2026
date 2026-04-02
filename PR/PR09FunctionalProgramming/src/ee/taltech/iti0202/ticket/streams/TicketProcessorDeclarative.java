@@ -1,6 +1,7 @@
 package ee.taltech.iti0202.ticket.streams;
 
 import ee.taltech.iti0202.ticket.Ticket;
+import ee.taltech.iti0202.ticket.TicketStatus;
 
 import java.util.List;
 import java.util.Optional;
@@ -28,7 +29,7 @@ public class TicketProcessorDeclarative {
      * @return tickets with priority >= 4
      */
     public List<Ticket> getHighPriorityTickets(List<Ticket> tickets) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return tickets.stream().filter(ticket -> ticket.getPriority() >= 4).toList();
     }
 
     /**
@@ -44,7 +45,7 @@ public class TicketProcessorDeclarative {
      * @return list of ticket IDs
      */
     public List<String> getTicketIds(List<Ticket> tickets) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return tickets.stream().map(Ticket::getId).toList();
     }
 
     /**
@@ -55,10 +56,10 @@ public class TicketProcessorDeclarative {
      * - Returns long (not int) - standard for count operations
      *
      * @param tickets list of tickets
-     * @return count of open tickets
+     * @return count of open zazatickets
      */
     public long countOpenTickets(List<Ticket> tickets) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return tickets.stream().filter(ticket -> ticket.getStatus() == TicketStatus.OPEN).count();
     }
 
     /**
@@ -78,7 +79,8 @@ public class TicketProcessorDeclarative {
      * @return Optional containing first urgent ticket, or empty Optional if none found
      */
     public Optional<Ticket> findFirstUrgentTicket(List<Ticket> tickets) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return tickets.stream().filter(ticket -> (ticket.getStatus() == TicketStatus.OPEN && ticket.getPriority() >= 4))
+                .findFirst();
     }
 
     /**
@@ -98,7 +100,7 @@ public class TicketProcessorDeclarative {
      * @return sum of all priorities
      */
     public int calculateTotalPriority(List<Ticket> tickets) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return tickets.stream().mapToInt(Ticket::getPriority).sum();
     }
 
     /**
@@ -115,6 +117,6 @@ public class TicketProcessorDeclarative {
      * @return list of titles from high priority tickets
      */
     public List<String> getHighPriorityTicketTitles(List<Ticket> tickets) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return tickets.stream().filter(ticket -> ticket.getPriority() >= 4).map(Ticket::getTitle).toList();
     }
 }
