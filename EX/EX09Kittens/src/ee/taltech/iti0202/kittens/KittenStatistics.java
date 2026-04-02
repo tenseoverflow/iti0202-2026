@@ -168,7 +168,7 @@ Supplier<Response<FreeHealthcheckCriteria>> criteriaFetcher) {
      */
     public static List<Kitten> sortKittensRichestFirst(List<Kitten> kittens, BigDecimal maxLimit) {
         return kittens.stream().filter(kitten -> kitten.wallet().compareTo(maxLimit) < 0)
-                .sorted(Comparator.comparing(Kitten::wallet)).toList();
+                .sorted(Comparator.comparing(Kitten::wallet).reversed()).toList();
     }
 
     /**
