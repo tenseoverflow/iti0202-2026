@@ -118,7 +118,8 @@ public final class KittenStatistics {
     /**
      * Calculates the age of each kitten in full years.
      * Age is calculated from birthdate to the current date.
-     * Only complete years are counted (e.g., 7 years 11 months 15 days is counted as 7 years).
+     * Only complete years are counted (e.g., 7 years 11 months
+     * 15 days is counted as 7 years).
      * <p>
      * To get current date, use LocalDate.now()
      * Call it as few times as possible
@@ -141,7 +142,9 @@ public final class KittenStatistics {
      * @throws HttpException if the HTTP request fails (status code != 200)
      */
     public static List<Kitten> findKittensEligibleForFreeHealthCheckup(List<Kitten> kittens,
-                                                                       Supplier<Response<FreeHealthcheckCriteria>> criteriaFetcher) {
+            // @formatter:off
+Supplier<Response<FreeHealthcheckCriteria>> criteriaFetcher) {
+        // @formatter:on
         var fetchCriteria = criteriaFetcher.get();
 
         if (!fetchCriteria.isOk()) {

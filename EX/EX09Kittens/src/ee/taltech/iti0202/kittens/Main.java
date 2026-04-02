@@ -17,6 +17,23 @@ import java.util.Set;
  */
 public class Main {
 
+    private static final LocalDate KITTEN_ONE_BIRTH_DATE = LocalDate.of(2022, 3, 14);
+    private static final LocalDate KITTEN_TWO_BIRTH_DATE = LocalDate.of(2023, 7, 21);
+    private static final LocalDate KITTEN_THREE_BIRTH_DATE = LocalDate.of(2021, 1, 5);
+    private static final LocalDate KITTEN_FOUR_BIRTH_DATE = LocalDate.of(2023, 3, 10);
+    private static final LocalDate KITTEN_FIVE_BIRTH_DATE = LocalDate.of(2024, 12, 25);
+
+    private static final long MISSING_KITTEN_ID = 99L;
+
+    private static final LocalDate BORN_IN_2023_FROM = LocalDate.of(2023, 1, 1);
+    private static final LocalDate BORN_IN_2023_TO = LocalDate.of(2023, 12, 31);
+    private static final int FREE_HEALTHCHECK_YEAR = 2023;
+
+    private static final int HTTP_OK = 200;
+    private static final int HTTP_SERVICE_UNAVAILABLE = 503;
+
+    private static final BigDecimal MAX_RICHNESS = new BigDecimal("5000");
+
     /**
      * Main method.
      *
@@ -24,11 +41,11 @@ public class Main {
      */
     public static void main(String[] args) {
         // Sample kittens
-        List<Kitten> kittens = List.of(new Kitten(1L, Gender.MALE, LocalDate.of(2022, 3, 14), new BigDecimal("150.50")),
-                new Kitten(2L, Gender.FEMALE, LocalDate.of(2023, 7, 21), new BigDecimal("3200.00")),
-                new Kitten(3L, Gender.MALE, LocalDate.of(2021, 1, 5), new BigDecimal("80.75")),
-                new Kitten(4L, Gender.FEMALE, LocalDate.of(2023, 3, 10), new BigDecimal("500.00")),
-                new Kitten(5L, Gender.MALE, LocalDate.of(2024, 12, 25), new BigDecimal("9999.99")));
+        List<Kitten> kittens = List.of(new Kitten(1L, Gender.MALE, KITTEN_ONE_BIRTH_DATE, new BigDecimal("150.50")),
+                new Kitten(2L, Gender.FEMALE, KITTEN_TWO_BIRTH_DATE, new BigDecimal("3200.00")),
+                new Kitten(3L, Gender.MALE, KITTEN_THREE_BIRTH_DATE, new BigDecimal("80.75")),
+                new Kitten(4L, Gender.FEMALE, KITTEN_FOUR_BIRTH_DATE, new BigDecimal("500.00")),
+                new Kitten(5L, Gender.MALE, KITTEN_FIVE_BIRTH_DATE, new BigDecimal("9999.99")));
 
         // =====================================================================
         // findById
@@ -37,7 +54,7 @@ public class Main {
         Optional<Kitten> found = KittenStatistics.findById(kittens, 3L);
         System.out.println("Find id=3: " + found);
         // Optional[Kitten[id=3, gender=MALE, birthDate=2021-01-05, wallet=80.75]]
-        Optional<Kitten> notFound = KittenStatistics.findById(kittens, 99L);
+        Optional<Kitten> notFound = KittenStatistics.findById(kittens, MISSING_KITTEN_ID);
         System.out.println("Find id=99: " + notFound);
         // Optional.empty
 
@@ -99,8 +116,8 @@ public class Main {
         // findKittensBornBetween
         // =====================================================================
         System.out.println("\n========== findKittensBornBetween ==========");
-        LocalDate from = LocalDate.of(2023, 1, 1);
-        LocalDate to = LocalDate.of(2023, 12, 31);
+        LocalDate from = BORN_IN_2023_FROM;
+        LocalDate to = BORN_IN_2023_TO;
         Set<Kitten> bornIn2023 = KittenStatistics.findKittensBornBetween(kittens, from, to);
         System.out.println("Born in 2023 (between " + from + " and " + to + "):");
         bornIn2023.forEach(k -> System.out.println("  " + k.id() + " born " + k.birthDate()));
@@ -121,15 +138,16 @@ public class Main {
 
         // Simulate successful HTTP response: criteria = FEMALE kittens born in 2023
         List<Kitten> eligible = KittenStatistics.findKittensEligibleForFreeHealthCheckup(kittens,
-                () -> new Response<>(200, new FreeHealthcheckCriteria(Gender.FEMALE, 2023)));
+                () -> new Response<>(HTTP_OK, new FreeHealthcheckCriteria(Gender.FEMALE, FREE_HEALTHCHECK_YEAR)));
         System.out.println("Eligible (FEMALE, born 2023):");
         eligible.forEach(k -> System.out.println("  " + k));
         // id=2 and id=4
 
         // Simulate failed HTTP response
-        System.out.println("\nSimulating failed HTTP request (status 503):");
+        System.out.println("\nSimulating failed HTTP request (status " + HTTP_SERVICE_UNAVAILABLE + "):");
         try {
-            KittenStatistics.findKittensEligibleForFreeHealthCheckup(kittens, () -> new Response<>(503, null));
+            KittenStatistics.findKittensEligibleForFreeHealthCheckup(kittens,
+                    () -> new Response<>(HTTP_SERVICE_UNAVAILABLE, null));
         } catch (HttpException e) {
             System.out.println("  HttpException with code: " + e.getCode());
             // HttpException with code: 503
@@ -139,8 +157,8 @@ public class Main {
         // sortKittensRichestFirst
         // =====================================================================
         System.out.println("\n========== sortKittensRichestFirst ==========");
-        List<Kitten> richest = KittenStatistics.sortKittensRichestFirst(kittens, new BigDecimal("5000"));
-        System.out.println("Richest first (max 5000):");
+        List<Kitten> richest = KittenStatistics.sortKittensRichestFirst(kittens, MAX_RICHNESS);
+        System.out.println("Richest first (max " + MAX_RICHNESS + "):");
         richest.forEach(k -> System.out.println("  " + k.id() + " wallet=" + k.wallet()));
         // id=2 (3200.00), id=4 (500.00), id=1 (150.50), id=3 (80.75)
         // id=5 excluded (wallet 9999.99 > 5000)
