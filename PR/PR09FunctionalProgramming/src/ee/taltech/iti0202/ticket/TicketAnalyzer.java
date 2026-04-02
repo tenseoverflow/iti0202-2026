@@ -1,5 +1,6 @@
 package ee.taltech.iti0202.ticket;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Function;
@@ -34,7 +35,13 @@ public class TicketAnalyzer {
      * @return new list containing only tickets that match the condition
      */
     public List<Ticket> filterBy(List<Ticket> tickets, Predicate<Ticket> condition) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        List<Ticket> newTickets = new ArrayList<>();
+        for (Ticket ticket : tickets) {
+            if (condition.test(ticket)) {
+                newTickets.add(ticket);
+            }
+        }
+        return newTickets;
     }
 
     /**
@@ -60,7 +67,11 @@ public class TicketAnalyzer {
      * @return list of formatted report strings
      */
     public List<String> generateReports(List<Ticket> tickets, Function<Ticket, String> formatter) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        List<String> temp = new ArrayList<>();
+        for (Ticket ticket : tickets) {
+            temp.add(formatter.apply(ticket));
+        }
+        return temp;
     }
 
     /**
@@ -80,7 +91,9 @@ public class TicketAnalyzer {
      * @param action  action to perform on each ticket
      */
     public void processEach(List<Ticket> tickets, Consumer<Ticket> action) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        for (Ticket ticket : tickets) {
+            action.accept(ticket);
+        }
     }
 
     /**
@@ -106,7 +119,11 @@ public class TicketAnalyzer {
      * @return list of generated tickets
      */
     public List<Ticket> generateTestTickets(int count, Supplier<Ticket> factory) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        var testTickets = new ArrayList<Ticket>();
+        for (int i = 0; i < count; i++) {
+            testTickets.add(factory.get());
+        }
+        return testTickets;
     }
 
 }
