@@ -154,6 +154,10 @@ Supplier<Response<FreeHealthcheckCriteria>> criteriaFetcher) {
             throw new HttpException(fetchCriteria.httpStatus());
         }
 
+        if (kittens.isEmpty()) {
+            return kittens;
+        }
+
         return kittens.stream().filter(kitten -> (kitten.gender().equals(fetchCriteria.body().gender())
                 && kitten.birthDate().getYear() == fetchCriteria.body().year())).toList();
     }
