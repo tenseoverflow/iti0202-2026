@@ -112,7 +112,7 @@ public final class KittenStatistics {
     public static Set<Kitten> findKittensBornBetween(List<Kitten> kittens, LocalDate minBirthDate,
                                                      LocalDate maxBirthDate) {
         return kittens.stream().filter(kitten -> (kitten.birthDate().isAfter(minBirthDate) && kitten.birthDate()
-                .isBefore(maxBirthDate))).collect(Collectors.toSet());
+                .isBefore(maxBirthDate))).collect(Collectors.toUnmodifiableSet());
     }
 
     /**
