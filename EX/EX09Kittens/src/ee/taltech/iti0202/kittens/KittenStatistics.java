@@ -130,6 +130,10 @@ public final class KittenStatistics {
      * @return a list of integers representing each kitten's age in full years
      */
     public static List<Integer> calculateKittensAgesInFullYear(List<Kitten> kittens) {
+        if (kittens.isEmpty()) {
+            return List.of();
+        }
+
         var locale = LocalDate.now().getYear();
 
         return kittens.stream().mapToInt(kitten -> locale - kitten.birthDate().getYear()).boxed().toList();
