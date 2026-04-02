@@ -180,7 +180,7 @@ Supplier<Response<FreeHealthcheckCriteria>> criteriaFetcher) {
      * @return the total wealth of up to three richest kittens
      */
     public static BigDecimal calculateTotalWealthOfUpToThreeRichestKittens(List<Kitten> kittens) {
-        return kittens.stream().sorted(Comparator.comparing(Kitten::wallet)).map(Kitten::wallet).limit(3)
-                .reduce(BigDecimal::add).get();
+        return kittens.stream().map(Kitten::wallet).sorted(Comparator.reverseOrder()).limit(3).reduce(BigDecimal::add)
+                .get();
     }
 }
