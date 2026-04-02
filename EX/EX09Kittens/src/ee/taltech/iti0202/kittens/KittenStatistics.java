@@ -112,7 +112,7 @@ public final class KittenStatistics {
     public static Set<Kitten> findKittensBornBetween(List<Kitten> kittens, LocalDate minBirthDate,
                                                      LocalDate maxBirthDate) {
         return kittens.stream().filter(kitten -> (kitten.birthDate().isAfter(minBirthDate) && kitten.birthDate()
-                .isAfter(maxBirthDate))).collect(Collectors.toSet());
+                .isBefore(maxBirthDate))).collect(Collectors.toSet());
     }
 
     /**
@@ -142,7 +142,7 @@ public final class KittenStatistics {
      * @throws HttpException if the HTTP request fails (status code != 200)
      */
     public static List<Kitten> findKittensEligibleForFreeHealthCheckup(List<Kitten> kittens,
-            // @formatter:off
+                                                                       // @formatter:off
 Supplier<Response<FreeHealthcheckCriteria>> criteriaFetcher) {
         // @formatter:on
         var fetchCriteria = criteriaFetcher.get();
