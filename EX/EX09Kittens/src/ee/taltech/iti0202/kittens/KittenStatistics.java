@@ -167,7 +167,7 @@ Supplier<Response<FreeHealthcheckCriteria>> criteriaFetcher) {
      * @return a list of kittens sorted by wallet balance in descending order, excluding those above the limit
      */
     public static List<Kitten> sortKittensRichestFirst(List<Kitten> kittens, BigDecimal maxLimit) {
-        return kittens.stream().filter(kitten -> kitten.wallet().compareTo(maxLimit) < 0)
+        return kittens.stream().filter(kitten -> kitten.wallet().compareTo(maxLimit) <= 0)
                 .sorted(Comparator.comparing(Kitten::wallet).reversed()).toList();
     }
 
