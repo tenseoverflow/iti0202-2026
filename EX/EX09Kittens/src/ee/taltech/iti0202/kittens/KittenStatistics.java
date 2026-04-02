@@ -6,6 +6,7 @@ import ee.taltech.iti0202.kittens.http.Response;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.Month;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -49,8 +50,7 @@ public final class KittenStatistics {
      * @return an unmodifiable map with kitten IDs as keys and kitten objects as values
      */
     public static Map<Long, Kitten> convertToIdKittenMap(List<Kitten> kittens) {
-        throw new UnsupportedOperationException("Not implemented yet");
-        return kittens.stream().map(Kitten::id).collect(Collectors.toMap());
+        return kittens.stream().collect(Collectors.toMap(Kitten::id, kitten -> kitten));
     }
 
     /**
@@ -61,8 +61,7 @@ public final class KittenStatistics {
      * @return a new list with kittens sorted in ascending order by age (younger first)
      */
     public static List<Kitten> sortKittensYoungerFirst(List<Kitten> kittens) {
-        throw new UnsupportedOperationException("Not implemented yet");
-        return kittens.stream().sorted().toList();
+        return kittens.stream().sorted(Comparator.comparing(Kitten::birthDate)).toList();
     }
 
     /**
@@ -73,8 +72,7 @@ public final class KittenStatistics {
      * @return an Optional containing the oldest kitten if the list is not empty, otherwise an empty Optional
      */
     public static Optional<Kitten> findOldestKitten(List<Kitten> kittens) {
-        throw new UnsupportedOperationException("Not implemented yet");
-        return kittens.stream().map().findFirst();
+        return kittens.stream().max(Comparator.comparing(Kitten::birthDate));
     }
 
     /**
@@ -86,7 +84,7 @@ public final class KittenStatistics {
      * @return a list of kittens born on the specified day of the week
      */
     public static List<Kitten> findKittensBornOnDayOfWeek(List<Kitten> kittens, DayOfWeek dayOfWeek) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return kittens.stream().filter(kitten -> kitten.birthDate().getDayOfWeek().equals(dayOfWeek)).toList();
     }
 
     /**
@@ -98,7 +96,7 @@ public final class KittenStatistics {
      * @return a list of kittens born in the specified month
      */
     public static List<Kitten> findKittensBornInMonth(List<Kitten> kittens, Month month) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return kittens.stream().filter(kitten -> kitten.birthDate().getMonth().equals(month)).toList();
     }
 
     /**
@@ -112,7 +110,8 @@ public final class KittenStatistics {
      */
     public static Set<Kitten> findKittensBornBetween(List<Kitten> kittens, LocalDate minBirthDate,
                                                      LocalDate maxBirthDate) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return kittens.stream().filter(kitten -> (kitten.birthDate().isAfter(minBirthDate) && kitten.birthDate()
+                .isAfter(maxBirthDate))).collect(Collectors.toSet());
     }
 
     /**
@@ -127,7 +126,7 @@ public final class KittenStatistics {
      * @return a list of integers representing each kitten's age in full years
      */
     public static List<Integer> calculateKittensAgesInFullYear(List<Kitten> kittens) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return kittens.stream().map(kitten -> LocalDate.now().getYear() - kitten.birthDate().getYear()).toList();
     }
 
     /**
@@ -142,7 +141,14 @@ public final class KittenStatistics {
      */
     public static List<Kitten> findKittensEligibleForFreeHealthCheckup(List<Kitten> kittens,
                                                                        Supplier<Response<FreeHealthcheckCriteria>> criteriaFetcher) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        var fetchCriteria = criteriaFetcher.get();
+
+        if (!fetchCriteria.isOk()) {
+            throw new HttpException(fetchCriteria.httpStatus());
+        }
+
+        return kittens.stream().filter(kitten -> (kitten.gender().equals(fetchCriteria.body().gender())
+                && kitten.birthDate().getYear() == fetchCriteria.body().year())).toList();
     }
 
     /**
@@ -154,7 +160,8 @@ public final class KittenStatistics {
      * @return a list of kittens sorted by wallet balance in descending order, excluding those above the limit
      */
     public static List<Kitten> sortKittensRichestFirst(List<Kitten> kittens, int maxLimit) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return kittens.stream().filter(kitten -> kitten.wallet() >= maxLimit)
+                .sorted(Comparator.comparing(Kitten::wallet)).toList();
     }
 
     /**
@@ -162,11 +169,11 @@ public final class KittenStatistics {
      * If there are fewer than three kittens, sums the wealth of all available kittens.
      * Uses BigDecimal for accurate financial calculations without floating-point errors.
      *
-     * @param kittens the list of kittens to analyze
+     * @param kittens the list of kittens to analyse
      * @return the total wealth of up to three richest kittens
      */
     public static int calculateTotalWealthOfUpToThreeRichestKittens(List<Kitten> kittens) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return kittens.stream().sorted(Comparator.comparing(Kitten::wallet)).mapToInt(Kitten::wallet).limit(3).sum();
     }
 
 }
