@@ -134,9 +134,15 @@ public final class KittenStatistics {
             return List.of();
         }
 
-        var locale = LocalDate.now().getYear();
+        var locale = LocalDate.now();
 
-        return kittens.stream().mapToInt(kitten -> locale - kitten.birthDate().getYear()).boxed().toList();
+        return kittens.stream().mapToInt(kitten -> {
+            if (kitten.birthDate().getDayOfYear() > locale.getDayOfYear()) {
+                return locale.getYear() - kitten.birthDate().getYear() - 1;
+            } else {
+                return locale.getYear() - kitten.birthDate().getYear();
+            }
+        }).boxed().toList();
     }
 
     /**
