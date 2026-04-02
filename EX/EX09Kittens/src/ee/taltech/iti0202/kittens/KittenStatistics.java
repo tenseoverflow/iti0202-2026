@@ -73,7 +73,7 @@ public final class KittenStatistics {
      * @return an Optional containing the oldest kitten if the list is not empty, otherwise an empty Optional
      */
     public static Optional<Kitten> findOldestKitten(List<Kitten> kittens) {
-        return kittens.stream().max(Comparator.comparing(Kitten::birthDate));
+        return kittens.stream().min(Comparator.comparing(Kitten::birthDate));
     }
 
     /**
