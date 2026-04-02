@@ -11,6 +11,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Supplier;
+import java.util.stream.Collectors;
 
 public final class KittenStatistics {
     private KittenStatistics() { }
@@ -24,7 +25,7 @@ public final class KittenStatistics {
      * @return an Optional containing the kitten if found, or empty Optional if not found
      */
     public static Optional<Kitten> findById(List<Kitten> kittens, Long id) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return kittens.stream().filter(kitten -> kitten.id().equals(id)).findFirst();
     }
 
     /**
@@ -36,7 +37,7 @@ public final class KittenStatistics {
      * @return a list of kittens with the specified gender
      */
     public static List<Kitten> findKittensByGender(List<Kitten> kittens, Gender gender) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return kittens.stream().filter(kitten -> kitten.gender().equals(gender)).toList();
     }
 
     /**
@@ -49,6 +50,7 @@ public final class KittenStatistics {
      */
     public static Map<Long, Kitten> convertToIdKittenMap(List<Kitten> kittens) {
         throw new UnsupportedOperationException("Not implemented yet");
+        return kittens.stream().map(Kitten::id).collect(Collectors.toMap());
     }
 
     /**
@@ -60,6 +62,7 @@ public final class KittenStatistics {
      */
     public static List<Kitten> sortKittensYoungerFirst(List<Kitten> kittens) {
         throw new UnsupportedOperationException("Not implemented yet");
+        return kittens.stream().sorted().toList();
     }
 
     /**
@@ -71,6 +74,7 @@ public final class KittenStatistics {
      */
     public static Optional<Kitten> findOldestKitten(List<Kitten> kittens) {
         throw new UnsupportedOperationException("Not implemented yet");
+        return kittens.stream().map().findFirst();
     }
 
     /**
