@@ -128,9 +128,8 @@ public final class KittenStatistics {
      * @return a list of integers representing each kitten's age in full years
      */
     public static List<Integer> calculateKittensAgesInFullYear(List<Kitten> kittens) {
-        var localNow = LocalDate.now().getYear();
-
-        return kittens.stream().map(kitten -> localNow - kitten.birthDate().getYear()).toList();
+        return kittens.stream().mapToInt(kitten -> LocalDate.now().getYear() - kitten.birthDate().getYear()).boxed()
+                .toList();
     }
 
     /**
