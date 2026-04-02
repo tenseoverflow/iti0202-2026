@@ -7,7 +7,6 @@ import java.math.BigDecimal;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.Month;
-import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
@@ -112,8 +111,10 @@ public final class KittenStatistics {
      */
     public static Set<Kitten> findKittensBornBetween(List<Kitten> kittens, LocalDate minBirthDate,
                                                      LocalDate maxBirthDate) {
-        return kittens.stream().filter(kitten -> (kitten.birthDate().isAfter(minBirthDate) && kitten.birthDate()
-                .isBefore(maxBirthDate))).collect(Collectors.toUnmodifiableSet());
+        return kittens.stream().filter(kitten -> (
+                        (kitten.birthDate().isAfter(minBirthDate) || kitten.birthDate().isEqual(minBirthDate)) && (
+                                kitten.birthDate().isBefore(maxBirthDate) || kitten.birthDate().isEqual(maxBirthDate))))
+                .collect(Collectors.toUnmodifiableSet());
     }
 
     /**
@@ -147,10 +148,6 @@ public final class KittenStatistics {
                                                                        // @formatter:off
 Supplier<Response<FreeHealthcheckCriteria>> criteriaFetcher) {
         // @formatter:on
-        if (kittens.isEmpty()) {
-            return new ArrayList<>();
-        }
-
         var fetchCriteria = criteriaFetcher.get();
 
         if (!fetchCriteria.isOk()) {
