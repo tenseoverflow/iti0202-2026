@@ -137,7 +137,7 @@ public final class KittenStatistics {
         var locale = LocalDate.now();
 
         return kittens.stream().mapToInt(kitten -> {
-            if (kitten.birthDate().getDayOfYear() > locale.getDayOfYear()) {
+            if (kitten.birthDate().getDayOfYear() >= locale.getDayOfYear()) {
                 return locale.getYear() - kitten.birthDate().getYear() - 1;
             } else {
                 return locale.getYear() - kitten.birthDate().getYear();
