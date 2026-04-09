@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- TODO Part 2.2: Fill in groupId, artifactId, and version -->
+    <groupId>TODO</groupId>
+    <artifactId>TODO</artifactId>
+    <version>TODO</version>
+    <packaging>jar</packaging>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- TODO Part 2.2: Set the Java version to 17 for both compiler properties below -->
+        <maven.compiler.source>TODO</maven.compiler.source>
+        <maven.compiler.target>TODO</maven.compiler.target>
+    </properties>
+
+    <dependencies>
+
+        <!-- TODO Part 2.2: Add the Gson dependency here (com.google.code.gson : gson : 2.10.1) -->
+
+
+        <!-- JUnit 5 — already provided, do not change -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.10.2</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- TODO Part 4.1: Add jackson-databind 2.9.0 here when you reach Part 4 -->
+
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- TODO Part 2.2: Add the maven-compiler-plugin here and configure it for Java 17 -->
+
+            <!-- Surefire — runs JUnit 5 tests, already provided -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.2.5</version>
+            </plugin>
+        </plugins>
+
+        <!-- TODO Part 4.3: Add a <dependencyManagement> block ABOVE <build> to pin Gson to 2.10.1 -->
+    </build>
+
+</project>
