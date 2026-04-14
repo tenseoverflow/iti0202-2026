@@ -1,6 +1,11 @@
 package ee.taltech.iti0202.searchengine;
 
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
 import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class SearchEngineTest {
 
@@ -9,7 +14,7 @@ public class SearchEngineTest {
     public static ISearchEngine solution = new SearchEngineImpl();
     private ISearchEngine searchEngine;
 
-    // Replace this comment with either @BeforeMethod (for TestNG) or @BeforeEach (JUnit5)
+    @BeforeEach
     public void setup() {
         this.searchEngine = solution;
     }
@@ -27,4 +32,55 @@ public class SearchEngineTest {
         assertEquals(List.of("Tallinn"), result);   // Also missing an import, fix
     }
 
+    @Test
+    public void testCaseInsensitiveMatching() {
+        // Arr
+        List<String> items = List.of("Tallinn", "Riga", "Vilnius");
+        String query = "taLLinn";
+
+        // Act
+        List<String> result = searchEngine.search(items, query);
+
+        // Assert
+        assertEquals(List.of("Tallinn"), result);   // Also missing an import, fix
+    }
+
+    @Test
+    public void testPartialMatching() {
+        // Arr
+        List<String> items = List.of("Tallinn", "Riga", "Vilnius", "Pärnu linn");
+        String query = "linn";
+
+        // Act
+        List<String> result = searchEngine.search(items, query);
+
+        // Assert
+        assertEquals(List.of("Tallinn", "Pärnu linn"), result);   // Also missing an import, fix
+    }
+
+    @Test
+    public void testMultiKeywordMatching() {
+        // Arr
+        List<String> items = List.of("Tallinn", "Riga", "Vilnius", "Pärnu linn", "Pärnu rand");
+        String query = "Pärnu linn";
+
+        // Act
+        List<String> result = searchEngine.search(items, query);
+
+        // Assert
+        assertEquals(List.of("Pärnu linn", "Pärnu rand", "Tallinn"), result);   // Also missing an import, fix
+    }
+
+    @Test
+    public void testExclusionMatching() {
+        // Arr
+        List<String> items = List.of("Tallinn", "Riga", "Vilnius", "Pärnu linn", "Pärnu rand");
+        String query = "Pärnu !linn";
+
+        // Act
+        List<String> result = searchEngine.search(items, query);
+
+        // Assert
+        assertEquals(List.of("Pärnu rand"), result);   // Also missing an import, fix
+    }
 }
