@@ -1,0 +1,33 @@
+// build.gradle — Gradle build script for the MXBuildTools exercise
+// Complete all TODO comments as instructed in the README.
+
+// TODO Part 3.3: Apply the 'java' plugin so Gradle knows this is a Java project
+// TODO Part 3.3: Apply the 'application' plugin so you can use ./gradlew run
+
+// TODO Part 3.3: Set the main class for the application plugin
+//   application {
+//       mainClass = 'ee.taltech.iti0202.buildtools.Main'
+//   }
+
+// TODO Part 3.3: Set Java source compatibility to 17
+//   java {
+//       sourceCompatibility = JavaVersion.VERSION_17
+//       targetCompatibility = JavaVersion.VERSION_17
+//   }
+
+// TODO Part 3.3: Declare mavenCentral() as the repository inside a repositories { } block
+
+// TODO Part 3.3: Add the following inside a dependencies { } block:
+//   - implementation 'com.google.code.gson:gson:2.10.1'
+//   - testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+
+// TODO Part 3.3: Enable JUnit Platform for test execution:
+//   test {
+//       useJUnitPlatform()
+//   }
+
+// TODO Part 4.1: Add 'implementation com.fasterxml.jackson.core:jackson-databind:2.9.0'
+//               inside your dependencies block when you reach Part 4.
+
+// TODO Part 4.3: Add a resolutionStrategy block inside configurations.all { } to force
+//               Gson to version 2.10.1 when you reach Part 4.3.
