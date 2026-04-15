@@ -12,6 +12,9 @@ public class SearchEngineImpl implements ISearchEngine {
         if (query.isEmpty()) {
             return List.of();
         }
+        if (query.isBlank()) {
+            return List.of();
+        }
 
         List<String> exactMatches = new ArrayList<>();
         List<String> partialMatches = new ArrayList<>();
