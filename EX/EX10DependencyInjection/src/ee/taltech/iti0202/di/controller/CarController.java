@@ -6,6 +6,7 @@ import ee.taltech.iti0202.di.service.CarService;
  * The Car controller.
  */
 public class CarController {
+    CarService service;
 
     /**
      * Instantiates a new Car controller.
@@ -13,7 +14,7 @@ public class CarController {
      * @param service the car service
      */
     public CarController(CarService service) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        this.service = service;
     }
 
     /**
@@ -23,6 +24,21 @@ public class CarController {
      * @return the response
      */
     public String handleRequest(String request) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (request.equals("/get_cars")) {
+            return service.getAllCars();
+        } else if (request.startsWith("/get_cars?price_lower=")) {
+            Integer lower = request.substring();
+        } else if (request.startsWith("/get_cars?color=")) {
+
+        } else if (request.startsWith("/get_cars?newer_than=")) {
+
+        } else if (request.startsWith("/get_cars?older_than=")) {
+
+        } else if (request.startsWith("/get_car?make=") && request.startsWith("/get_car?model=")) {
+
+        } else if (request.startsWith("/delete_car?make=") && request.startsWith("/delete_car?model=")) {
+
+        }
+        return "Not found";
     }
 }

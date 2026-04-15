@@ -1,11 +1,16 @@
 package ee.taltech.iti0202.di.service;
 
+import ee.taltech.iti0202.di.repository.Car;
 import ee.taltech.iti0202.di.repository.CarRepository;
+
+import java.math.BigDecimal;
+import java.util.List;
 
 /**
  * The Car service.
  */
 public class CarService {
+    CarRepository carRepository;
 
     /**
      * Instantiates a new Car service.
@@ -13,7 +18,7 @@ public class CarService {
      * @param carRepository the car repository
      */
     public CarService(CarRepository carRepository) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        this.carRepository = carRepository;
     }
 
     /**
@@ -22,7 +27,9 @@ public class CarService {
      * @return all cars as a string
      */
     public String getAllCars() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        List<Car> allCars = carRepository.getAllCars();
+
+        return allCars.toString();
     }
 
     /**
@@ -34,7 +41,16 @@ public class CarService {
      * or "Invalid arguments" if any of the given arguments cannot be parsed as BigDecimal.
      */
     public String findCarsInPriceRange(String start, String end) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        BigDecimal startBigDecimal = BigDecimal.valueOf(Long.parseLong(start));
+        BigDecimal endBigDecimal = BigDecimal.valueOf(Long.parseLong(end));
+
+        if (endBigDecimal.compareTo(startBigDecimal) < 0) {
+            return "Lower price must be less than upper price";
+        }
+
+        List<Car> carsBetween = carRepository.findCarsInPriceRange(startBigDecimal, endBigDecimal);
+
+        return carsBetween.toString();
     }
 
     /**
@@ -44,7 +60,7 @@ public class CarService {
      * @return suitable cars as a string
      */
     public String findCarsByColor(String color) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return carRepository.findCarsByColor(color).toString();
     }
 
     /**
@@ -54,7 +70,17 @@ public class CarService {
      * @return suitable cars as a string, or "Invalid argument" if given argument is not an integer
      */
     public String findCarsNewerThan(String year) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        Integer yearInteger;
+
+        try {
+            yearInteger = Integer.valueOf(year);
+        } catch (NumberFormatException e) {
+            return "Invalid argument";
+        }
+
+        List<Car> newerCars = carRepository.findCarsNewerThan(yearInteger);
+
+        return newerCars.toString();
     }
 
     /**
@@ -64,7 +90,17 @@ public class CarService {
      * @return suitable cars as a string, or "Invalid argument" if given argument is not an integer
      */
     public String findCarsOlderThan(String year) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        Integer yearInteger;
+
+        try {
+            yearInteger = Integer.valueOf(year);
+        } catch (NumberFormatException e) {
+            return "Invalid argument";
+        }
+
+        List<Car> olderCars = carRepository.findCarsOlderThan(yearInteger);
+
+        return olderCars.toString();
     }
 
     /**
@@ -75,7 +111,11 @@ public class CarService {
      * @return the car as a string, or "Car not found" if the car doesn't exist
      */
     public String getCarByMakeAndModel(String make, String model) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (!carRepository.existsByMakeAndModel(make, model)) {
+            return "Car not found";
+        }
+
+        return carRepository.getCarByMakeAndModel(make, model).toString();
     }
 
     /**
@@ -87,7 +127,17 @@ public class CarService {
      * "Car not found" if car doesn't exist
      */
     public String deleteCarByMakeAndModel(String make, String model) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (!carRepository.existsByMakeAndModel(make, model)) {
+            return "Car not found";
+        }
+
+        boolean isCarDeleted = carRepository.deleteCarByMakeAndModel(make, model);
+
+        if (isCarDeleted) {
+            return "Car was successfully deleted";
+        } else {
+            return "Error while deleting car";
+        }
     }
 
 }
