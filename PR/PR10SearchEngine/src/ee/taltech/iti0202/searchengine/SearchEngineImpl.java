@@ -28,8 +28,8 @@ public class SearchEngineImpl implements ISearchEngine {
         List<String> dos = new ArrayList<>();
 
         for (String multi : queryMulti) {
-            if (multi.length() <= 2) {
-                continue;
+            if (multi.length() < 2) {
+                return List.of();
             }
 
             if (multi.charAt(0) == '!') {
