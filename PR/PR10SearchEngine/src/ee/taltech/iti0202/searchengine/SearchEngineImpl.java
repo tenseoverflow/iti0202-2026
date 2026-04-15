@@ -13,10 +13,6 @@ public class SearchEngineImpl implements ISearchEngine {
             return List.of();
         }
 
-        if (query.length() <= 2) {
-            return List.of();
-        }
-
         List<String> exactMatches = new ArrayList<>();
         List<String> partialMatches = new ArrayList<>();
         List<String> fullMatches = new ArrayList<>();
@@ -29,6 +25,10 @@ public class SearchEngineImpl implements ISearchEngine {
         List<String> dos = new ArrayList<>();
 
         for (String multi : queryMulti) {
+            if (multi.length() <= 2) {
+                return List.of();
+            }
+
             if (multi.charAt(0) == '!') {
                 donts.add(multi.substring(1));
             } else {
