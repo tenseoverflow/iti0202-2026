@@ -27,7 +27,7 @@ public class CarController {
         if (request.equals("/get_cars")) {
             return service.getAllCars();
         } else if (request.startsWith("/get_cars?price_lower=") || request.startsWith("/get_cars?price_upper=")) {
-            Integer lower = Integer.valueOf();
+
         } else if (request.startsWith("/get_cars?color=")) {
 
         } else if (request.startsWith("/get_cars?newer_than=")) {
