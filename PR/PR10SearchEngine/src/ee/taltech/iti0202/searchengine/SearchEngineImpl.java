@@ -17,10 +17,13 @@ public class SearchEngineImpl implements ISearchEngine {
             return List.of();
         }
 
+        List<String> exactMatches = new ArrayList<>();
         List<String> partialMatches = new ArrayList<>();
         List<String> fullMatches = new ArrayList<>();
 
-        String[] queryMulti = query.toLowerCase().split(" ");
+        String lowerQuery = query.toLowerCase();
+
+        String[] queryMulti = lowerQuery.split(" ");
 
         List<String> donts = new ArrayList<>();
         List<String> dos = new ArrayList<>();
@@ -34,6 +37,11 @@ public class SearchEngineImpl implements ISearchEngine {
         }
 
         for (String i : items) {
+            if (i.equalsIgnoreCase(query)) {
+                exactMatches.add(i);
+                continue;
+            }
+
             for (String doers : dos) {
                 Pattern fullWord = Pattern.compile("(?<!\\p{L})" + Pattern.quote(doers) + "(?!\\p{L})",
                         Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
@@ -61,6 +69,7 @@ public class SearchEngineImpl implements ISearchEngine {
         System.out.println("fullMatches = " + fullMatches);
         System.out.println("partialMatches = " + partialMatches);
 
-        return Stream.concat(fullMatches.stream(), partialMatches.stream()).toList();
+        return Stream.concat(Stream.concat(exactMatches.stream(), fullMatches.stream()), partialMatches.stream())
+                .toList();
     }
 }
