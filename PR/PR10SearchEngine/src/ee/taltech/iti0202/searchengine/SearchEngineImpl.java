@@ -15,6 +15,9 @@ public class SearchEngineImpl implements ISearchEngine {
         if (query.isBlank()) {
             return List.of();
         }
+        if (query.length() < 2) {
+            return List.of();
+        }
 
         List<String> exactMatches = new ArrayList<>();
         List<String> partialMatches = new ArrayList<>();
@@ -28,8 +31,8 @@ public class SearchEngineImpl implements ISearchEngine {
         List<String> dos = new ArrayList<>();
 
         for (String multi : queryMulti) {
-            if (multi.length() < 2) {
-                return List.of();
+            if (multi.length() <= 2) {
+                continue;
             }
 
             if (multi.charAt(0) == '!') {

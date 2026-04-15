@@ -120,6 +120,6 @@ public class SearchEngineTest {
         List<String> result = searchEngine.search(items, query);
 
         // Assert
-        assertEquals(List.of(), result);   // Also missing an import, fix
+        assertEquals(List.of("Tallinn"), result);   // Also missing an import, fix
     }
 }
