@@ -83,4 +83,30 @@ public class SearchEngineTest {
         // Assert
         assertEquals(List.of("Pärnu rand"), result);   // Also missing an import, fix
     }
+
+    @Test
+    public void testEmpty() {
+        // Arr
+        List<String> items = List.of("Tallinn", "Riga", "Vilnius", "Pärnu linn", "Pärnu rand");
+        String query = "";
+
+        // Act
+        List<String> result = searchEngine.search(items, query);
+
+        // Assert
+        assertEquals(List.of(), result);   // Also missing an import, fix
+    }
+
+    @Test
+    public void testMinimum() {
+        // Arr
+        List<String> items = List.of("Tallinn", "Riga", "Vilnius", "Pärnu linn", "Pärnu rand");
+        String query = "a";
+
+        // Act
+        List<String> result = searchEngine.search(items, query);
+
+        // Assert
+        assertEquals(List.of(), result);   // Also missing an import, fix
+    }
 }
