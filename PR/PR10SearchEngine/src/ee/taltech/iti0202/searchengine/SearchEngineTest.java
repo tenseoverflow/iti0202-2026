@@ -101,7 +101,7 @@ public class SearchEngineTest {
     public void testMinimum() {
         // Arr
         List<String> items = List.of("Tallinn", "Riga", "Vilnius", "Pärnu linn", "Pärnu rand");
-        String query = "a";
+        String query = "a asy";
 
         // Act
         List<String> result = searchEngine.search(items, query);
