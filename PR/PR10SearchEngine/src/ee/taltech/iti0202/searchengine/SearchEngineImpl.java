@@ -29,7 +29,7 @@ public class SearchEngineImpl implements ISearchEngine {
 
         for (String multi : queryMulti) {
             if (multi.length() < 2) {
-                continue;
+                return List.of();
             }
 
             if (multi.charAt(0) == '!') {
