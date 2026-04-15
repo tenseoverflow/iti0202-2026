@@ -122,4 +122,17 @@ public class SearchEngineTest {
         // Assert
         assertEquals(List.of("Tallinn"), result);   // Also missing an import, fix
     }
+
+    @Test
+    public void testEmptiness() {
+        // Arr
+        List<String> items = List.of("Tallinn", "Riga", "Vilnius", "Pärnu linn", "Pärnu rand");
+        String query = "  Tallinn";
+
+        // Act
+        List<String> result = searchEngine.search(items, query);
+
+        // Assert
+        assertEquals(List.of("Tallinn"), result);   // Also missing an import, fix
+    }
 }
