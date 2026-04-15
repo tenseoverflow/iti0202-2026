@@ -114,12 +114,12 @@ public class SearchEngineTest {
     public void testMinimum() {
         // Arr
         List<String> items = List.of("Tallinn", "Riga", "Vilnius", "Pärnu linn", "Pärnu rand");
-        String query = "a asy";
+        String query = "a Tallinn";
 
         // Act
         List<String> result = searchEngine.search(items, query);
 
         // Assert
-        assertEquals(List.of(), result);   // Also missing an import, fix
+        assertEquals(List.of("Tallinn"), result);   // Also missing an import, fix
     }
 }

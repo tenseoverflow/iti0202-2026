@@ -1,5 +1,6 @@
 import ee.taltech.iti0202.di.controller.CarController;
 import ee.taltech.iti0202.di.repository.CarRepository;
+import ee.taltech.iti0202.di.service.CarService;
 import org.junit.jupiter.api.Test;
 
 public class TestCarController {

@@ -29,24 +29,36 @@ public class CarController {
         } else if (request.startsWith("/get_cars?price_lower=") || request.startsWith("/get_cars?price_upper=")) {
             String lower = getQueryValue(request, "price_lower");
             String upper = getQueryValue(request, "price_upper");
-            return service.findCarsInPriceRange(lower, upper);
+            if (lower != null && upper != null) {
+                return service.findCarsInPriceRange(lower, upper);
+            }
         } else if (request.startsWith("/get_cars?color=")) {
             String color = getQueryValue(request, "color");
-            return service.findCarsByColor(color);
+            if (color != null) {
+                return service.findCarsByColor(color);
+            }
         } else if (request.startsWith("/get_cars?newer_than=")) {
             String year = getQueryValue(request, "newer_than");
-            return service.findCarsNewerThan(year);
+            if (year != null) {
+                return service.findCarsNewerThan(year);
+            }
         } else if (request.startsWith("/get_cars?older_than=")) {
             String year = getQueryValue(request, "older_than");
-            return service.findCarsOlderThan(year);
+            if (year != null) {
+                return service.findCarsOlderThan(year);
+            }
         } else if (request.startsWith("/get_car?make=") || request.startsWith("/get_car?model=")) {
             String make = getQueryValue(request, "make");
             String model = getQueryValue(request, "model");
-            return service.getCarByMakeAndModel(make, model);
+            if (make != null && model != null) {
+                return service.getCarByMakeAndModel(make, model);
+            }
         } else if (request.startsWith("/delete_car?make=") || request.startsWith("/delete_car?model=")) {
             String make = getQueryValue(request, "make");
             String model = getQueryValue(request, "model");
-            return service.deleteCarByMakeAndModel(make, model);
+            if (make != null && model != null) {
+                return service.deleteCarByMakeAndModel(make, model);
+            }
         }
         return "Not found";
     }
