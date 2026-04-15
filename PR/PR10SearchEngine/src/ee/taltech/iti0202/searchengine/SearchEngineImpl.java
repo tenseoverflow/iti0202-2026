@@ -2,6 +2,8 @@ package ee.taltech.iti0202.searchengine;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Pattern;
+import java.util.stream.Stream;
 
 public class SearchEngineImpl implements ISearchEngine {
 
@@ -11,29 +13,50 @@ public class SearchEngineImpl implements ISearchEngine {
             return List.of();
         }
 
-        String queryNormalised = query.toLowerCase();
+        List<String> partialMatches = new ArrayList<>();
+        List<String> fullMatches = new ArrayList<>();
 
-        List<String> temp = new ArrayList<>();
+        String[] queryMulti = query.toLowerCase().split(" ");
+
+        List<String> donts = new ArrayList<>();
+        List<String> dos = new ArrayList<>();
+
+        for (String multi : queryMulti) {
+            if (multi.charAt(0) == '!') {
+                donts.add(multi.substring(1));
+            } else {
+                dos.add(multi);
+            }
+        }
 
         for (String i : items) {
-            if (i.toLowerCase().equals(queryNormalised)) {
-                temp.add(i);
-                continue;
+            for (String doers : dos) {
+                Pattern fullWord = Pattern.compile("(?<!\\p{L})" + Pattern.quote(doers) + "(?!\\p{L})",
+                        Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+
+                if (fullWord.matcher(i).find()) {
+                    fullMatches.add(i);
+                    break;
+                } else if (i.toLowerCase().matches(".*" + doers + ".*")) {
+                    partialMatches.add(i);
+                    break;
+                }
             }
 
-            String[] queryMulti = query.split(" ");
 
-            for (String multi : queryMulti) {
-                if (multi.charAt(1) == '!') {
-                    System.out.println("lol");
-                } else {
-                    if (!temp.contains(i) && i.toLowerCase().matches(multi.toLowerCase())) {
-                        temp.add(i);
-                    }
+            for (String donters : donts) {
+                if (i.toLowerCase().matches(".*" + donters + ".*")) {
+                    fullMatches.remove(i);
+                    partialMatches.remove(i);
+                    break;
                 }
             }
         }
 
-        return temp;
+        System.out.println("dos = " + dos);
+        System.out.println("fullMatches = " + fullMatches);
+        System.out.println("partialMatches = " + partialMatches);
+
+        return Stream.concat(fullMatches.stream(), partialMatches.stream()).toList();
     }
 }

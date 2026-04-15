@@ -26,17 +26,17 @@ public class CarController {
     public String handleRequest(String request) {
         if (request.equals("/get_cars")) {
             return service.getAllCars();
-        } else if (request.startsWith("/get_cars?price_lower=")) {
-            Integer lower = request.substring();
+        } else if (request.startsWith("/get_cars?price_lower=") || request.startsWith("/get_cars?price_upper=")) {
+            Integer lower = Integer.valueOf();
         } else if (request.startsWith("/get_cars?color=")) {
 
         } else if (request.startsWith("/get_cars?newer_than=")) {
 
         } else if (request.startsWith("/get_cars?older_than=")) {
 
-        } else if (request.startsWith("/get_car?make=") && request.startsWith("/get_car?model=")) {
+        } else if (request.startsWith("/get_car?make=") || request.startsWith("/get_car?model=")) {
 
-        } else if (request.startsWith("/delete_car?make=") && request.startsWith("/delete_car?model=")) {
+        } else if (request.startsWith("/delete_car?make=") || request.startsWith("/delete_car?model=")) {
 
         }
         return "Not found";

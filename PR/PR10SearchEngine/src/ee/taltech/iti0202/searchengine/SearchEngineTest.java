@@ -55,7 +55,7 @@ public class SearchEngineTest {
         List<String> result = searchEngine.search(items, query);
 
         // Assert
-        assertEquals(List.of("Tallinn", "Pärnu linn"), result);   // Also missing an import, fix
+        assertEquals(List.of("Pärnu linn", "Tallinn"), result);   // Also missing an import, fix
     }
 
     @Test
