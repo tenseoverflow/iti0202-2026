@@ -98,6 +98,19 @@ public class SearchEngineTest {
     }
 
     @Test
+    public void testBlank() {
+        // Arr
+        List<String> items = List.of("Tallinn", "Riga", "Vilnius", "Pärnu linn", "Pärnu rand");
+        String query = "   ";
+
+        // Act
+        List<String> result = searchEngine.search(items, query);
+
+        // Assert
+        assertEquals(List.of(), result);
+    }
+
+    @Test
     public void testMinimum() {
         // Arr
         List<String> items = List.of("Tallinn", "Riga", "Vilnius", "Pärnu linn", "Pärnu rand");
