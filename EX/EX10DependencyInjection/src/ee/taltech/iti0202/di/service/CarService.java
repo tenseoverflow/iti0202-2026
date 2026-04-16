@@ -42,14 +42,14 @@ public class CarService {
      */
     public String findCarsInPriceRange(String start, String end) {
         try {
-            Long.parseLong(start);
-            Long.parseLong(end);
+            Double.parseDouble(start);
+            Double.parseDouble(end);
         } catch (NumberFormatException e) {
             return "Invalid arguments";
         }
 
-        BigDecimal startBigDecimal = BigDecimal.valueOf(Long.parseLong(start));
-        BigDecimal endBigDecimal = BigDecimal.valueOf(Long.parseLong(end));
+        BigDecimal startBigDecimal = BigDecimal.valueOf(Double.parseDouble(start));
+        BigDecimal endBigDecimal = BigDecimal.valueOf(Double.parseDouble(end));
 
         if (endBigDecimal.compareTo(startBigDecimal) < 0) {
             return "Lower price must be less than upper price";
