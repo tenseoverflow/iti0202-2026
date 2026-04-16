@@ -34,6 +34,9 @@ public class SearchEngineImpl implements ISearchEngine {
             if (multi.length() <= 2) {
                 continue;
             }
+            if (multi.isBlank()) {
+                continue;
+            }
 
             if (multi.charAt(0) == '!') {
                 donts.add(multi.substring(1));
