@@ -44,7 +44,7 @@ public class CarService {
     public String findCarsInPriceRange(String start, String end) {
         Pattern pattern = Pattern.compile("-?\\d+(\\.\\d+)?");
         if (pattern.matcher(start).matches() || pattern.matcher(end).matches()) {
-            return null;
+            return "Invalid arguments";
         }
 
         BigDecimal startBigDecimal = BigDecimal.valueOf(Long.parseLong(start));
@@ -76,10 +76,10 @@ public class CarService {
      * @return suitable cars as a string, or "Invalid argument" if given argument is not an integer
      */
     public String findCarsNewerThan(String year) {
-        Integer yearInteger;
+        int yearInteger;
 
         try {
-            yearInteger = Integer.valueOf(year);
+            yearInteger = Integer.parseInt(year);
         } catch (NumberFormatException e) {
             return "Invalid argument";
         }
@@ -96,10 +96,10 @@ public class CarService {
      * @return suitable cars as a string, or "Invalid argument" if given argument is not an integer
      */
     public String findCarsOlderThan(String year) {
-        Integer yearInteger;
+        int yearInteger;
 
         try {
-            yearInteger = Integer.valueOf(year);
+            yearInteger = Integer.parseInt(year);
         } catch (NumberFormatException e) {
             return "Invalid argument";
         }

@@ -64,8 +64,12 @@ public class CarController {
     }
 
     private String getQueryValue(String request, String key) {
-        String query = getQueryPart(request);
-        if (query == null || query.isEmpty()) {
+        int queryStart = request.indexOf('?');
+        if (queryStart == -1 || queryStart == request.length() - 1) {
+            return null;
+        }
+        String query = request.substring(queryStart + 1);
+        if (query.isEmpty()) {
             return null;
         }
 
@@ -78,13 +82,5 @@ public class CarController {
         }
 
         return null;
-    }
-
-    private String getQueryPart(String request) {
-        int queryStart = request.indexOf('?');
-        if (queryStart == -1 || queryStart == request.length() - 1) {
-            return null;
-        }
-        return request.substring(queryStart + 1);
     }
 }
