@@ -9,6 +9,9 @@ public class SearchEngineImpl implements ISearchEngine {
 
     @Override
     public List<String> search(List<String> items, String query) {
+        if (query == null) {
+            return List.of();
+        }
         if (query.isEmpty()) {
             return List.of();
         }
