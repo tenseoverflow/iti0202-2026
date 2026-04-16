@@ -1,7 +1,17 @@
 import ee.taltech.iti0202.di.controller.CarController;
+import ee.taltech.iti0202.di.repository.Car;
 import ee.taltech.iti0202.di.repository.CarRepository;
 import ee.taltech.iti0202.di.service.CarService;
 import org.junit.jupiter.api.Test;
+
+import java.math.BigDecimal;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.atLeastOnce;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 public class TestCarController {
     @Test
