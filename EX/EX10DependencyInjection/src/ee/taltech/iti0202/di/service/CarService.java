@@ -5,7 +5,6 @@ import ee.taltech.iti0202.di.repository.CarRepository;
 
 import java.math.BigDecimal;
 import java.util.List;
-import java.util.regex.Pattern;
 
 /**
  * The Car service.
@@ -42,8 +41,10 @@ public class CarService {
      * or "Invalid arguments" if any of the given arguments cannot be parsed as BigDecimal.
      */
     public String findCarsInPriceRange(String start, String end) {
-        Pattern pattern = Pattern.compile("-?\\d+(\\.\\d+)?");
-        if (pattern.matcher(start).matches() || pattern.matcher(end).matches()) {
+        try {
+            Long.parseLong(start);
+            Long.parseLong(end);
+        } catch (NumberFormatException e) {
             return "Invalid arguments";
         }
 
