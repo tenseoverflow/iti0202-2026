@@ -48,13 +48,15 @@ public abstract class GameCharacter implements Prototype<GameCharacter> {
      * @param other the character to copy
      */
     protected GameCharacter(GameCharacter other) {
+        List<String> inventoryCopy = new ArrayList<>(other.inventory);
+
         this.name = other.name;
         this.health = other.health;
         this.mana = other.mana;
         this.level = other.level;
         this.weapon = other.weapon != null ? other.weapon.clone() : null;
         this.armor = other.armor;
-        this.inventory = List.copyOf(other.inventory);
+        this.inventory = inventoryCopy;
     }
 
     /**

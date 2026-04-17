@@ -73,6 +73,10 @@ public enum EnumGameWorld implements GameWorld {
      */
     @Override
     public List<GameCharacter> getActiveCharacters() {
+        if (activeCharacters.isEmpty()) {
+            return List.of();
+        }
+
         return List.copyOf(activeCharacters);
     }
 
