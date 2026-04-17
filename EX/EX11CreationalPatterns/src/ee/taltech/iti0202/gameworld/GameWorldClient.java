@@ -1,6 +1,6 @@
 package ee.taltech.iti0202.gameworld;
 
-import ee.taltech.iti0202.gameworld.implementation.LazyGameWorld;
+import ee.taltech.iti0202.gameworld.implementation.EnumGameWorld;
 import ee.taltech.iti0202.prototype.character.GameCharacter;
 
 import java.util.logging.Logger;
@@ -11,6 +11,7 @@ import java.util.logging.Logger;
 public class GameWorldClient {
 
     // Declare logger and singleton implementation of your choice here
+    static Logger logger = Logger.getLogger(GameWorldClient.class.getName()); // päris tark init, geeksforgeeks credit
 
     /**
      * Spawns a character and logs the result.
@@ -20,7 +21,13 @@ public class GameWorldClient {
      * @param prototypeKey the prototype key to spawn
      */
     public static void spawnAndLog(String prototypeKey) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        GameCharacter spawny = EnumGameWorld.INSTANCE.spawnCharacter(prototypeKey);
+
+        if (spawny != null) {
+            logger.info("Success");
+        } else {
+            logger.warning("World is full.");
+        }
     }
 
     /**
@@ -31,6 +38,10 @@ public class GameWorldClient {
      * @param name the character name to remove
      */
     public static void removeAndLog(String name) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (EnumGameWorld.INSTANCE.removeCharacter(name)) {
+            logger.info("success");
+        } else {
+            logger.warning("not found");
+        }
     }
 }

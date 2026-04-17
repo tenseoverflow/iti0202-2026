@@ -9,6 +9,7 @@ import java.util.Map;
  * Prototype Registry - a central repository of prototype objects.
  */
 public class CharacterRegistry {
+    Map<String, GameCharacter> prototypes = new HashMap<>();
 
     /**
      * Register a character prototype with a given key.
@@ -17,7 +18,7 @@ public class CharacterRegistry {
      * @param prototype the character template to store
      */
     public void registerPrototype(String key, GameCharacter prototype) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        prototypes.put(key, prototype);
     }
 
     /**
@@ -27,7 +28,13 @@ public class CharacterRegistry {
      * @return a copy of the prototype, or null if key not found
      */
     public GameCharacter createCharacter(String key) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        var cloney = prototypes.get(key);
+
+        if (cloney != null) {
+            return cloney.clone();
+        } else {
+            return null;
+        }
     }
 
     /**
@@ -37,7 +44,7 @@ public class CharacterRegistry {
      * @return true if prototype exists
      */
     public boolean hasPrototype(String key) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return prototypes.containsKey(key);
     }
 
     /**
@@ -47,7 +54,11 @@ public class CharacterRegistry {
      * @return the removed prototype, or null if not found
      */
     public GameCharacter removePrototype(String key) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (!hasPrototype(key)) {
+            return null;
+        }
+
+        return prototypes.remove(key);
     }
 
     /**
@@ -56,13 +67,13 @@ public class CharacterRegistry {
      * @return array of prototype identifiers
      */
     public String[] getRegisteredKeys() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return prototypes.keySet().toArray(new String[0]);
     }
 
     /**
      * Clear all prototypes from the registry.
      */
     public void clear() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        prototypes.clear();
     }
 }

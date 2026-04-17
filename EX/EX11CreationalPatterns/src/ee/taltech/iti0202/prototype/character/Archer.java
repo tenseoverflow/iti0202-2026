@@ -13,7 +13,7 @@ public class Archer extends GameCharacter {
     /**
      * Creates a new Archer with the given name and level.
      *
-     * @param name the name of the archer
+     * @param name  the name of the archer
      * @param level the level of the archer
      */
     public Archer(String name, int level) {
@@ -27,7 +27,8 @@ public class Archer extends GameCharacter {
      * @param other the other character to copy
      */
     private Archer(Archer other) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        super(other);
+        this.arrows = STARTING_ARROWS;
     }
 
     /**
@@ -35,7 +36,7 @@ public class Archer extends GameCharacter {
      */
     @Override
     public Archer clone() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return new Archer(this);
     }
 
     /**

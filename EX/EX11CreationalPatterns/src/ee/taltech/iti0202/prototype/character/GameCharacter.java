@@ -28,10 +28,10 @@ public abstract class GameCharacter implements Prototype<GameCharacter> {
     /**
      * Creates a new game character with the given stats.
      *
-     * @param name the name of the character
+     * @param name   the name of the character
      * @param health the health of the character
-     * @param mana the mana of the character
-     * @param level the level of the character
+     * @param mana   the mana of the character
+     * @param level  the level of the character
      */
     protected GameCharacter(String name, int health, int mana, int level) {
         this.name = name;
@@ -49,9 +49,12 @@ public abstract class GameCharacter implements Prototype<GameCharacter> {
      */
     protected GameCharacter(GameCharacter other) {
         this.name = other.name;
-        // ...
-
-        throw new UnsupportedOperationException("Not implemented yet");
+        this.health = other.health;
+        this.mana = other.mana;
+        this.level = other.level;
+        this.weapon = other.weapon;
+        this.armor = other.armor;
+        this.inventory = List.copyOf(other.inventory);
     }
 
     /**
@@ -72,6 +75,7 @@ public abstract class GameCharacter implements Prototype<GameCharacter> {
     public abstract String getCharacterType();
 
     // Equipment management
+
     /**
      * Equips a weapon to this character.
      *
@@ -100,6 +104,7 @@ public abstract class GameCharacter implements Prototype<GameCharacter> {
     }
 
     // Getters and setters
+
     /**
      * Returns the character's name.
      *

@@ -37,7 +37,10 @@ public final class LazyGameWorld implements GameWorld {
      * @return the LazyGameWorld instance
      */
     public static LazyGameWorld getInstance() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (instance == null) {
+            instance = new LazyGameWorld();
+        }
+        return instance;
     }
 
     /**
@@ -45,7 +48,15 @@ public final class LazyGameWorld implements GameWorld {
      */
     @Override
     public GameCharacter spawnCharacter(String prototypeKey) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (getActiveCharacterCount() >= MAX_CHARACTERS) {
+            return null;
+        }
+
+        GameCharacter clonedPrototype = registry.createCharacter(prototypeKey);
+
+        activeCharacters.add(clonedPrototype);
+
+        return clonedPrototype;
     }
 
     /**
@@ -53,7 +64,7 @@ public final class LazyGameWorld implements GameWorld {
      */
     @Override
     public boolean removeCharacter(String name) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return activeCharacters.removeIf(gameCharacter -> gameCharacter.getName().equals(name));
     }
 
     /**
@@ -61,7 +72,7 @@ public final class LazyGameWorld implements GameWorld {
      */
     @Override
     public int getActiveCharacterCount() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return activeCharacters.size();
     }
 
     /**
@@ -69,7 +80,7 @@ public final class LazyGameWorld implements GameWorld {
      */
     @Override
     public List<GameCharacter> getActiveCharacters() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return activeCharacters;
     }
 
     /**
@@ -77,6 +88,6 @@ public final class LazyGameWorld implements GameWorld {
      */
     @Override
     public CharacterRegistry getCharacterRegistry() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return registry;
     }
 }

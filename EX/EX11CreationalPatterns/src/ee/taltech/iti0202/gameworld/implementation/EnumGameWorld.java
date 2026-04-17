@@ -24,6 +24,63 @@ public enum EnumGameWorld implements GameWorld {
 
     INSTANCE;
 
-    // ...
+    private final CharacterRegistry registry;
+    private final List<GameCharacter> activeCharacters;
 
+    EnumGameWorld() {
+        this.registry = new CharacterRegistry();
+        this.activeCharacters = new ArrayList<>();
+
+        registry.registerPrototype("warrior", new Warrior("Warrior", 1));
+        registry.registerPrototype("mage", new Mage("Mage", 1));
+        registry.registerPrototype("archer", new Archer("Archer", 1));
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public GameCharacter spawnCharacter(String prototypeKey) {
+        if (getActiveCharacterCount() >= MAX_CHARACTERS) {
+            return null;
+        }
+
+        GameCharacter clonedPrototype = registry.createCharacter(prototypeKey);
+
+        activeCharacters.add(clonedPrototype);
+
+        return clonedPrototype;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public boolean removeCharacter(String name) {
+        return activeCharacters.removeIf(gameCharacter -> gameCharacter.getName().equals(name));
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public int getActiveCharacterCount() {
+        return activeCharacters.size();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public List<GameCharacter> getActiveCharacters() {
+        return activeCharacters;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public CharacterRegistry getCharacterRegistry() {
+        return registry;
+    }
 }

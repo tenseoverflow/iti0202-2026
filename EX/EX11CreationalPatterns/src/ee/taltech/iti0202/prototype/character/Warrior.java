@@ -13,7 +13,7 @@ public class Warrior extends GameCharacter {
     /**
      * Creates a new Warrior with the given name and level.
      *
-     * @param name the name of the warrior
+     * @param name  the name of the warrior
      * @param level the level of the warrior
      */
     public Warrior(String name, int level) {
@@ -27,7 +27,8 @@ public class Warrior extends GameCharacter {
      * @param other character to copy
      */
     private Warrior(Warrior other) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        super(other);
+        this.rage = other.rage;
     }
 
     /**
@@ -35,7 +36,7 @@ public class Warrior extends GameCharacter {
      */
     @Override
     public Warrior clone() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return new Warrior(this);
     }
 
     /**
