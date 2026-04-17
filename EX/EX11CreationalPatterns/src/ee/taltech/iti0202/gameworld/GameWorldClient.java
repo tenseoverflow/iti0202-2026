@@ -26,7 +26,9 @@ public class GameWorldClient {
         if (spawny == null) {
             logger.warning("FAILED to spawn character. World is full.");
         } else {
-            logger.info(String.format("SPAWNED %s '%s' into the world", spawny.getCharacterType(), prototypeKey));
+            String getTheName = spawny.getName().substring(0, 1).toUpperCase() + spawny.getName().substring(1);
+
+            logger.info(String.format("SPAWNED %s '%s' into the world", spawny.getCharacterType(), getTheName));
         }
     }
 
