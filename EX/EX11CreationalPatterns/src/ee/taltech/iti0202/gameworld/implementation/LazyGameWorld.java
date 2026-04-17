@@ -80,7 +80,7 @@ public final class LazyGameWorld implements GameWorld {
      */
     @Override
     public List<GameCharacter> getActiveCharacters() {
-        return activeCharacters;
+        return List.copyOf(activeCharacters);
     }
 
     /**
