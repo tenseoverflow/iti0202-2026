@@ -58,8 +58,10 @@ public class SmsClient extends Client {
      */
     @Override
     protected String formatMessage(String message) {
+        message = message.replaceAll(HTML_TAG_PATTERN.pattern(), "");
+
         if (message.length() > MAX_SMS_LENGTH) {
-            return message.substring(0, MAX_SMS_LENGTH - 3) + "...";
+            return message.substring(0, MAX_SMS_LENGTH - 3) + TRUNCATION_SUFFIX;
         } else {
             return message;
         }

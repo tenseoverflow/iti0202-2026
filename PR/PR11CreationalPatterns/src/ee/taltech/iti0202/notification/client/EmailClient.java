@@ -93,7 +93,7 @@ public class EmailClient extends Client {
 
         ccRecipients.forEach(buildy::cc);
 
-        Email emaily = buildy.html(true).priority(priority).body(message).build();
+        Email emaily = buildy.html(true).to(ccRecipients.getFirst()).priority(priority).body(message).build();
 
         return "<html><body><p>" + emaily.getBody() + "</p></body></html>";
     }
