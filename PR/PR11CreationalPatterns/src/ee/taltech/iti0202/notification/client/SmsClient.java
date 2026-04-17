@@ -58,6 +58,10 @@ public class SmsClient extends Client {
      */
     @Override
     protected String formatMessage(String message) {
-        return message.substring(0, MAX_SMS_LENGTH) + "...";
+        if (message.length() > MAX_SMS_LENGTH) {
+            return message.substring(0, MAX_SMS_LENGTH - 3) + "...";
+        } else {
+            return message;
+        }
     }
 }

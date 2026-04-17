@@ -18,7 +18,7 @@ import java.util.regex.Pattern;
  *     .build();
  * }</pre>
  */
-public class Email {
+public final class Email {
 
     /**
      * Default sender address used when no custom {@code from} is specified.
@@ -132,7 +132,7 @@ public class Email {
      * <p>Required fields: {@code to}, {@code subject}, {@code body}.
      * All other fields have sensible defaults.</p>
      */
-    public static class Builder {
+    public static final class Builder {
 
         private String to;
         private String subject;
@@ -235,13 +235,13 @@ public class Email {
          * @throws IllegalStateException if required fields (to, subject, body) are missing or empty
          */
         public Email build() {
-            if (to.isEmpty()) {
+            if (to == null || to.isBlank()) {
                 throw new IllegalStateException();
             }
             if (subject == null || subject.isBlank()) {
                 throw new IllegalStateException();
             }
-            if (body.isEmpty()) {
+            if (body == null || body.isBlank()) {
                 throw new IllegalStateException();
             }
 

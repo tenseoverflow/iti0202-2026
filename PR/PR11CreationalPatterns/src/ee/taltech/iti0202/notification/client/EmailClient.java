@@ -73,7 +73,7 @@ public class EmailClient extends Client {
 
     @Override
     protected void validateRecipient(String recipient) {
-        if (recipient == null || !EMAIL_PATTERN.matcher(recipient).matches()) {
+        if (recipient == null || recipient.isBlank() || !EMAIL_PATTERN.matcher(recipient).matches()) {
             throw new IllegalArgumentException("Invalid email address: " + recipient);
         }
     }
@@ -89,7 +89,12 @@ public class EmailClient extends Client {
      */
     @Override
     protected String formatMessage(String message) {
-        return Email.builder().html(true).cc(ccRecipients.toString()).priority(priority).body(message).build()
-                .toString();
+        Email.Builder buildy = Email.builder();
+
+        ccRecipients.forEach(buildy::cc);
+
+        Email emaily = buildy.html(true).priority(priority).body(message).build();
+
+        return "<html><body><p>" + emaily.getBody() + "</p></body></html>";
     }
 }
