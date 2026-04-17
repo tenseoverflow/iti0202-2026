@@ -53,6 +53,9 @@ public final class LazyGameWorld implements GameWorld {
         }
 
         GameCharacter clonedPrototype = registry.createCharacter(prototypeKey);
+        if (clonedPrototype == null) {
+            return null;
+        }
 
         activeCharacters.add(clonedPrototype);
 
@@ -80,9 +83,6 @@ public final class LazyGameWorld implements GameWorld {
      */
     @Override
     public List<GameCharacter> getActiveCharacters() {
-        if (activeCharacters == null || activeCharacters.isEmpty()) {
-            return List.of();
-        }
         return new ArrayList<>(activeCharacters);
     }
 

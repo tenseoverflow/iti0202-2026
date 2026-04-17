@@ -1,6 +1,6 @@
 package ee.taltech.iti0202.gameworld;
 
-import ee.taltech.iti0202.gameworld.implementation.EnumGameWorld;
+import ee.taltech.iti0202.gameworld.implementation.LazyGameWorld;
 import ee.taltech.iti0202.prototype.character.GameCharacter;
 
 import java.util.logging.Logger;
@@ -21,7 +21,7 @@ public class GameWorldClient {
      * @param prototypeKey the prototype key to spawn
      */
     public static void spawnAndLog(String prototypeKey) {
-        GameCharacter spawny = EnumGameWorld.INSTANCE.spawnCharacter(prototypeKey);
+        GameCharacter spawny = LazyGameWorld.getInstance().spawnCharacter(prototypeKey);
 
         if (spawny == null) {
             logger.warning("FAILED to spawn character. World is full.");
@@ -40,7 +40,7 @@ public class GameWorldClient {
      * @param name the character name to remove
      */
     public static void removeAndLog(String name) {
-        var removed = EnumGameWorld.INSTANCE.removeCharacter(name);
+        var removed = LazyGameWorld.getInstance().removeCharacter(name);
         if (removed) {
             logger.info(String.format("REMOVED '%s' from the world", name));
         } else {
