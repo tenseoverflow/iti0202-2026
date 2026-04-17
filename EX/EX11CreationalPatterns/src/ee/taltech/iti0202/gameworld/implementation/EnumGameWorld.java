@@ -47,6 +47,10 @@ public enum EnumGameWorld implements GameWorld {
 
         GameCharacter clonedPrototype = registry.createCharacter(prototypeKey);
 
+        if (clonedPrototype == null) {
+            return null;
+        }
+
         activeCharacters.add(clonedPrototype);
 
         return clonedPrototype;
