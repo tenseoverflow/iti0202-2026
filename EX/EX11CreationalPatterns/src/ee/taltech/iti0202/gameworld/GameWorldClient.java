@@ -23,10 +23,10 @@ public class GameWorldClient {
     public static void spawnAndLog(String prototypeKey) {
         GameCharacter spawny = EnumGameWorld.INSTANCE.spawnCharacter(prototypeKey);
 
-        if (spawny != null) {
-            logger.info(String.format("SPAWNED %s '%s' into the world", spawny.getCharacterType(), spawny.getName()));
-        } else {
+        if (spawny == null) {
             logger.warning("FAILED to spawn character. World is full.");
+        } else {
+            logger.info(String.format("SPAWNED %s '%s' into the world", spawny.getCharacterType(), prototypeKey));
         }
     }
 
