@@ -83,7 +83,7 @@ public final class LazyGameWorld implements GameWorld {
         if (activeCharacters == null || activeCharacters.isEmpty()) {
             return List.of();
         }
-        return List.copyOf(activeCharacters);
+        return new ArrayList<>(activeCharacters);
     }
 
     /**

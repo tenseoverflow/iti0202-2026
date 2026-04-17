@@ -77,7 +77,7 @@ public enum EnumGameWorld implements GameWorld {
             return List.of();
         }
 
-        return List.copyOf(activeCharacters);
+        return new ArrayList<>(activeCharacters);
     }
 
     /**
