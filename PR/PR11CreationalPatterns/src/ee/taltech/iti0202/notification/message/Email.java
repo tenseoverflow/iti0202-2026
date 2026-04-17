@@ -40,9 +40,12 @@ public class Email {
 
     private Email(Builder builder) {
         this.to = builder.to;
-        // ...
-
-        throw new UnsupportedOperationException("Not implemented yet");
+        this.subject = builder.subject;
+        this.body = builder.body;
+        this.from = builder.from;
+        this.cc = List.copyOf(builder.cc);
+        this.priority = builder.priority;
+        this.html = builder.html;
     }
 
     /**
@@ -134,10 +137,10 @@ public class Email {
         private String to;
         private String subject;
         private String body;
-        private final String from = DEFAULT_FROM;
+        private String from = DEFAULT_FROM;
         private final List<String> cc = new ArrayList<>();
-        private final Priority priority = Priority.NORMAL;
-        private final boolean html = false;
+        private Priority priority = Priority.NORMAL;
+        private boolean html = false;
 
         private Builder() {
         }
@@ -162,7 +165,8 @@ public class Email {
          * @return this builder
          */
         public Builder subject(String subject) {
-            throw new UnsupportedOperationException("Not implemented yet");
+            this.subject = subject;
+            return this;
         }
 
         /**
@@ -172,7 +176,8 @@ public class Email {
          * @return this builder
          */
         public Builder body(String body) {
-            throw new UnsupportedOperationException("Not implemented yet");
+            this.body = body;
+            return this;
         }
 
         /**
@@ -183,7 +188,9 @@ public class Email {
          * @throws IllegalArgumentException if the email format is invalid
          */
         public Builder from(String from) {
-            throw new UnsupportedOperationException("Not implemented yet");
+            validateEmail(from);
+            this.from = from;
+            return this;
         }
 
         /**
@@ -194,7 +201,9 @@ public class Email {
          * @throws IllegalArgumentException if the email format is invalid
          */
         public Builder cc(String email) {
-            throw new UnsupportedOperationException("Not implemented yet");
+            validateEmail(email);
+            this.cc.add(email);
+            return this;
         }
 
         /**
@@ -204,7 +213,8 @@ public class Email {
          * @return this builder
          */
         public Builder priority(Priority priority) {
-            throw new UnsupportedOperationException("Not implemented yet");
+            this.priority = priority;
+            return this;
         }
 
         /**
@@ -214,7 +224,8 @@ public class Email {
          * @return this builder
          */
         public Builder html(boolean html) {
-            throw new UnsupportedOperationException("Not implemented yet");
+            this.html = html;
+            return this;
         }
 
         /**
@@ -224,7 +235,17 @@ public class Email {
          * @throws IllegalStateException if required fields (to, subject, body) are missing or empty
          */
         public Email build() {
-            throw new UnsupportedOperationException("Not implemented yet");
+            if (to.isEmpty()) {
+                throw new IllegalStateException();
+            }
+            if (subject == null || subject.isBlank()) {
+                throw new IllegalStateException();
+            }
+            if (body.isEmpty()) {
+                throw new IllegalStateException();
+            }
+
+            return new Email(this);
         }
 
         /**

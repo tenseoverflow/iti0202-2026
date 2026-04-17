@@ -18,6 +18,10 @@ public class ChannelFactory {
      * @throws IllegalArgumentException if the type is unknown
      */
     public static MessageChannel getChannel(String type) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return switch (type.toLowerCase()) {
+            case "email" -> new EmailChannel();
+            case "sms" -> new SmsChannel();
+            default -> throw new IllegalArgumentException();
+        };
     }
 }

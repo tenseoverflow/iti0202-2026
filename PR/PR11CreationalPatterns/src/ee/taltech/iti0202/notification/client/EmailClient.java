@@ -1,5 +1,6 @@
 package ee.taltech.iti0202.notification.client;
 
+import ee.taltech.iti0202.notification.channel.EmailChannel;
 import ee.taltech.iti0202.notification.channel.MessageChannel;
 import ee.taltech.iti0202.notification.message.Email;
 import ee.taltech.iti0202.notification.message.Priority;
@@ -67,12 +68,14 @@ public class EmailClient extends Client {
 
     @Override
     protected MessageChannel createChannel() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return new EmailChannel();
     }
 
     @Override
     protected void validateRecipient(String recipient) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (recipient == null || !EMAIL_PATTERN.matcher(recipient).matches()) {
+            throw new IllegalArgumentException("Invalid email address: " + recipient);
+        }
     }
 
     /**
@@ -86,6 +89,7 @@ public class EmailClient extends Client {
      */
     @Override
     protected String formatMessage(String message) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return Email.builder().html(true).cc(ccRecipients.toString()).priority(priority).body(message).build()
+                .toString();
     }
 }

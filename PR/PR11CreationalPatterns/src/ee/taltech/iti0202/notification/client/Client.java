@@ -62,6 +62,12 @@ public abstract class Client {
      * @param message   the message to send
      */
     public final void sendNotification(String recipient, String message) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        validateRecipient(recipient);
+
+        formatMessage(message);
+
+        var channel = createChannel();
+
+        channel.send(recipient, message);
     }
 }

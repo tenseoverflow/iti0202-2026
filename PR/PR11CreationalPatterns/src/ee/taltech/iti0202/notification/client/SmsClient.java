@@ -41,7 +41,9 @@ public class SmsClient extends Client {
 
     @Override
     protected void validateRecipient(String recipient) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (recipient == null || !PHONE_PATTERN.matcher(recipient).matches()) {
+            throw new IllegalArgumentException("Invalid phone address: " + recipient);
+        }
     }
 
     /**
@@ -56,6 +58,6 @@ public class SmsClient extends Client {
      */
     @Override
     protected String formatMessage(String message) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return message.substring(0, MAX_SMS_LENGTH) + "...";
     }
 }
