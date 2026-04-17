@@ -5,15 +5,23 @@ package ee.taltech.iti0202.notification.message;
  */
 public enum Priority {
 
-    /** Low priority. */
+    /**
+     * Low priority.
+     */
     LOW,
 
-    /** Normal priority (default). */
+    /**
+     * Normal priority (default).
+     */
     NORMAL,
 
-    /** High priority. */
+    /**
+     * High priority.
+     */
     HIGH,
 
-    /** Urgent priority. */
+    /**
+     * Urgent priority.
+     */
     URGENT
 }

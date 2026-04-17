@@ -20,12 +20,15 @@ import java.util.regex.Pattern;
  */
 public class Email {
 
-    /** Default sender address used when no custom {@code from} is specified. */
+    /**
+     * Default sender address used when no custom {@code from} is specified.
+     */
     private static final String DEFAULT_FROM = "noreply@taltech.ee";
 
-    /** Regex pattern for basic email address validation. */
-    private static final Pattern EMAIL_PATTERN =
-            Pattern.compile("^[\\w\\-.]+@([\\w\\-]+\\.)+[\\w\\-]{2,4}$");
+    /**
+     * Regex pattern for basic email address validation.
+     */
+    private static final Pattern EMAIL_PATTERN = Pattern.compile("^[\\w\\-.]+@([\\w\\-]+\\.)+[\\w\\-]{2,4}$");
 
     private final String to;
     private final String subject;
@@ -116,14 +119,8 @@ public class Email {
 
     @Override
     public String toString() {
-        return "Email{"
-                + "to='" + to + '\''
-                + ", subject='" + subject + '\''
-                + ", from='" + from + '\''
-                + ", priority=" + priority
-                + ", html=" + html
-                + ", cc=" + cc
-                + '}';
+        return "Email{" + "to='" + to + '\'' + ", subject='" + subject + '\'' + ", from='" + from + '\'' + ", priority="
+                + priority + ", html=" + html + ", cc=" + cc + '}';
     }
 
     /**
@@ -137,10 +134,10 @@ public class Email {
         private String to;
         private String subject;
         private String body;
-        private String from = DEFAULT_FROM;
+        private final String from = DEFAULT_FROM;
         private final List<String> cc = new ArrayList<>();
-        private Priority priority = Priority.NORMAL;
-        private boolean html = false;
+        private final Priority priority = Priority.NORMAL;
+        private final boolean html = false;
 
         private Builder() {
         }

@@ -22,9 +22,8 @@ public class EmailChannel implements MessageChannel {
      */
     @Override
     public void send(String recipient, String message) {
-        String preview = message.length() > MAX_PREVIEW_LENGTH
-                ? message.substring(0, MAX_PREVIEW_LENGTH) + "..."
-                : message;
+        String preview =
+                message.length() > MAX_PREVIEW_LENGTH ? message.substring(0, MAX_PREVIEW_LENGTH) + "..." : message;
         LOGGER.info("Sending email to " + recipient + ": " + preview);
     }
 

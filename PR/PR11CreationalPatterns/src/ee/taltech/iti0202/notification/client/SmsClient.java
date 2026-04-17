@@ -14,16 +14,24 @@ import java.util.regex.Pattern;
  */
 public class SmsClient extends Client {
 
-    /** Maximum allowed length for an SMS message. */
+    /**
+     * Maximum allowed length for an SMS message.
+     */
     private static final int MAX_SMS_LENGTH = 160;
 
-    /** Pattern for validating phone numbers (must start with +, followed by digits). */
+    /**
+     * Pattern for validating phone numbers (must start with +, followed by digits).
+     */
     private static final Pattern PHONE_PATTERN = Pattern.compile("^\\+\\d+$");
 
-    /** Pattern for matching HTML tags. */
+    /**
+     * Pattern for matching HTML tags.
+     */
     private static final Pattern HTML_TAG_PATTERN = Pattern.compile("<[^>]*>");
 
-    /** Suffix appended to truncated messages. */
+    /**
+     * Suffix appended to truncated messages.
+     */
     private static final String TRUNCATION_SUFFIX = "...";
 
     @Override

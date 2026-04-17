@@ -1,6 +1,5 @@
 package ee.taltech.iti0202.notification.client;
 
-import ee.taltech.iti0202.notification.channel.EmailChannel;
 import ee.taltech.iti0202.notification.channel.MessageChannel;
 import ee.taltech.iti0202.notification.message.Email;
 import ee.taltech.iti0202.notification.message.Priority;
@@ -21,8 +20,7 @@ import java.util.regex.Pattern;
  */
 public class EmailClient extends Client {
 
-    private static final Pattern EMAIL_PATTERN =
-            Pattern.compile("^[\\w\\-.]+@([\\w\\-]+\\.)+[\\w\\-]{2,4}$");
+    private static final Pattern EMAIL_PATTERN = Pattern.compile("^[\\w\\-.]+@([\\w\\-]+\\.)+[\\w\\-]{2,4}$");
 
     private final List<String> ccRecipients = new ArrayList<>();
     private Priority priority = Priority.NORMAL;

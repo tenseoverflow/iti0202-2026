@@ -8,6 +8,8 @@
         <option value="$PROJECT_DIR$/PR/PR03Scheduler/pom.xml" />
         <option value="$PROJECT_DIR$/EX/EX10DependencyInjection/EX10DependencyInjection/pom.xml" />
         <option value="$PROJECT_DIR$/EX/EX10DependencyInjection/pom.xml" />
+        <option value="$PROJECT_DIR$/EX/EX11CreationalPatterns/pom.xml" />
+        <option value="$PROJECT_DIR$/PR/PR11CreationalPatterns/pom.xml" />
       </list>
     </option>
     <option name="ignoredFiles">

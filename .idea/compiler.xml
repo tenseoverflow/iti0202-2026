@@ -7,6 +7,8 @@
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="EX10DependencyInjection" />
+        <module name="EX11CreationalPatterns" />
+        <module name="PR11CreationalPatterns" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
