@@ -12,23 +12,20 @@ import ee.taltech.iti0202.notification.message.Priority;
  */
 public class Main {
 
+    private static final int REPEAT = 200;
+
     /**
      * Entry point.
      *
      * @param args command line arguments
      */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         // === 1. Builder ===
         System.out.println("=== Builder ===");
 
-        Email email = Email.builder()
-                .to("student@taltech.ee")
-                .subject("Welcome")
-                .body("Hello from the notification system!")
-                .priority(Priority.HIGH)
-                .cc("dean@taltech.ee")
-                .html(true)
-                .build();
+        Email email =
+                Email.builder().to("student@taltech.ee").subject("Welcome").body("Hello from the notification system!")
+                        .priority(Priority.HIGH).cc("dean@taltech.ee").html(true).build();
 
         System.out.println(email);
         System.out.println("To: " + email.getTo());                 // To: student@taltech.ee
@@ -67,7 +64,7 @@ public class Main {
         // Logs should show: INFO: Sending SMS to +37255512345: Grade: 5
 
         // SMS strips HTML and truncates
-        smsClient.sendNotification("+37255500000", "<b>Important:</b> " + "A".repeat(200));
+        smsClient.sendNotification("+37255500000", "<b>Important:</b> " + "A".repeat(REPEAT));
         // Logs should show: INFO: Sending SMS to +37255500000: Important: AAAAAAAAAAAAAAAAAAAAAAAAAAAAA...
     }
 }
