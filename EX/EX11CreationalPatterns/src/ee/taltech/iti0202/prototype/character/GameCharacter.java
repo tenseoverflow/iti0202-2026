@@ -52,7 +52,7 @@ public abstract class GameCharacter implements Prototype<GameCharacter> {
         this.health = other.health;
         this.mana = other.mana;
         this.level = other.level;
-        this.weapon = other.weapon;
+        this.weapon = other.weapon != null ? other.weapon.clone() : null;
         this.armor = other.armor;
         this.inventory = List.copyOf(other.inventory);
     }
