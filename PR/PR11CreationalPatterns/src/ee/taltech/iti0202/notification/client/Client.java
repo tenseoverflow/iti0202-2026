@@ -64,7 +64,7 @@ public abstract class Client {
     public final void sendNotification(String recipient, String message) {
         validateRecipient(recipient);
 
-        formatMessage(message);
+        message = formatMessage(message);
 
         var channel = createChannel();
 

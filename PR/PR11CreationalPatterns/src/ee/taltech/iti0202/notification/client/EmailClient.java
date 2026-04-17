@@ -89,12 +89,6 @@ public class EmailClient extends Client {
      */
     @Override
     protected String formatMessage(String message) {
-        Email.Builder buildy = Email.builder();
-
-        ccRecipients.forEach(buildy::cc);
-
-        Email emaily = buildy.html(true).to(ccRecipients.getFirst()).priority(priority).body(message).build();
-
-        return "<html><body><p>" + emaily.getBody() + "</p></body></html>";
+        return "<html><body><p>" + message + "</p></body></html>";
     }
 }
