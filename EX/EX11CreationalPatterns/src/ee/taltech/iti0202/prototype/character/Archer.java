@@ -28,7 +28,7 @@ public class Archer extends GameCharacter {
      */
     private Archer(Archer other) {
         super(other);
-        this.arrows = STARTING_ARROWS;
+        this.arrows = other.getArrows();
     }
 
     /**
