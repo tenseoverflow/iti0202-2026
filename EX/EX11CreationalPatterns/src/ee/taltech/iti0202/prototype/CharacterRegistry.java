@@ -54,7 +54,7 @@ public class CharacterRegistry {
      * @return the removed prototype, or null if not found
      */
     public GameCharacter removePrototype(String key) {
-        if (!hasPrototype(key)) {
+        if (!hasPrototype(key.toLowerCase())) {
             return null;
         }
 
