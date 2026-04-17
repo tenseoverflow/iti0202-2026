@@ -18,7 +18,7 @@ public class CharacterRegistry {
      * @param prototype the character template to store
      */
     public void registerPrototype(String key, GameCharacter prototype) {
-        prototypes.put(key, prototype);
+        prototypes.put(key.toLowerCase(), prototype);
     }
 
     /**
@@ -28,7 +28,7 @@ public class CharacterRegistry {
      * @return a copy of the prototype, or null if key not found
      */
     public GameCharacter createCharacter(String key) {
-        var cloney = prototypes.get(key);
+        var cloney = prototypes.get(key.toLowerCase());
 
         if (cloney != null) {
             return cloney.clone();
@@ -44,7 +44,7 @@ public class CharacterRegistry {
      * @return true if prototype exists
      */
     public boolean hasPrototype(String key) {
-        return prototypes.containsKey(key);
+        return prototypes.containsKey(key.toLowerCase());
     }
 
     /**
@@ -58,7 +58,7 @@ public class CharacterRegistry {
             return null;
         }
 
-        return prototypes.remove(key);
+        return prototypes.remove(key.toLowerCase());
     }
 
     /**
