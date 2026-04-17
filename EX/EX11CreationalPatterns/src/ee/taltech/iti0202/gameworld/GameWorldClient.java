@@ -24,9 +24,9 @@ public class GameWorldClient {
         GameCharacter spawny = EnumGameWorld.INSTANCE.spawnCharacter(prototypeKey);
 
         if (spawny != null) {
-            logger.info("Success");
+            logger.info(String.format("SPAWNED %s '%s' into the world", spawny.getCharacterType(), spawny.getName()));
         } else {
-            logger.warning("World is full.");
+            logger.warning("FAILED to spawn character. World is full.");
         }
     }
 
@@ -38,10 +38,11 @@ public class GameWorldClient {
      * @param name the character name to remove
      */
     public static void removeAndLog(String name) {
-        if (EnumGameWorld.INSTANCE.removeCharacter(name)) {
-            logger.info("success");
+        var removed = EnumGameWorld.INSTANCE.removeCharacter(name);
+        if (removed) {
+            logger.info(String.format("REMOVED '%s' from the world", name));
         } else {
-            logger.warning("not found");
+            logger.warning(String.format("Character '%s' not found in the world.", name));
         }
     }
 }
