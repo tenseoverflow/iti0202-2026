@@ -46,7 +46,7 @@ public class TestCarController {
     }
 
     @Nested
-    class testGetAllCars {
+    class TestGetAllCars {
         @Test
         void testCarControllerCorrectlyReturnsGetAllCars() {
             CarRepository repository = mock(CarRepository.class);
