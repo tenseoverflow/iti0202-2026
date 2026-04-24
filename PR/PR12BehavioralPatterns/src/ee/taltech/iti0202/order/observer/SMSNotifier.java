@@ -53,8 +53,7 @@ public record SMSNotifier(String phoneNumber) implements OrderObserver {
      *
      * @return Phone number
      */
-    @Override
-    public String phoneNumber() {
+    public String getPhoneNumber() {
         return phoneNumber;
     }
 }
