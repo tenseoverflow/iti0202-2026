@@ -24,8 +24,8 @@ public record SMSNotifier(String phoneNumber) implements OrderObserver {
      */
     @Override
     public void onOrderStatusChanged(Order order, OrderStatus oldStatus, OrderStatus newStatus) {
-        var phone = phoneNumber();
-        var sms = getSMSMessage(order, newStatus);
+        var phone = this.phoneNumber();
+        var sms = this.getSMSMessage(order, newStatus);
 
         System.out.println("[Sms]");
         System.out.println("To: " + phone);
