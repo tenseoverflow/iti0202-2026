@@ -52,7 +52,13 @@ public class InventorySystem implements OrderObserver {
      */
     @Override
     public void onOrderStatusChanged(Order order, OrderStatus oldStatus, OrderStatus newStatus) {
-        
+        if (newStatus.equals(OrderStatus.CONFIRMED)) {
+            reserveItems(order);
+        }
+
+        if (newStatus.equals(OrderStatus.CANCELLED)) {
+            restoreItems(order);
+        }
     }
 
     /**

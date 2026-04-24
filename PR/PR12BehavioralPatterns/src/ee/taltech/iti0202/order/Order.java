@@ -23,7 +23,7 @@ public class Order {
     private final PaymentResult paymentResult;
     private final LocalDateTime createdAt;
     private final List<OrderObserver> observers;
-    private final OrderStatus status;
+    private OrderStatus status;
 
     /**
      * Creates a new order
@@ -80,9 +80,18 @@ public class Order {
      * @throws IllegalStateException If status transition is not allowed
      */
     public void setStatus(OrderStatus newStatus) {
+        if (newStatus == null) {
+            throw new IllegalArgumentException("Status cannot be null");
+        }
 
+        if (!isValidTransition(status, newStatus)) {
+            throw new IllegalArgumentException(
+                    "Cannot transition from " + status.getDescription() + " to " + newStatus.getDescription());
+        }
 
         notifyObservers(status, newStatus);
+
+        this.status = newStatus;
     }
 
     /**
