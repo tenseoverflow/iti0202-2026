@@ -10,7 +10,7 @@
       <module fileurl="file://$PROJECT_DIR$/EX/EX05Abstraction/EX05Abstraction.iml" filepath="$PROJECT_DIR$/EX/EX05Abstraction/EX05Abstraction.iml" />
       <module fileurl="file://$PROJECT_DIR$/EX/EX06WeatherApp/EX06WeatherApp.iml" filepath="$PROJECT_DIR$/EX/EX06WeatherApp/EX06WeatherApp.iml" />
       <module fileurl="file://$PROJECT_DIR$/EX/EX09Kittens/EX09Kittens.iml" filepath="$PROJECT_DIR$/EX/EX09Kittens/EX09Kittens.iml" />
-      <module fileurl="file://$PROJECT_DIR$/EX11CreationalPatterns.iml" filepath="$PROJECT_DIR$/EX11CreationalPatterns.iml" />
+      <module fileurl="file://$PROJECT_DIR$/EX/EX10DependencyInjection/EX10DependencyInjection.iml" filepath="$PROJECT_DIR$/EX/EX10DependencyInjection/EX10DependencyInjection.iml" />
       <module fileurl="file://$PROJECT_DIR$/EXAM/KT1_0/KT1_0.iml" filepath="$PROJECT_DIR$/EXAM/KT1_0/KT1_0.iml" />
       <module fileurl="file://$PROJECT_DIR$/EXAM/KT1_2/KT1_2.iml" filepath="$PROJECT_DIR$/EXAM/KT1_2/KT1_2.iml" />
       <module fileurl="file://$PROJECT_DIR$/PR/PR01Introduction/PR01Introduction.iml" filepath="$PROJECT_DIR$/PR/PR01Introduction/PR01Introduction.iml" />
@@ -21,7 +21,6 @@
       <module fileurl="file://$PROJECT_DIR$/PR/PR06Generics/PR06Generics.iml" filepath="$PROJECT_DIR$/PR/PR06Generics/PR06Generics.iml" />
       <module fileurl="file://$PROJECT_DIR$/PR/PR09FunctionalProgramming/PR09FunctionalProgramming.iml" filepath="$PROJECT_DIR$/PR/PR09FunctionalProgramming/PR09FunctionalProgramming.iml" />
       <module fileurl="file://$PROJECT_DIR$/PR/PR10SearchEngine/PR10SearchEngine.iml" filepath="$PROJECT_DIR$/PR/PR10SearchEngine/PR10SearchEngine.iml" />
-      <module fileurl="file://$PROJECT_DIR$/PR11CreationalPatterns.iml" filepath="$PROJECT_DIR$/PR11CreationalPatterns.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/iti-2026.iml" filepath="$PROJECT_DIR$/.idea/iti-2026.iml" />
     </modules>
   </component>
