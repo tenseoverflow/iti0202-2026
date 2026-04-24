@@ -1,0 +1,79 @@
+package ee.taltech.iti0202.editor;
+
+import ee.taltech.iti0202.editor.command.Command;
+
+import java.util.Deque;
+import java.util.Stack;
+
+/**
+ * TextEditor class that manages a document and command history.
+ * Provides undo/redo functionality using the Command pattern.
+ */
+public class TextEditor {
+    private final Document document;
+    private final Deque<Command> undoStack;
+    private final Deque<Command> redoStack;
+
+    /**
+     * Constructor for TextEditor.
+     */
+    public TextEditor() {
+        this.document = new Document();
+        this.undoStack = new ArrayDeque<>();
+        this.redoStack = new ArrayDeque<>();
+    }
+
+    /**
+     * Gets the document being edited.
+     *
+     * @return the document
+     */
+    public Document getDocument() {
+        return document;
+    }
+
+    /**
+     * Executes a command.
+     *
+     * @param command the command to execute
+     */
+    public void executeCommand(Command command) {
+        throw new UnsupportedOperationException("Not implemented yet");
+    }
+
+    /**
+     * Undoes the last command.
+     *
+     * @throws IllegalStateException if there are no commands to undo
+     */
+    public void undo() {
+        throw new UnsupportedOperationException("Not implemented yet");
+    }
+
+    /**
+     * Redoes the last undone command.
+     *
+     * @throws IllegalStateException if there are no commands to redo
+     */
+    public void redo() {
+        throw new UnsupportedOperationException("Not implemented yet");
+    }
+
+    /**
+     * Checks if undo is available.
+     *
+     * @return true if there are commands to undo
+     */
+    public boolean canUndo() {
+        return !undoStack.isEmpty();
+    }
+
+    /**
+     * Checks if redo is available.
+     *
+     * @return true if there are commands to redo
+     */
+    public boolean canRedo() {
+        return !redoStack.isEmpty();
+    }
+}
