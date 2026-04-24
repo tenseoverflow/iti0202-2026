@@ -57,7 +57,8 @@ public class BankTransferPayment implements PaymentStrategy {
 
         return new PaymentResult(true,
                 String.format("Bank transfer of %.2f€ initiated to %s (%s). Processing time: 1-3 business days", amount,
-                        maskIBAN(iban), bankName.isEmpty() ? "Unknown Bank" : bankName), generateTransactionId());
+                        maskIBAN(iban), bankName == null || bankName.isEmpty() ? "Unknown Bank" : bankName),
+                generateTransactionId());
     }
 
     /**
