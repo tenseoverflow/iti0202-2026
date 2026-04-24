@@ -26,9 +26,9 @@ public class BankTransferPayment implements PaymentStrategy {
     /**
      * Creates a new bank transfer payment strategy.
      *
-     * @param iban IBAN account number
+     * @param iban              IBAN account number
      * @param accountHolderName Name of the account holder
-     * @param bankName Name of the bank
+     * @param bankName          Name of the bank
      */
     public BankTransferPayment(String iban, String accountHolderName, String bankName) {
         this.iban = iban;
@@ -44,7 +44,20 @@ public class BankTransferPayment implements PaymentStrategy {
      */
     @Override
     public PaymentResult processPayment(double amount) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (!validateIBAN()) {
+            return new PaymentResult(false, "Invalid IBAN format");
+        }
+
+        if (!validateAccountHolderName()) {
+            return new PaymentResult(false, "Invalid account holder name");
+        }
+        if (amount <= 0) {
+            return new PaymentResult(false, "Amount must be greater than zero");
+        }
+
+        return new PaymentResult(true,
+                String.format("Bank transfer of %.2f€ initiated to %s (%s). Processing time: 1-3 business days", amount,
+                        maskIBAN(iban), bankName.isEmpty() ? "Unknown Bank" : bankName), generateTransactionId());
     }
 
     /**
@@ -62,12 +75,12 @@ public class BankTransferPayment implements PaymentStrategy {
 
     /**
      * Validates IBAN format and checksum
-     *
+     * <p>
      * IBAN consists of:
      * - 2-letter country code (ex: EE)
      * - 2 check digits
      * - Up to 30 characters
-     *
+     * <p>
      * Example Estonian IBAN: EE382200221020145685
      *
      * @return true if IBAN is valid, false otherwise
@@ -149,8 +162,8 @@ public class BankTransferPayment implements PaymentStrategy {
         if (cleanIban.length() <= IBAN_MASK_MIN_LENGTH) {
             return cleanIban.substring(0, 2) + "****";
         }
-        return cleanIban.substring(0, IBAN_REARRANGE_LENGTH) + " **** **** "
-                + cleanIban.substring(cleanIban.length() - IBAN_MASK_LAST_DIGITS);
+        return cleanIban.substring(0, IBAN_REARRANGE_LENGTH) + " **** **** " + cleanIban.substring(
+                cleanIban.length() - IBAN_MASK_LAST_DIGITS);
     }
 
     /**

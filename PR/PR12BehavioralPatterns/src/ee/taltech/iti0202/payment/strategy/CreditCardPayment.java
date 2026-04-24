@@ -29,9 +29,9 @@ public class CreditCardPayment implements PaymentStrategy {
     /**
      * Creates a new credit card payment strategy.
      *
-     * @param cardNumber Credit card number
-     * @param cvv CVV code
-     * @param expiryDate Expiry date in MM/YY format
+     * @param cardNumber     Credit card number
+     * @param cvv            CVV code
+     * @param expiryDate     Expiry date in MM/YY format
      * @param cardholderName Name on the card
      */
     public CreditCardPayment(String cardNumber, String cvv, String expiryDate, String cardholderName) {
@@ -49,7 +49,27 @@ public class CreditCardPayment implements PaymentStrategy {
      */
     @Override
     public PaymentResult processPayment(double amount) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (!validateCardNumber()) {
+            return new PaymentResult(false, "Invalid card number");
+        }
+
+        if (!validateCVV()) {
+            return new PaymentResult(false, "Invalid CVV code");
+        }
+
+        if (!validateExpiryDate()) {
+            return new PaymentResult(false, "Card has expired or invalid expiry date");
+        }
+
+        if (!validateCardholderName()) {
+            return new PaymentResult(false, "Invalid cardholder name");
+        }
+        if (amount <= 0) {
+            return new PaymentResult(false, "Amount must be greater than zero");
+        }
+
+        return new PaymentResult(true, String.format("Payment of %.2f€ processed successfully using card %s", amount,
+                maskCardNumber(cardNumber)), generateTransactionId());
     }
 
     /**

@@ -46,13 +46,13 @@ public class InventorySystem implements OrderObserver {
      * Called when order status changes. Reserves items when order is confirmed,
      * restores items when order is cancelled.
      *
-     * @param order Order whose status changed
+     * @param order     Order whose status changed
      * @param oldStatus Previous status
      * @param newStatus New status
      */
     @Override
     public void onOrderStatusChanged(Order order, OrderStatus oldStatus, OrderStatus newStatus) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        
     }
 
     /**

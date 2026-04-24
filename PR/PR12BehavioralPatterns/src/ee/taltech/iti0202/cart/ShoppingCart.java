@@ -29,7 +29,15 @@ public class ShoppingCart {
      * @throws IllegalStateException No strategy set or cart is empty
      */
     public PaymentResult checkout() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (items.isEmpty()) {
+            throw new IllegalStateException("Cannot checkout with empty cart");
+        }
+
+        if (paymentStrategy == null) {
+            throw new IllegalStateException("Payment strategy not set. Please select a payment method.");
+        }
+
+        return paymentStrategy.processPayment(this.getTotal());
     }
 
     /**
@@ -38,7 +46,7 @@ public class ShoppingCart {
      * @param paymentStrategy Strategy to be used
      */
     public void setPaymentStrategy(PaymentStrategy paymentStrategy) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        this.paymentStrategy = paymentStrategy;
     }
 
     /**
@@ -84,9 +92,7 @@ public class ShoppingCart {
      * @return Total quantity of all items
      */
     public int getItemCount() {
-        return items.stream()
-                .mapToInt(Item::quantity)
-                .sum();
+        return items.stream().mapToInt(Item::quantity).sum();
     }
 
     /**
@@ -95,9 +101,7 @@ public class ShoppingCart {
      * @return Sum total of all items
      */
     public double getTotal() {
-        return items.stream()
-                .mapToDouble(Item::getTotalPrice)
-                .sum();
+        return items.stream().mapToDouble(Item::getTotalPrice).sum();
     }
 
     /**
@@ -117,7 +121,17 @@ public class ShoppingCart {
      * @throws IllegalStateException if payment fails
      */
     public Order placeOrder() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        PaymentResult yesh = this.checkout();
+
+        if (!yesh.success()) {
+            throw new IllegalStateException("Payment failed: " + yesh.message());
+        }
+
+        var ordery = new Order(items, yesh);
+
+        this.clear();
+
+        return ordery;
     }
 
     /**

@@ -23,12 +23,12 @@ public class Order {
     private final PaymentResult paymentResult;
     private final LocalDateTime createdAt;
     private final List<OrderObserver> observers;
-    private OrderStatus status;
+    private final OrderStatus status;
 
     /**
      * Creates a new order
      *
-     * @param items Order items
+     * @param items         Order items
      * @param paymentResult Payment result object
      */
     public Order(List<Item> items, PaymentResult paymentResult) {
@@ -49,7 +49,7 @@ public class Order {
      * @param observer Observer who wants to be notified of order changes
      */
     public void addObserver(OrderObserver observer) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        this.observers.add(observer);
     }
 
     /**
@@ -58,7 +58,7 @@ public class Order {
      * @param observer Observer who no longer wants notifications
      */
     public void removeObserver(OrderObserver observer) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        this.observers.remove(observer);
     }
 
     /**
@@ -68,7 +68,9 @@ public class Order {
      * @param newStatus New status
      */
     private void notifyObservers(OrderStatus oldStatus, OrderStatus newStatus) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        for (var observer : observers) {
+            observer.onOrderStatusChanged(this, oldStatus, newStatus);
+        }
     }
 
     /**
@@ -78,14 +80,16 @@ public class Order {
      * @throws IllegalStateException If status transition is not allowed
      */
     public void setStatus(OrderStatus newStatus) {
-        throw new UnsupportedOperationException("Not implemented yet");
+
+
+        notifyObservers(status, newStatus);
     }
 
     /**
      * Checks if status transition is valid.
      *
      * @param from Current status
-     * @param to Desired status
+     * @param to   Desired status
      * @return true if transition is allowed, false otherwise
      */
     private boolean isValidTransition(OrderStatus from, OrderStatus to) {
@@ -169,9 +173,7 @@ public class Order {
      * @return Total price of all items in EUR
      */
     public double getTotal() {
-        return items.stream()
-                .mapToDouble(Item::getTotalPrice)
-                .sum();
+        return items.stream().mapToDouble(Item::getTotalPrice).sum();
     }
 
     /**
@@ -180,9 +182,7 @@ public class Order {
      * @return Total quantity of all items
      */
     public int getItemCount() {
-        return items.stream()
-                .mapToInt(Item::quantity)
-                .sum();
+        return items.stream().mapToInt(Item::quantity).sum();
     }
 
     /**

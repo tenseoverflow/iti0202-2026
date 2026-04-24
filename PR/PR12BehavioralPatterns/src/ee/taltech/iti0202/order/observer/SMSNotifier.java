@@ -4,36 +4,38 @@ import ee.taltech.iti0202.order.Order;
 import ee.taltech.iti0202.order.OrderStatus;
 
 /**
- * Observer that sends SMS notifications to customers about order status changes.
+ * Observer that sendzas SMS notifications to customers about order status changes.
  */
-public class SMSNotifier implements OrderObserver {
-    private final String phoneNumber;
-
+public record SMSNotifier(String phoneNumber) implements OrderObserver {
     /**
      * Creates a new SMS notifier.
      *
      * @param phoneNumber Phone number to send SMS notifications to
      */
-    public SMSNotifier(String phoneNumber) {
-        this.phoneNumber = phoneNumber;
+    public SMSNotifier {
     }
 
     /**
      * Called when order status changes. Sends an SMS notification to the customer.
      *
-     * @param order Order whose status changed
+     * @param order     Order whose status changed
      * @param oldStatus Previous status
      * @param newStatus New status
      */
     @Override
     public void onOrderStatusChanged(Order order, OrderStatus oldStatus, OrderStatus newStatus) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        var phone = phoneNumber();
+        var sms = getSMSMessage(order, newStatus);
+
+        System.out.println("[Sms]");
+        System.out.println("To: " + phone);
+        System.out.println("Message: " + sms);
     }
 
     /**
      * Generates SMS message based on order status.
      *
-     * @param order Order object
+     * @param order  Order object
      * @param status New order status
      * @return SMS message text
      */
@@ -52,7 +54,8 @@ public class SMSNotifier implements OrderObserver {
      *
      * @return Phone number
      */
-    public String getPhoneNumber() {
+    @Override
+    public String phoneNumber() {
         return phoneNumber;
     }
 }

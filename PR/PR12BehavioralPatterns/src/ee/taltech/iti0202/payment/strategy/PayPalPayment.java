@@ -17,7 +17,7 @@ public class PayPalPayment implements PaymentStrategy {
     /**
      * Creates a new PayPal payment strategy.
      *
-     * @param email PayPal account email
+     * @param email    PayPal account email
      * @param password PayPal account password
      */
     public PayPalPayment(String email, String password) {
@@ -33,7 +33,21 @@ public class PayPalPayment implements PaymentStrategy {
      */
     @Override
     public PaymentResult processPayment(double amount) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (!validateEmail()) {
+            return new PaymentResult(false, "Invalid PayPal email address");
+        }
+
+        if (!validatePassword()) {
+            return new PaymentResult(false, "Invalid password");
+        }
+
+        if (amount <= 0) {
+            return new PaymentResult(false, "Amount must be greater than zero");
+        }
+
+        return new PaymentResult(true,
+                String.format("PayPal payment of %.2f€ processed successfully for %s", amount, maskEmail(email)),
+                generateTransactionId());
     }
 
     // Helper methods you should use in processPayment()

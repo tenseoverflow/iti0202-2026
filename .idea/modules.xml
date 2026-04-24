@@ -21,6 +21,8 @@
       <module fileurl="file://$PROJECT_DIR$/PR/PR06Generics/PR06Generics.iml" filepath="$PROJECT_DIR$/PR/PR06Generics/PR06Generics.iml" />
       <module fileurl="file://$PROJECT_DIR$/PR/PR09FunctionalProgramming/PR09FunctionalProgramming.iml" filepath="$PROJECT_DIR$/PR/PR09FunctionalProgramming/PR09FunctionalProgramming.iml" />
       <module fileurl="file://$PROJECT_DIR$/PR/PR10SearchEngine/PR10SearchEngine.iml" filepath="$PROJECT_DIR$/PR/PR10SearchEngine/PR10SearchEngine.iml" />
+      <module fileurl="file://$PROJECT_DIR$/PR/PR12BehavioralPatterns/PR12BehavioralPatterns.iml" filepath="$PROJECT_DIR$/PR/PR12BehavioralPatterns/PR12BehavioralPatterns.iml" />
+      <module fileurl="file://$PROJECT_DIR$/PR/PR13SiS/PR13SiS.iml" filepath="$PROJECT_DIR$/PR/PR13SiS/PR13SiS.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/iti-2026.iml" filepath="$PROJECT_DIR$/.idea/iti-2026.iml" />
     </modules>
   </component>
