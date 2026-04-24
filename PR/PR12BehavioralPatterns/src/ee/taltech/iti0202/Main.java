@@ -13,13 +13,16 @@ import ee.taltech.iti0202.payment.strategy.PayPalPayment;
 
 public class Main {
 
+    private static final double LOL = 999.99;
+    private static final double SHOW = 29.99;
+
     public static void main(String[] args) {
         // === 1. Strategy pattern: Payment processing ===
         System.out.println("=== Strategy: Payment Processing ===");
 
         ShoppingCart cart = new ShoppingCart();
-        cart.addItem(new Item("Laptop", 999.99, 1));
-        cart.addItem(new Item("Mouse", 29.99, 2));
+        cart.addItem(new Item("Laptop", LOL, 1));
+        cart.addItem(new Item("Mouse", SHOW, 2));
 
         System.out.println(cart);
         // Shopping Cart:
@@ -30,9 +33,7 @@ public class Main {
         // Total: 1059.97€ (3 items)
 
         // Try with credit card
-        cart.setPaymentStrategy(new CreditCardPayment(
-                "4532015112830366", "123",
-                "12/30", "John Doe"));
+        cart.setPaymentStrategy(new CreditCardPayment("4532015112830366", "123", "12/30", "John Doe"));
         PaymentResult result = cart.checkout();
         System.out.println("Credit card: " + result);
         // Credit card: Payment of 1059.97€ processed successfully using card **** **** **** 0366
@@ -48,9 +49,7 @@ public class Main {
         // === 2. Cart to Order: Bridging Strategy and Observer ===
         System.out.println("=== PlaceOrder: Strategy -> Observer ===");
 
-        cart.setPaymentStrategy(new CreditCardPayment(
-                "4532015112830366", "123",
-                "12/30", "John Doe"));
+        cart.setPaymentStrategy(new CreditCardPayment("4532015112830366", "123", "12/30", "John Doe"));
         Order order = cart.placeOrder();
 
         System.out.println("Order created: #" + order.getOrderId());
