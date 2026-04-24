@@ -56,7 +56,7 @@ public class InventorySystem implements OrderObserver {
             reserveItems(order);
         }
 
-        if (newStatus.equals(OrderStatus.CANCELLED)) {
+        if (oldStatus.equals(OrderStatus.CONFIRMED) && newStatus.equals(OrderStatus.CANCELLED)) {
             restoreItems(order);
         }
     }

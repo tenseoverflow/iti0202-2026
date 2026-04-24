@@ -53,6 +53,10 @@ public class Order {
             return;
         }
 
+        if (observers.contains(observer)) {
+            return;
+        }
+
         this.observers.add(observer);
     }
 
@@ -85,7 +89,7 @@ public class Order {
      */
     public void setStatus(OrderStatus newStatus) {
         if (newStatus == null) {
-            throw new IllegalStateException("Status cannot be null");
+            throw new IllegalArgumentException("Status cannot be null");
         }
 
         if (!isValidTransition(status, newStatus)) {
