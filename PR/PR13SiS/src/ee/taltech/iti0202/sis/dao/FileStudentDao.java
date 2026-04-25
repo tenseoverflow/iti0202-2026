@@ -147,7 +147,7 @@ public class FileStudentDao implements StudentDao {
             String line;
             while ((line = reader.readLine()) != null) {
                 if (line.equals(formatty)) {
-                    writer.write("");
+                    continue;
                 } else {
                     writer.write(line);
                 }
