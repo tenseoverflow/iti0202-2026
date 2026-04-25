@@ -19,11 +19,16 @@ public class DraftState extends State {
 
     @Override
     public boolean canEdit() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return true;
     }
 
     @Override
     public String getStateName() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return "Draft";
+    }
+
+    @Override
+    public void review() {
+        document.setState(new ReviewState(document));
     }
 }

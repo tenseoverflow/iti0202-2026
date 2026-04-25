@@ -22,6 +22,7 @@
     <option name="ignoredFiles">
       <set>
         <option value="$PROJECT_DIR$/EX/EX10DependencyInjection/EX10DependencyInjection/pom.xml" />
+        <option value="$PROJECT_DIR$/EX/EX12Editor/pom.xml" />
         <option value="$PROJECT_DIR$/PR/PR12BehavioralPatterns/pom.xml" />
         <option value="$PROJECT_DIR$/PR/PR12Editor/pom.xml" />
         <option value="$PROJECT_DIR$/PR/PR13SiS/pom.xml" />

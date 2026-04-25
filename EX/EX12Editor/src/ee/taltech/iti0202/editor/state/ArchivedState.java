@@ -19,11 +19,11 @@ public class ArchivedState extends State {
 
     @Override
     public boolean canEdit() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return false;
     }
 
     @Override
     public String getStateName() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return "Archived";
     }
 }

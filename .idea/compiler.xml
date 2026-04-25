@@ -7,12 +7,12 @@
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="EX10DependencyInjection" />
-        <module name="EX12Editor" />
         <module name="EX11CreationalPatterns" />
         <module name="PR11CreationalPatterns" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
+      <module name="EX12Editor" target="25" />
       <module name="PR03Scheduler" target="25" />
       <module name="PR12BehavioralPatterns" target="25" />
       <module name="PR12Editor" target="25" />

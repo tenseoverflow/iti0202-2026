@@ -9,7 +9,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
@@ -45,9 +44,6 @@ public class FileStudentDao implements StudentDao {
             String line;
             while ((line = reader.readLine()) != null) {
                 var splitty = line.split(",");
-
-                System.out.println("line = " + line);
-                System.out.println("splitty = " + Arrays.toString(splitty));
 
                 var newStudent = getTheStudentHelper(splitty);
 
