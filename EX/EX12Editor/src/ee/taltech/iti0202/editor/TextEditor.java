@@ -40,6 +40,7 @@ public class TextEditor {
     public void executeCommand(Command command) {
         command.execute();
         undoStack.push(command);
+        redoStack.clear();
     }
 
     /**
