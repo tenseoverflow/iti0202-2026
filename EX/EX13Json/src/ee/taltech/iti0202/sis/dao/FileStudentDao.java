@@ -126,7 +126,7 @@ public class FileStudentDao implements StudentDao {
                 gradey.append(";");
             }
 
-            gradey.append(grade.getSubject()).append("=").append(grade.getValue());
+            gradey.append(grade.subject()).append("=").append(grade.value());
         }
         return student.getId() + "," + student.getStudentCode() + "," + student.getName() + "," + student.getMajor()
                 + "," + gradey;
