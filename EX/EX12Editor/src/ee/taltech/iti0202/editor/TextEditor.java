@@ -55,9 +55,9 @@ public class TextEditor {
 
         var undo = undoStack.pop();
 
-        redoStack.push(undo);
-
         undo.undo();
+
+        redoStack.push(undo);
     }
 
     /**

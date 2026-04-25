@@ -42,7 +42,7 @@ public class InsertCommand implements Command {
 
     @Override
     public void undo() {
-        if (!canExecute()) {
+        if (!executed) {
             throw new IllegalStateException();
         }
 
