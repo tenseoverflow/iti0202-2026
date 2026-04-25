@@ -9,6 +9,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
@@ -45,13 +46,10 @@ public class FileStudentDao implements StudentDao {
             while ((line = reader.readLine()) != null) {
                 var splitty = line.split(",");
 
-                var newStudent = new Student(Integer.parseInt(splitty[0]), splitty[1], splitty[2], splitty[3]);
+                System.out.println("line = " + line);
+                System.out.println("splitty = " + Arrays.toString(splitty));
 
-                var splittyGrades = splitty[4].split(";");
-                for (var grade : splittyGrades) {
-                    var yeshy = grade.split(";");
-                    newStudent.addGrade(yeshy[0], Integer.parseInt(yeshy[1]));
-                }
+                var newStudent = getStudent(splitty);
 
                 tempy.add(newStudent);
             }
@@ -60,6 +58,23 @@ public class FileStudentDao implements StudentDao {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    private static Student getStudent(String[] splitty) {
+        var newStudent = new Student(Integer.parseInt(splitty[0]), splitty[1], splitty[2], splitty[3]);
+
+        if (splitty.length > 4) {
+            var splittyGrades = splitty[4].split(";");
+
+            for (var grade : splittyGrades) {
+                if (grade.isBlank()) {
+                    continue;
+                }
+                var yeshy = grade.split(";");
+                newStudent.addGrade(yeshy[0], Integer.parseInt(yeshy[1]));
+            }
+        }
+        return newStudent;
     }
 
     @Override
@@ -97,7 +112,8 @@ public class FileStudentDao implements StudentDao {
         for (var grade : student.getGrades()) {
             gradey.append(";").append(grade.getSubject()).append("=").append(grade.getValue());
         }
-        return student.getId() + "," + student.getName() + "," + student.getMajor() + "," + gradey;
+        return student.getId() + "," + student.getStudentCode() + "," + student.getName() + "," + student.getMajor()
+                + "," + gradey;
     }
 
     @Override
