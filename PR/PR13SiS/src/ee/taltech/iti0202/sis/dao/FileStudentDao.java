@@ -110,7 +110,11 @@ public class FileStudentDao implements StudentDao {
     private String formatStudentForFileHelper(Student student) {
         StringBuilder gradey = new StringBuilder();
         for (var grade : student.getGrades()) {
-            gradey.append(";").append(grade.getSubject()).append("=").append(grade.getValue());
+            if (!gradey.isEmpty()) {
+                gradey.append(";");
+            }
+
+            gradey.append(grade.getSubject()).append("=").append(grade.getValue());
         }
         return student.getId() + "," + student.getStudentCode() + "," + student.getName() + "," + student.getMajor()
                 + "," + gradey;
@@ -118,9 +122,13 @@ public class FileStudentDao implements StudentDao {
 
     @Override
     public void remove(int id) {
-        Student findy = findById(id).orElseThrow(() -> new IllegalArgumentException("Student not found: " + id));
+        Optional<Student> findy = findById(id);
 
-        var formatty = formatStudentForFileHelper(findy);
+        if (findy.isEmpty()) {
+            return;
+        }
+
+        var formatty = formatStudentForFileHelper(findy.get());
 
         try (BufferedReader reader = Files.newBufferedReader(filePath);
              BufferedWriter writer = Files.newBufferedWriter(filePath)) {
