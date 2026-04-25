@@ -7,6 +7,7 @@ import java.io.BufferedWriter;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -94,17 +95,24 @@ public class FileStudentDao implements StudentDao {
 
     @Override
     public void save(Student student) {
+        boolean updated = false;
+        Path temp = Path.of("./temp");
         try (BufferedReader reader = Files.newBufferedReader(filePath);
-             BufferedWriter writer = Files.newBufferedWriter(filePath)) {
+             BufferedWriter writer = Files.newBufferedWriter(temp)) {
             String line;
             while ((line = reader.readLine()) != null) {
                 if (getTheStudentHelper(line.split(",")).equals(student)) {
                     writer.write(formatStudentForFileHelper(student));
-                    return;
+                    updated = true;
                 }
+                writer.write(line);
+                writer.newLine();
             }
-            writer.write(formatStudentForFileHelper(student));
-            writer.newLine();
+            if (!updated) {
+                writer.write(formatStudentForFileHelper(student));
+                writer.newLine();
+            }
+            Files.move(temp, filePath, StandardCopyOption.REPLACE_EXISTING);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
