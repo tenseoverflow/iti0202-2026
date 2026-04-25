@@ -1,5 +1,8 @@
 package ee.taltech.iti0202.sis.domain;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 /**
  * Represents a grade for a specific subject.
  */
@@ -15,7 +18,8 @@ public class Grade {
      * @param value   the grade value (must be between 0 and 5)
      * @throws IllegalArgumentException if subject is null or blank, or if value is not between 0 and 5
      */
-    public Grade(String subject, int value) {
+    @JsonCreator
+    public Grade(@JsonProperty("subject") String subject, @JsonProperty("value") int value) {
         if (subject == null || subject.isBlank()) {
             throw new IllegalArgumentException("Subject cannot be empty.");
         }
