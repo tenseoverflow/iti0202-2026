@@ -43,7 +43,7 @@ public class ReplaceCommand implements Command {
 
     @Override
     public void undo() {
-        if (!canExecute()) {
+        if (!executed) {
             throw new IllegalStateException();
         }
         document.replace(start, newText.length() + start, oldText);
