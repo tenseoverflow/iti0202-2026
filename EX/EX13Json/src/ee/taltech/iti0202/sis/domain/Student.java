@@ -47,6 +47,15 @@ public class Student {
         this.major = major;
     }
 
+    /**
+     * Student.
+     *
+     * @param id          id
+     * @param studentCode student code
+     * @param name        name
+     * @param major       major
+     * @param grades      grades
+     */
     @JsonCreator
     public Student(@JsonProperty("id") int id, @JsonProperty("studentCode") String studentCode,
                    @JsonProperty("name") String name, @JsonProperty("major") String major,

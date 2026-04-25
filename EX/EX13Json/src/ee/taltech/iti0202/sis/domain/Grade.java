@@ -3,7 +3,10 @@ package ee.taltech.iti0202.sis.domain;
 /**
  * Represents a grade for a specific subject.
  */
-public record Grade(String subject, int value) {
+public class Grade {
+
+    private final String subject;
+    private final int value;
 
     /**
      * Creates a new grade.
@@ -12,7 +15,7 @@ public record Grade(String subject, int value) {
      * @param value   the grade value (must be between 0 and 5)
      * @throws IllegalArgumentException if subject is null or blank, or if value is not between 0 and 5
      */
-    public Grade {
+    public Grade(String subject, int value) {
         if (subject == null || subject.isBlank()) {
             throw new IllegalArgumentException("Subject cannot be empty.");
         }
@@ -20,6 +23,8 @@ public record Grade(String subject, int value) {
             throw new IllegalArgumentException("Grade must be between 0.0 and 5.0.");
         }
 
+        this.subject = subject;
+        this.value = value;
     }
 
     /**
@@ -27,8 +32,7 @@ public record Grade(String subject, int value) {
      *
      * @return the subject name
      */
-    @Override
-    public String subject() {
+    public String getSubject() {
         return subject;
     }
 
@@ -37,8 +41,7 @@ public record Grade(String subject, int value) {
      *
      * @return the grade value
      */
-    @Override
-    public int value() {
+    public int getValue() {
         return value;
     }
 
