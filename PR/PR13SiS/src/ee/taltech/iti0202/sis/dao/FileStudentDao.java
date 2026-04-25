@@ -2,6 +2,13 @@ package ee.taltech.iti0202.sis.dao;
 
 import ee.taltech.iti0202.sis.domain.Student;
 
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -11,38 +18,105 @@ import java.util.Optional;
  */
 public class FileStudentDao implements StudentDao {
 
+    private final Path filePath;
+
     /**
      * Creates a new file-based student data access object.
      *
      * @param filePath the path to the file where student data is stored
      */
     public FileStudentDao(String filePath) {
-
+        Path path = Path.of(filePath);
+        if (!Files.exists(path)) {
+            try {
+                Files.createFile(path);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        this.filePath = path;
     }
 
     @Override
     public List<Student> readAll() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        try (BufferedReader reader = Files.newBufferedReader(filePath)) {
+            List<Student> tempy = new ArrayList<>();
+            String line;
+            while ((line = reader.readLine()) != null) {
+                var splitty = line.split(",");
+
+                var newStudent = new Student(Integer.parseInt(splitty[0]), splitty[1], splitty[2], splitty[3]);
+
+                var splittyGrades = splitty[4].split(";");
+                for (var grade : splittyGrades) {
+                    var yeshy = grade.split(";");
+                    newStudent.addGrade(yeshy[0], Integer.parseInt(yeshy[1]));
+                }
+
+                tempy.add(newStudent);
+            }
+
+            return tempy;
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Override
     public Optional<Student> findById(int id) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        for (var student : readAll()) {
+            if (student.getId() == id) {
+                return Optional.of(student);
+            }
+        }
+        return Optional.empty();
     }
 
     @Override
     public Optional<Student> findByStudentCode(String studentCode) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        for (var student : readAll()) {
+            if (student.getStudentCode().equals(studentCode)) {
+                return Optional.of(student);
+            }
+        }
+        return Optional.empty();
     }
 
     @Override
     public void save(Student student) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        try (BufferedWriter writer = Files.newBufferedWriter(filePath, StandardOpenOption.APPEND)) {
+            writer.write(formatStudentForFile(student));
+            writer.newLine();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private String formatStudentForFile(Student student) {
+        StringBuilder gradey = new StringBuilder();
+        for (var grade : student.getGrades()) {
+            gradey.append(";").append(grade.getSubject()).append("=").append(grade.getValue());
+        }
+        return student.getId() + "," + student.getName() + "," + student.getMajor() + "," + gradey;
     }
 
     @Override
     public void remove(int id) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        Student findy = findById(id).orElseThrow(() -> new IllegalArgumentException("Student not found: " + id));
+
+        var formatty = formatStudentForFile(findy);
+
+        try (BufferedReader reader = Files.newBufferedReader(filePath);
+             BufferedWriter writer = Files.newBufferedWriter(filePath)) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                if (line.equals(formatty)) {
+                    writer.write("");
+                }
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
 }

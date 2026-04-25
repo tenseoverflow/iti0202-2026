@@ -3,6 +3,7 @@ package ee.taltech.iti0202.sis.repository;
 import ee.taltech.iti0202.sis.dao.StudentDao;
 import ee.taltech.iti0202.sis.domain.Student;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -12,7 +13,7 @@ import java.util.Optional;
  */
 public class StudentRepository {
 
-    private StudentDao studentDao;
+    private final StudentDao studentDao;
 
     /**
      * Creates a new student repository.
@@ -20,7 +21,7 @@ public class StudentRepository {
      * @param studentDao the data access object for students
      */
     public StudentRepository(StudentDao studentDao) {
-
+        this.studentDao = studentDao;
     }
 
     /**
@@ -29,7 +30,7 @@ public class StudentRepository {
      * @return list of all students
      */
     public List<Student> findAllStudents() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return studentDao.readAll();
     }
 
     /**
@@ -39,7 +40,7 @@ public class StudentRepository {
      * @return optional containing the student if found, empty otherwise
      */
     public Optional<Student> findStudentById(int id) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return studentDao.findById(id);
     }
 
     /**
@@ -49,7 +50,7 @@ public class StudentRepository {
      * @return optional containing the student if found, empty otherwise
      */
     public Optional<Student> findStudentByCode(String studentCode) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return studentDao.findByStudentCode(studentCode);
     }
 
     /**
@@ -59,7 +60,15 @@ public class StudentRepository {
      * @return list of students with GPA above the threshold
      */
     public List<Student> findStudentsWithGpaAbove(double gpa) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        var allStudn = findAllStudents();
+
+        var tempy = new ArrayList<Student>();
+        for (var stud : allStudn) {
+            if (stud.calculateGpa() > gpa) {
+                tempy.add(stud);
+            }
+        }
+        return tempy;
     }
 
     /**
@@ -69,18 +78,28 @@ public class StudentRepository {
      * @return list of students in the major
      */
     public List<Student> findStudentsInMajor(String major) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        var all = findAllStudents();
+
+        return all.stream().filter(student -> student.getMajor().equals(major)).toList();
     }
 
     /**
      * Adds a grade to a student.
      *
      * @param studentCode the student code
-     * @param subject the subject name
-     * @param value the grade value
+     * @param subject     the subject name
+     * @param value       the grade value
      */
     public void addGradeToStudent(String studentCode, String subject, int value) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        var existingStudent = findStudentByCode(studentCode);
+
+        if (existingStudent.isEmpty()) {
+            return;
+        }
+
+        existingStudent.get().addGrade(subject, value);
+
+        save(existingStudent.get());
     }
 
     /**
@@ -89,7 +108,7 @@ public class StudentRepository {
      * @param student the student to save
      */
     public void save(Student student) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        studentDao.save(student);
     }
 
     /**
@@ -98,7 +117,7 @@ public class StudentRepository {
      * @param student the student to delete
      */
     public void delete(Student student) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        studentDao.remove(student.getId());
     }
 
     /**
@@ -107,7 +126,7 @@ public class StudentRepository {
      * @param id the student ID
      */
     public void delete(int id) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        studentDao.remove(id);
     }
 
     /**
@@ -116,10 +135,7 @@ public class StudentRepository {
      * @return the next available ID
      */
     public int generateNextId() {
-        int maxId = studentDao.readAll().stream()
-                .mapToInt(Student::getId)
-                .max()
-                .orElse(0);
+        int maxId = studentDao.readAll().stream().mapToInt(Student::getId).max().orElse(0);
         return maxId + 1;
     }
 

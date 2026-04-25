@@ -7,6 +7,7 @@ import ee.taltech.iti0202.sis.dto.StudentDto;
 import ee.taltech.iti0202.sis.repository.StudentRepository;
 
 import java.util.List;
+import java.util.Optional;
 
 /**
  * Controller for handling student-related operations.
