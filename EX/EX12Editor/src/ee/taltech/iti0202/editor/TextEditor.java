@@ -2,8 +2,8 @@ package ee.taltech.iti0202.editor;
 
 import ee.taltech.iti0202.editor.command.Command;
 
+import java.util.ArrayDeque;
 import java.util.Deque;
-import java.util.Stack;
 
 /**
  * TextEditor class that manages a document and command history.
