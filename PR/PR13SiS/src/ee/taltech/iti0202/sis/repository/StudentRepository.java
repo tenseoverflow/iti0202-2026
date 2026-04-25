@@ -94,7 +94,7 @@ public class StudentRepository {
         var existingStudent = findStudentByCode(studentCode);
 
         if (existingStudent.isEmpty()) {
-            return;
+            throw new IllegalArgumentException();
         }
 
         existingStudent.get().addGrade(subject, value);
