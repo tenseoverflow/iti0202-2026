@@ -6,31 +6,48 @@ import ee.taltech.iti0202.editor.Document;
  * Replace command - replaces text in a specific range with new text.
  */
 public class ReplaceCommand implements Command {
+    Document document;
+    int start;
+    int end;
+    String newText;
+    String oldText;
 
     /**
      * Constructor for ReplaceCommand.
      *
      * @param document the document to replace text in
-     * @param start the start position (inclusive)
-     * @param end the end position (exclusive)
-     * @param newText the new text to insert
+     * @param start    the start position (inclusive)
+     * @param end      the end position (exclusive)
+     * @param newText  the new text to insert
      */
     public ReplaceCommand(Document document, int start, int end, String newText) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        this.document = document;
+        this.start = start;
+        this.end = end;
+        this.newText = newText;
     }
 
     @Override
     public void execute() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (!canExecute()) {
+            return;
+        }
+
+        oldText = document.getContent();
+
+        document.replace(start, end, newText);
     }
 
     @Override
     public void undo() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (!canExecute()) {
+            return;
+        }
+        document.replace(start, end, oldText);
     }
 
     @Override
     public boolean canExecute() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return document.getState().canEdit();
     }
 }

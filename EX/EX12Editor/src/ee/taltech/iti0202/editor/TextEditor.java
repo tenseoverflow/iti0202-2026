@@ -38,7 +38,8 @@ public class TextEditor {
      * @param command the command to execute
      */
     public void executeCommand(Command command) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        command.execute();
+        undoStack.push(command);
     }
 
     /**
@@ -47,7 +48,15 @@ public class TextEditor {
      * @throws IllegalStateException if there are no commands to undo
      */
     public void undo() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (undoStack.isEmpty()) {
+            throw new IllegalStateException();
+        }
+
+        var undo = undoStack.pop();
+
+        redoStack.push(undo);
+
+        undo.undo();
     }
 
     /**
@@ -56,7 +65,15 @@ public class TextEditor {
      * @throws IllegalStateException if there are no commands to redo
      */
     public void redo() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (redoStack.isEmpty()) {
+            throw new IllegalStateException();
+        }
+
+        var redoCom = redoStack.pop();
+
+        undoStack.push(redoCom);
+
+        redoCom.execute();
     }
 
     /**

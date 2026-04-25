@@ -31,4 +31,9 @@ public class ReviewState extends State {
     public void publish() {
         document.setState(new PublishedState(document));
     }
+
+    @Override
+    public void revertToDraft() {
+        document.setState(new DraftState(document));
+    }
 }

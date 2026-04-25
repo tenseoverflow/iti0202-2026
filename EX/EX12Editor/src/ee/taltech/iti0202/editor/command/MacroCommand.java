@@ -1,16 +1,19 @@
 package ee.taltech.iti0202.editor.command;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Macro command - executes multiple commands as a single unit.
  * Implements the Composite pattern for commands.
  */
 public class MacroCommand implements Command {
+    List<Command> commands = new ArrayList<>();
 
     /**
      * Constructor for MacroCommand.
      */
     public MacroCommand() {
-        throw new UnsupportedOperationException("Not implemented yet");
     }
 
     /**
@@ -19,21 +22,21 @@ public class MacroCommand implements Command {
      * @param command the command to add
      */
     public void addCommand(Command command) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        commands.add(command);
     }
 
     @Override
     public void execute() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        commands.forEach(Command::execute);
     }
 
     @Override
     public void undo() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        commands.forEach(Command::undo);
     }
 
     @Override
     public boolean canExecute() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return !commands.isEmpty() && commands.stream().allMatch(Command::canExecute);
     }
 }

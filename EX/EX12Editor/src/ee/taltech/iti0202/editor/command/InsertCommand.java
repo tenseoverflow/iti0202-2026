@@ -32,13 +32,18 @@ public class InsertCommand implements Command {
         }
 
         this.lastText = document.getContent();
+        this.lastPosition = position;
 
         document.insert(position, text);
     }
 
     @Override
     public void undo() {
-       
+        if (!canExecute()) {
+            return;
+        }
+
+        document.remove(lastPosition, position);
     }
 
     @Override
