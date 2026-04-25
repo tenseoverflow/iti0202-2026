@@ -9,6 +9,7 @@ import java.util.List;
  */
 public class MacroCommand implements Command {
     List<Command> commands = new ArrayList<>();
+    boolean executed = false;
 
     /**
      * Constructor for MacroCommand.
@@ -27,11 +28,21 @@ public class MacroCommand implements Command {
 
     @Override
     public void execute() {
+        if (!canExecute()) {
+            throw new IllegalStateException();
+        }
+
         commands.forEach(Command::execute);
+
+        executed = true;
     }
 
     @Override
     public void undo() {
+        if (!canExecute() || !executed) {
+            throw new IllegalStateException();
+        }
+
         commands.forEach(Command::undo);
     }
 

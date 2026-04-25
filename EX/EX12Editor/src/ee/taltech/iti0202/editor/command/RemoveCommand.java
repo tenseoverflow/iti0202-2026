@@ -10,6 +10,7 @@ public class RemoveCommand implements Command {
     int start;
     int end;
     String previousValue;
+    boolean executed = false;
 
     /**
      * Constructor for RemoveCommand.
@@ -32,11 +33,13 @@ public class RemoveCommand implements Command {
 
         previousValue = document.getContent();
         document.remove(start, end);
+
+        executed = true;
     }
 
     @Override
     public void undo() {
-        if (!canExecute()) {
+        if (!canExecute() || !executed) {
             throw new IllegalStateException();
         }
         document.insert(start, previousValue);

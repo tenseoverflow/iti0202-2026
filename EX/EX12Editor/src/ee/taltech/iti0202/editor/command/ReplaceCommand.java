@@ -11,6 +11,7 @@ public class ReplaceCommand implements Command {
     int end;
     String newText;
     String oldText;
+    boolean executed = false;
 
     /**
      * Constructor for ReplaceCommand.
@@ -36,11 +37,13 @@ public class ReplaceCommand implements Command {
         oldText = document.getContent().substring(start, end);
 
         document.replace(start, end, newText);
+
+        executed = true;
     }
 
     @Override
     public void undo() {
-        if (!canExecute()) {
+        if (!canExecute() || !executed) {
             throw new IllegalStateException();
         }
         document.replace(start, newText.length() + start, oldText);

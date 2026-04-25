@@ -11,6 +11,7 @@ public class InsertCommand implements Command {
     String text;
     String lastText;
     int lastPosition;
+    boolean executed = false;
 
     /**
      * Constructor for InsertCommand.
@@ -35,11 +36,13 @@ public class InsertCommand implements Command {
         this.lastPosition = text.length();
 
         document.insert(position, text);
+
+        executed = true;
     }
 
     @Override
     public void undo() {
-        if (!canExecute()) {
+        if (!canExecute() || !executed) {
             throw new IllegalStateException();
         }
 
