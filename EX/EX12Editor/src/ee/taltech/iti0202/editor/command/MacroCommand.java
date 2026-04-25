@@ -43,7 +43,7 @@ public class MacroCommand implements Command {
             throw new IllegalStateException();
         }
 
-        commands.forEach(Command::undo);
+        commands.reversed().forEach(Command::undo);
     }
 
     @Override

@@ -31,7 +31,7 @@ public class RemoveCommand implements Command {
             throw new IllegalStateException();
         }
 
-        previousValue = document.getContent();
+        previousValue = document.getContent().substring(start, end);
         document.remove(start, end);
 
         executed = true;
