@@ -32,7 +32,7 @@ public class InsertCommand implements Command {
         }
 
         this.lastText = document.getContent();
-        this.lastPosition = position;
+        this.lastPosition = text.length();
 
         document.insert(position, text);
     }
@@ -43,7 +43,7 @@ public class InsertCommand implements Command {
             return;
         }
 
-        document.remove(lastPosition, position);
+        document.remove(position, lastPosition + position);
     }
 
     @Override

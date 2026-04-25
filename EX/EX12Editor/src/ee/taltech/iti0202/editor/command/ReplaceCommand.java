@@ -33,7 +33,7 @@ public class ReplaceCommand implements Command {
             return;
         }
 
-        oldText = document.getContent();
+        oldText = document.getContent().substring(start, end);
 
         document.replace(start, end, newText);
     }
@@ -43,7 +43,7 @@ public class ReplaceCommand implements Command {
         if (!canExecute()) {
             return;
         }
-        document.replace(start, end, oldText);
+        document.replace(start, newText.length() + start, oldText);
     }
 
     @Override
