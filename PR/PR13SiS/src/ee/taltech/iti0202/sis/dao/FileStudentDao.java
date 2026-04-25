@@ -49,7 +49,7 @@ public class FileStudentDao implements StudentDao {
                 System.out.println("line = " + line);
                 System.out.println("splitty = " + Arrays.toString(splitty));
 
-                var newStudent = getStudent(splitty);
+                var newStudent = getTheStudentHelper(splitty);
 
                 tempy.add(newStudent);
             }
@@ -60,7 +60,7 @@ public class FileStudentDao implements StudentDao {
         }
     }
 
-    private static Student getStudent(String[] splitty) {
+    private static Student getTheStudentHelper(String[] splitty) {
         var newStudent = new Student(Integer.parseInt(splitty[0]), splitty[1], splitty[2], splitty[3]);
 
         if (splitty.length > 4) {
@@ -70,7 +70,7 @@ public class FileStudentDao implements StudentDao {
                 if (grade.isBlank()) {
                     continue;
                 }
-                var yeshy = grade.split(";");
+                var yeshy = grade.split("=");
                 newStudent.addGrade(yeshy[0], Integer.parseInt(yeshy[1]));
             }
         }
@@ -100,14 +100,14 @@ public class FileStudentDao implements StudentDao {
     @Override
     public void save(Student student) {
         try (BufferedWriter writer = Files.newBufferedWriter(filePath, StandardOpenOption.APPEND)) {
-            writer.write(formatStudentForFile(student));
+            writer.write(formatStudentForFileHelper(student));
             writer.newLine();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
     }
 
-    private String formatStudentForFile(Student student) {
+    private String formatStudentForFileHelper(Student student) {
         StringBuilder gradey = new StringBuilder();
         for (var grade : student.getGrades()) {
             gradey.append(";").append(grade.getSubject()).append("=").append(grade.getValue());
@@ -120,7 +120,7 @@ public class FileStudentDao implements StudentDao {
     public void remove(int id) {
         Student findy = findById(id).orElseThrow(() -> new IllegalArgumentException("Student not found: " + id));
 
-        var formatty = formatStudentForFile(findy);
+        var formatty = formatStudentForFileHelper(findy);
 
         try (BufferedReader reader = Files.newBufferedReader(filePath);
              BufferedWriter writer = Files.newBufferedWriter(filePath)) {
