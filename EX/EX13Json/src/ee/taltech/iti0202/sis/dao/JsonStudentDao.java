@@ -26,6 +26,7 @@ public class JsonStudentDao implements StudentDao {
         if (!Files.exists(path)) {
             try {
                 Files.createFile(path);
+                Files.write(path, "{}".getBytes());
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
