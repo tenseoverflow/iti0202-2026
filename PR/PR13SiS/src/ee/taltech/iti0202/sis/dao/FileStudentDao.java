@@ -101,11 +101,12 @@ public class FileStudentDao implements StudentDao {
              BufferedWriter writer = Files.newBufferedWriter(temp)) {
             String line;
             while ((line = reader.readLine()) != null) {
-                if (getTheStudentHelper(line.split(",")).equals(student)) {
+                if (getTheStudentHelper(line.split(",")).getId() == student.getId()) {
                     writer.write(formatStudentForFileHelper(student));
                     updated = true;
+                } else {
+                    writer.write(line);
                 }
-                writer.write(line);
                 writer.newLine();
             }
             if (!updated) {
