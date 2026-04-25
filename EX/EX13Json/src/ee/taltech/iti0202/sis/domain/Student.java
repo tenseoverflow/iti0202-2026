@@ -116,7 +116,7 @@ public class Student {
      * @param value   the grade value
      */
     public void addGrade(String subject, int value) {
-        grades.removeIf(g -> g.subject().equalsIgnoreCase(subject));
+        grades.removeIf(g -> g.getSubject().equalsIgnoreCase(subject));
         grades.add(new Grade(subject, value));
     }
 
@@ -126,7 +126,7 @@ public class Student {
      * @return the GPA, or 0.0 if the student has no grades
      */
     public double calculateGpa() {
-        return grades.stream().mapToDouble(Grade::value).average().orElse(0.0);
+        return grades.stream().mapToDouble(Grade::getValue).average().orElse(0.0);
     }
 
     @Override

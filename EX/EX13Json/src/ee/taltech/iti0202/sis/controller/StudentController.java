@@ -57,7 +57,7 @@ public class StudentController {
         var stud = studentRepository.findStudentByCode(studentCode);
 
         return stud.map(student -> new StudentDto(student.getStudentCode(), student.getName(), student.getMajor(),
-                student.getGrades().stream().map(grade -> new GradeDto(grade.subject(), grade.value())).toList(),
+                student.getGrades().stream().map(grade -> new GradeDto(grade.getSubject(), grade.getValue())).toList(),
                 student.calculateGpa()));
 
     }
@@ -70,7 +70,7 @@ public class StudentController {
     public List<StudentDto> getAllStudents() {
         return studentRepository.findAllStudents().stream()
                 .map(student -> new StudentDto(student.getStudentCode(), student.getName(), student.getMajor(),
-                        student.getGrades().stream().map(grade -> new GradeDto(grade.subject(), grade.value()))
+                        student.getGrades().stream().map(grade -> new GradeDto(grade.getSubject(), grade.getValue()))
                                 .toList(), student.calculateGpa())).toList();
     }
 
@@ -83,7 +83,7 @@ public class StudentController {
     public List<StudentDto> getStudentsWithGpaAbove(double gpa) {
         return studentRepository.findStudentsWithGpaAbove(gpa).stream()
                 .map(student -> new StudentDto(student.getStudentCode(), student.getName(), student.getMajor(),
-                        student.getGrades().stream().map(grade -> new GradeDto(grade.subject(), grade.value()))
+                        student.getGrades().stream().map(grade -> new GradeDto(grade.getSubject(), grade.getValue()))
                                 .toList(), student.calculateGpa())).toList();
     }
 
@@ -96,7 +96,7 @@ public class StudentController {
     public List<StudentDto> getStudentsInMajor(String major) {
         return studentRepository.findStudentsInMajor(major).stream()
                 .map(student -> new StudentDto(student.getStudentCode(), student.getName(), student.getMajor(),
-                        student.getGrades().stream().map(grade -> new GradeDto(grade.subject(), grade.value()))
+                        student.getGrades().stream().map(grade -> new GradeDto(grade.getSubject(), grade.getValue()))
                                 .toList(), student.calculateGpa())).toList();
     }
 
