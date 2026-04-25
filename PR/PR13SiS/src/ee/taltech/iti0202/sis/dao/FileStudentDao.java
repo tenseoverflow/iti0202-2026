@@ -143,13 +143,18 @@ public class FileStudentDao implements StudentDao {
         var formatty = formatStudentForFileHelper(findy.get());
 
         try (BufferedReader reader = Files.newBufferedReader(filePath);
-             BufferedWriter writer = Files.newBufferedWriter(filePath)) {
+             BufferedWriter writer = Files.newBufferedWriter(Path.of("./temp"))) {
             String line;
             while ((line = reader.readLine()) != null) {
                 if (line.equals(formatty)) {
                     writer.write("");
+                } else {
+                    writer.write(line);
                 }
+                writer.newLine();
             }
+
+            Files.move(Path.of("./temp"), filePath, StandardCopyOption.REPLACE_EXISTING);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
