@@ -39,7 +39,7 @@ public class RemoveCommand implements Command {
 
     @Override
     public void undo() {
-        if (!canExecute() || !executed) {
+        if (!canExecute()) {
             throw new IllegalStateException();
         }
         document.insert(start, previousValue);
