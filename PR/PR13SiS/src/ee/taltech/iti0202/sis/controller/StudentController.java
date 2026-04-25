@@ -2,6 +2,7 @@ package ee.taltech.iti0202.sis.controller;
 
 import ee.taltech.iti0202.sis.domain.Student;
 import ee.taltech.iti0202.sis.dto.AddGradeDto;
+import ee.taltech.iti0202.sis.dto.GradeDto;
 import ee.taltech.iti0202.sis.dto.StudentCreationDto;
 import ee.taltech.iti0202.sis.dto.StudentDto;
 import ee.taltech.iti0202.sis.repository.StudentRepository;
@@ -43,7 +44,7 @@ public class StudentController {
      * @param dto the add grade data transfer object
      */
     public void addGradeToStudent(AddGradeDto dto) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        studentRepository.addGradeToStudent(dto.studentCode(), dto.subject(), dto.value());
     }
 
     /**
@@ -53,7 +54,12 @@ public class StudentController {
      * @return the student data transfer object
      */
     public Optional<StudentDto> getStudentByCode(String studentCode) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        var stud = studentRepository.findStudentByCode(studentCode);
+
+        return stud.map(student -> new StudentDto(student.getStudentCode(), student.getName(), student.getMajor(),
+                student.getGrades().stream().map(grade -> new GradeDto(grade.getSubject(), grade.getValue())).toList(),
+                student.calculateGpa()));
+
     }
 
     /**
@@ -62,7 +68,10 @@ public class StudentController {
      * @return list of all students as data transfer objects
      */
     public List<StudentDto> getAllStudents() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return studentRepository.findAllStudents().stream()
+                .map(student -> new StudentDto(student.getStudentCode(), student.getName(), student.getMajor(),
+                        student.getGrades().stream().map(grade -> new GradeDto(grade.getSubject(), grade.getValue()))
+                                .toList(), student.calculateGpa())).toList();
     }
 
     /**
@@ -72,7 +81,10 @@ public class StudentController {
      * @return list of students with GPA above the threshold as data transfer objects
      */
     public List<StudentDto> getStudentsWithGpaAbove(double gpa) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return studentRepository.findStudentsWithGpaAbove(gpa).stream()
+                .map(student -> new StudentDto(student.getStudentCode(), student.getName(), student.getMajor(),
+                        student.getGrades().stream().map(grade -> new GradeDto(grade.getSubject(), grade.getValue()))
+                                .toList(), student.calculateGpa())).toList();
     }
 
     /**
@@ -82,7 +94,10 @@ public class StudentController {
      * @return list of students in the major as data transfer objects
      */
     public List<StudentDto> getStudentsInMajor(String major) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return studentRepository.findStudentsInMajor(major).stream()
+                .map(student -> new StudentDto(student.getStudentCode(), student.getName(), student.getMajor(),
+                        student.getGrades().stream().map(grade -> new GradeDto(grade.getSubject(), grade.getValue()))
+                                .toList(), student.calculateGpa())).toList();
     }
 
     /**
@@ -91,7 +106,13 @@ public class StudentController {
      * @param studentCode the student code
      */
     public void deleteStudentByCode(String studentCode) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        var stud = studentRepository.findStudentByCode(studentCode);
+
+        if (stud.isEmpty()) {
+            return;
+        }
+
+        studentRepository.delete(stud.get());
     }
 
 }
