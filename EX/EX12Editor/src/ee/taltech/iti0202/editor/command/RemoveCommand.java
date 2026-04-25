@@ -36,7 +36,7 @@ public class RemoveCommand implements Command {
 
     @Override
     public void undo() {
-        if (!canExecute()) {
+        if (!canExecute() || previousValue.isEmpty()) {
             return;
         }
         document.insert(start, previousValue);

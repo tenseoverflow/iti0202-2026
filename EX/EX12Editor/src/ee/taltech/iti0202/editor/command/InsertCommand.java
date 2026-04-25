@@ -39,7 +39,7 @@ public class InsertCommand implements Command {
 
     @Override
     public void undo() {
-        if (!canExecute()) {
+        if (!canExecute() || (lastText.isEmpty())) {
             return;
         }
 

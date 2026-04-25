@@ -40,7 +40,7 @@ public class ReplaceCommand implements Command {
 
     @Override
     public void undo() {
-        if (!canExecute()) {
+        if (!canExecute() || oldText.isEmpty()) {
             return;
         }
         document.replace(start, newText.length() + start, oldText);
