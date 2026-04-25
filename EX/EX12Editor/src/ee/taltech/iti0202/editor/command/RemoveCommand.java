@@ -27,7 +27,7 @@ public class RemoveCommand implements Command {
     @Override
     public void execute() {
         if (!canExecute()) {
-            return;
+            throw new IllegalStateException();
         }
 
         previousValue = document.getContent();
@@ -36,8 +36,8 @@ public class RemoveCommand implements Command {
 
     @Override
     public void undo() {
-        if (!canExecute() || previousValue.isEmpty()) {
-            return;
+        if (!canExecute()) {
+            throw new IllegalStateException();
         }
         document.insert(start, previousValue);
     }

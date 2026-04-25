@@ -30,7 +30,7 @@ public class ReplaceCommand implements Command {
     @Override
     public void execute() {
         if (!canExecute()) {
-            return;
+            throw new IllegalStateException();
         }
 
         oldText = document.getContent().substring(start, end);
@@ -40,8 +40,8 @@ public class ReplaceCommand implements Command {
 
     @Override
     public void undo() {
-        if (!canExecute() || oldText.isEmpty()) {
-            return;
+        if (!canExecute()) {
+            throw new IllegalStateException();
         }
         document.replace(start, newText.length() + start, oldText);
     }

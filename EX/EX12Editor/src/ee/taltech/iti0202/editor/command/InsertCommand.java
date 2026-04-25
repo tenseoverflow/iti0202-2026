@@ -28,7 +28,7 @@ public class InsertCommand implements Command {
     @Override
     public void execute() {
         if (!canExecute()) {
-            return;
+            throw new IllegalStateException();
         }
 
         this.lastText = document.getContent();
@@ -39,8 +39,8 @@ public class InsertCommand implements Command {
 
     @Override
     public void undo() {
-        if (!canExecute() || (lastText.isEmpty())) {
-            return;
+        if (!canExecute()) {
+            throw new IllegalStateException();
         }
 
         document.remove(position, lastPosition + position);
