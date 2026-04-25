@@ -1,5 +1,8 @@
 package ee.taltech.iti0202.sis.domain;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -13,7 +16,7 @@ public class Student {
     private final String studentCode;
     private final String name;
     private final String major;
-    private final List<Grade> grades = new ArrayList<>();
+    private List<Grade> grades = new ArrayList<>();
 
     /**
      * Creates a new student.
@@ -42,6 +45,14 @@ public class Student {
         this.studentCode = studentCode;
         this.name = name;
         this.major = major;
+    }
+
+    @JsonCreator
+    public Student(@JsonProperty("id") int id, @JsonProperty("studentCode") String studentCode,
+                   @JsonProperty("name") String name, @JsonProperty("major") String major,
+                   @JsonProperty("grades") List<Grade> grades) {
+        this(id, studentCode, name, major);
+        this.grades = grades;
     }
 
     /**
