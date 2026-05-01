@@ -55,7 +55,7 @@ public final class Streams {
 
         List<String> formattedList = words.stream().filter(Objects::nonNull).toList();
         Integer theSum = formattedList.stream().map(String::length).reduce(0, Integer::sum);
-        return (double) theSum / words.size();
+        return (double) theSum / formattedList.size();
     }
 
     /**
