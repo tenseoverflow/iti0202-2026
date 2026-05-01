@@ -18,7 +18,7 @@ public class BulkDiscount implements DiscountStrategy {
      */
     public BulkDiscount(int minQty, double percent) {
         this.minQty = minQty;
-        this.percent = percent;
+        this.percent = percent / 100;
     }
 
     @Override
