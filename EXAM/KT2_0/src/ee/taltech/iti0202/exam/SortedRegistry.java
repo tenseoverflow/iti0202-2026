@@ -23,7 +23,9 @@ public class SortedRegistry<K, V> {
      * @return sorted list of keys
      */
     public List<K> sortedKeys() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        var getKeys = registry.keySet();
+
+        return getKeys.stream().sorted().toList();
     }
 
     /**
@@ -35,7 +37,26 @@ public class SortedRegistry<K, V> {
      * @return map of entries in range
      */
     public Map<K, V> between(K from, K to) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        boolean yeshy = false;
+        Map<K, V> tempy = new HashMap<>();
+        for (Map.Entry<K, V> entry : registry.entrySet()) {
+            if (entry.getKey().equals(to) && !yeshy) {
+                return Map.of();
+            }
+
+            if (entry.getKey().equals(from) && !yeshy) {
+                yeshy = true;
+            }
+
+            if (yeshy) {
+                tempy.put(entry.getKey(), entry.getValue());
+            }
+
+            if (entry.getKey().equals(to)) {
+                break;
+            }
+        }
+        return tempy;
     }
 
     public static void main(String[] args) {
