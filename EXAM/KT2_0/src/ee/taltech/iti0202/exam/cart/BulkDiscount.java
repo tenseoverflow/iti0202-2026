@@ -26,9 +26,9 @@ public class BulkDiscount implements DiscountStrategy {
         double pricey = 0;
         for (var item : items) {
             if (item.quantity() > minQty) {
-                pricey += (item.price() * (1 - percent));
+                pricey += item.quantity() * (item.price() * (1 - percent));
             } else {
-                pricey += item.price();
+                pricey += item.quantity() * item.price();
             }
         }
         return pricey;

@@ -123,7 +123,7 @@ public class ShoppingCart {
      * discount applied
      */
     public double getSubtotal() {
-        return cart.stream().map(CartItem::price).reduce(0.0, Double::sum);
+        return cart.stream().map(cartItem -> cartItem.price() * cartItem.quantity()).reduce(0.0, Double::sum);
     }
 
     /**
