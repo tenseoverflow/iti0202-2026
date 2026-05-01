@@ -6,16 +6,17 @@ import java.util.List;
  * Simple percent-off-the-whole-subtotal discount.
  */
 public class PercentageDiscount implements DiscountStrategy {
+    private final double percent;
 
     /**
      * @param percent percent to take off, e.g. 10.0 = 10% off
      */
     public PercentageDiscount(double percent) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        this.percent = percent;
     }
 
     @Override
     public double applyDiscount(double subtotal, List<CartItem> items) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return subtotal * (1 - percent / 100);
     }
 }

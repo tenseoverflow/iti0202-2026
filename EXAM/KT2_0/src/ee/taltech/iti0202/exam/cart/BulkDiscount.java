@@ -9,16 +9,28 @@ import java.util.List;
  */
 public class BulkDiscount implements DiscountStrategy {
 
+    private final int minQty;
+    private final double percent;
+
     /**
      * @param minQty  threshold quantity per item
      * @param percent percent to take off each qualifying line, e.g. 20.0 = 20% off
      */
     public BulkDiscount(int minQty, double percent) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        this.minQty = minQty;
+        this.percent = percent;
     }
 
     @Override
     public double applyDiscount(double subtotal, List<CartItem> items) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        double pricey = 0;
+        for (var item : items) {
+            if (item.quantity() > minQty) {
+                pricey += (item.price() * (1 - percent));
+            } else {
+                pricey += item.price();
+            }
+        }
+        return pricey;
     }
 }
