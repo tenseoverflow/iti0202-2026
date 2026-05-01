@@ -25,7 +25,7 @@ public class BulkDiscount implements DiscountStrategy {
     public double applyDiscount(double subtotal, List<CartItem> items) {
         double pricey = 0;
         for (var item : items) {
-            if (item.quantity() > minQty) {
+            if (item.quantity() >= minQty) {
                 pricey += item.quantity() * (item.price() * (1 - percent));
             } else {
                 pricey += item.quantity() * item.price();
