@@ -8,25 +8,31 @@ import java.util.List;
  */
 public class LoggingListener implements CartListener {
 
+    List<String> logging = new ArrayList<>();
+
     @Override
     public void onItemAdded(CartItem item) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        String theLog = "ADDED " + item.name() + " x" + item.quantity();
+
+        logging.add(theLog);
     }
 
     @Override
     public void onItemRemoved(CartItem item) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        String theLog = "REMOVED " + item.name() + " x" + item.quantity();
+
+        logging.add(theLog);
     }
 
     @Override
     public void onCheckout(double finalTotal) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        logging.add("CHECKOUT " + finalTotal);
     }
 
     /**
      * @return a copy of the event log in insertion order
      */
     public List<String> getLog() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return logging;
     }
 }

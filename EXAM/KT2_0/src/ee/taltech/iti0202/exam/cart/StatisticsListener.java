@@ -6,46 +6,52 @@ package ee.taltech.iti0202.exam.cart;
  */
 public class StatisticsListener implements CartListener {
 
+    int getItem = 0;
+    int getRemoved = 0;
+    int checkout = 0;
+    double totalRev = 0;
+
     @Override
     public void onItemAdded(CartItem item) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        getItem += item.quantity();
     }
 
     @Override
     public void onItemRemoved(CartItem item) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        getRemoved += item.quantity();
     }
 
     @Override
     public void onCheckout(double finalTotal) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        checkout += 1;
+        totalRev += finalTotal;
     }
 
     /**
      * @return total number of units added across all {@code onItemAdded} calls
      */
     public int getItemsAdded() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return getItem;
     }
 
     /**
      * @return total number of units removed across all {@code onItemRemoved} calls
      */
     public int getItemsRemoved() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return getRemoved;
     }
 
     /**
      * @return how many checkouts have been observed
      */
     public int getCheckoutCount() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return checkout;
     }
 
     /**
      * @return sum of all checkout totals observed
      */
     public double getTotalRevenue() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return totalRev;
     }
 }

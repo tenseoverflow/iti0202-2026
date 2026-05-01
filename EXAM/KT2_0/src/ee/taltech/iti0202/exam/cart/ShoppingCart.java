@@ -11,11 +11,15 @@ import java.util.List;
  */
 public class ShoppingCart {
 
+    private DiscountStrategy strat;
+    private List<CartItem> cart = new ArrayList<>();
+    private List<CartListener> listeners = new ArrayList<>();
+
     /**
      * @param strategy the initial discount strategy
      */
     public ShoppingCart(DiscountStrategy strategy) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        this.strat = strategy;
     }
 
     /**
@@ -24,7 +28,14 @@ public class ShoppingCart {
      * @param item item to add
      */
     public void addItem(CartItem item) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (item == null) {
+            return;
+        }
+
+        cart.add(item);
+        for (var listener : listeners) {
+            listener.onItemAdded(item);
+        }
     }
 
     /**
@@ -34,21 +45,32 @@ public class ShoppingCart {
      * @return true if an item was removed, false otherwise
      */
     public boolean removeItem(String name) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        for (var item : cart) {
+            if (item.name().equals(name)) {
+                cart.remove(item);
+
+                for (var listener : listeners) {
+                    listener.onItemRemoved(item);
+                }
+
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
      * @return a copy of the current cart contents
      */
     public List<CartItem> getItems() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return cart;
     }
 
     /**
      * @return number of items currently in the cart
      */
     public int size() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return cart.size();
     }
 
     /**
@@ -57,14 +79,14 @@ public class ShoppingCart {
      * @param strategy the new strategy
      */
     public void setDiscountStrategy(DiscountStrategy strategy) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        this.strat = strategy;
     }
 
     /**
      * @return the currently active discount strategy
      */
     public DiscountStrategy getDiscountStrategy() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return strat;
     }
 
     /**
@@ -73,7 +95,11 @@ public class ShoppingCart {
      * @param listener listener to subscribe
      */
     public void addListener(CartListener listener) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (listener == null) {
+            return;
+        }
+
+        listeners.add(listener);
     }
 
     /**
@@ -83,15 +109,21 @@ public class ShoppingCart {
      * @return true if the listener was subscribed
      */
     public boolean removeListener(CartListener listener) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (listeners.contains(listener)) {
+
+            listeners.remove(listener);
+            return true;
+        }
+        return false;
+
     }
 
     /**
      * @return the raw subtotal (sum of {@code price * quantity}), with no
-     *         discount applied
+     * discount applied
      */
     public double getSubtotal() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return cart.stream().map(CartItem::price).reduce(0.0, Double::sum);
     }
 
     /**
@@ -102,6 +134,14 @@ public class ShoppingCart {
      * @return the discounted total
      */
     public double checkout() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        double theSum = strat.applyDiscount(getSubtotal(), cart);
+
+        for (var listener : listeners) {
+            listener.onCheckout(theSum);
+        }
+
+        cart.clear();
+
+        return theSum;
     }
 }
