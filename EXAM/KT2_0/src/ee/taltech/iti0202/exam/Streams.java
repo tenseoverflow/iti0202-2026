@@ -49,7 +49,7 @@ public final class Streams {
      * @return average length of valid words, or 0.0
      */
     public static double averageLength(List<String> words) {
-        if (words == null) {
+        if (words == null || words.isEmpty()) {
             return 0.0;
         }
 
@@ -76,9 +76,10 @@ public final class Streams {
      * @return map from anagram key to list of words matching that key
      */
     public static Map<String, List<String>> groupAnagrams(List<String> words) {
-        if (words.isEmpty()) {
+        if (words == null || words.isEmpty()) {
             return Map.of();
         }
+
 
         return null;
     }
