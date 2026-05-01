@@ -5,6 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
 public final class Streams {
 
@@ -80,8 +81,15 @@ public final class Streams {
             return Map.of();
         }
 
+        var formattedWords = words.stream().filter(Objects::nonNull).filter(word -> !word.isBlank()).toList();
 
-        return null;
+        return formattedWords.stream().collect(Collectors.groupingBy(Streams::functionHelper));
+    }
+
+    private static String functionHelper(String word) {
+        char[] chars = word.toCharArray();
+        Arrays.sort(chars);
+        return new String(chars);
     }
 
     public static void main(String[] args) {
