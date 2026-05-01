@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "studentCode": "231234",
+    "name": "Juhan Juurikas",
+    "major": "IT Systems Development",
+    "grades": [
+      {
+        "subject": "Programming",
+        "value": 5
+      }
+    ]
+  }
+]
