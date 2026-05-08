@@ -26,12 +26,12 @@ public class RepairDrone extends Drone {
     @Override
     public String performTask() {
         if (this.isDangerMode()) {
-            return "Cargo drone " + this.getName() + " has returned to mothership.";
+            return "Repair drone " + this.getName() + " is on standby.";
         } else if (this.getTaskCost() > this.getBatteryLevel()) {
-            return "Not enough battery for cargo delivery.";
+            return "Not enough battery for repairs.";
         } else {
             this.useBattery(this.getTaskCost());
-            return "Cargo drone " + this.getName() + " delivered supplies.";
+            return "Repair drone " + this.getName() + " fixed the station module.";
         }
     }
 

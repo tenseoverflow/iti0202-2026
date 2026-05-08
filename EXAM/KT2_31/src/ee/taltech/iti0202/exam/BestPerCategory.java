@@ -58,7 +58,7 @@ public class BestPerCategory<K, V> {
      * @return list of top category keys
      */
     public List<K> getTopCategories(int n) {
-        throw new UnsupportedOperationException("Not implemented yet");
+
     }
 
     public static void main(String[] args) {
