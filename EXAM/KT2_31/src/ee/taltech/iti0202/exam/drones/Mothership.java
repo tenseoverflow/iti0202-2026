@@ -16,6 +16,10 @@ public class Mothership {
      * @param observer the observer to add
      */
     public void addObserver(DroneObserver observer) {
+        if (observer == null || observers.contains(observer)) {
+            return;
+        }
+
         this.observers.add(observer);
     }
 
