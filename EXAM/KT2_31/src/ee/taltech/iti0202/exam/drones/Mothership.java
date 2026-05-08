@@ -8,13 +8,15 @@ import java.util.List;
  */
 public class Mothership {
 
+    private List<DroneObserver> observers = new ArrayList<>();
+
     /**
      * Adds an observer. Ignores null and duplicates.
      *
      * @param observer the observer to add
      */
     public void addObserver(DroneObserver observer) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        this.observers.add(observer);
     }
 
     /**
@@ -23,7 +25,7 @@ public class Mothership {
      * @param observer the observer to remove
      */
     public void removeObserver(DroneObserver observer) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        this.observers.remove(observer);
     }
 
     /**
@@ -32,7 +34,9 @@ public class Mothership {
      * @param signal the signal to send
      */
     public void sendSignal(String signal) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        for (var obs : observers) {
+            obs.onSignal(signal);
+        }
     }
 
     /**
@@ -41,6 +45,6 @@ public class Mothership {
      * @return observer count
      */
     public int getObserverCount() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return observers.size();
     }
 }

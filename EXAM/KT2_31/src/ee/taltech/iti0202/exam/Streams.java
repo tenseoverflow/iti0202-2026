@@ -58,7 +58,7 @@ public class Streams {
             return new ArrayList<>();
         }
 
-        return books.stream().
+        return null;
     }
 
     /**

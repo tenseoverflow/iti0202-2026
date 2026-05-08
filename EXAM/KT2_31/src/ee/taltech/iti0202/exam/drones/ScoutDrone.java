@@ -5,6 +5,8 @@ package ee.taltech.iti0202.exam.drones;
  */
 public class ScoutDrone extends Drone {
 
+    private int ajakulu = 10;
+
     /**
      * Creates a new scout drone.
      *
@@ -18,17 +20,22 @@ public class ScoutDrone extends Drone {
 
     @Override
     public int getTaskCost() {
-
+        return ajakulu;
     }
 
     @Override
     public String performTask() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (this.getBatteryLevel() < this.getTaskCost()) {
+            return "Not enough battery for scouting.";
+        } else {
+            this.useBattery(ajakulu);
+            return "Scout drone " + this.getName() + " scanned the area.";
+        }
     }
 
     @Override
     public String getType() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return this.type;
     }
 
     /**
@@ -38,6 +45,9 @@ public class ScoutDrone extends Drone {
      */
     @Override
     public String getLastReport() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (isDangerMode()) {
+            return null;
+        }
+        return super.getLastReport();
     }
 }

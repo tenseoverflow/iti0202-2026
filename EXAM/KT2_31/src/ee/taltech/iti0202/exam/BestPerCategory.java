@@ -35,11 +35,7 @@ public class BestPerCategory<K, V> {
      * @return map from category to best value
      */
     public Map<K, V> bestValues() {
-
-
-        for (var category : categories) {
-
-        }
+        return null;
     }
 
     /**

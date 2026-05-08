@@ -5,6 +5,8 @@ package ee.taltech.iti0202.exam.drones;
  */
 public class CargoDrone extends Drone {
 
+    private int ajakulu = 20;
+
     /**
      * Creates a new cargo drone.
      *
@@ -13,20 +15,28 @@ public class CargoDrone extends Drone {
      */
     public CargoDrone(String name, int batteryLevel) {
         super(name, batteryLevel);
+        this.type = "Cargo";
+
     }
 
     @Override
     public int getTaskCost() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return this.ajakulu;
     }
 
     @Override
     public String performTask() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (isDangerMode()) {
+            return "Cargo drone " + this.getName() + " has returned to mothership.";
+        } else if (this.getTaskCost() > this.getBatteryLevel()) {
+            return "Not enough battery for cargo delivery.";
+        } else {
+            return "Cargo drone " + this.getName() + " delivered supplies.";
+        }
     }
 
     @Override
     public String getType() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return this.type;
     }
 }

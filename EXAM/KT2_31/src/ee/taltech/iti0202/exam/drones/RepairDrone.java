@@ -4,6 +4,7 @@ package ee.taltech.iti0202.exam.drones;
  * Repair drone that fixes space station modules.
  */
 public class RepairDrone extends Drone {
+    private int ajakulu = 15;
 
     /**
      * Creates a new repair drone.
@@ -13,20 +14,29 @@ public class RepairDrone extends Drone {
      */
     public RepairDrone(String name, int batteryLevel) {
         super(name, batteryLevel);
+        this.type = "Repair";
+
     }
 
     @Override
     public int getTaskCost() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return ajakulu;
     }
 
     @Override
     public String performTask() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (this.isDangerMode()) {
+            return "Cargo drone " + this.getName() + " has returned to mothership.";
+        } else if (this.getTaskCost() > this.getBatteryLevel()) {
+            return "Not enough battery for cargo delivery.";
+        } else {
+            this.useBattery(this.getTaskCost());
+            return "Cargo drone " + this.getName() + " delivered supplies.";
+        }
     }
 
     @Override
     public String getType() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return this.type;
     }
 }
