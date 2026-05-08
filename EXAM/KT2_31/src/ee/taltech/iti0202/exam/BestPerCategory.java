@@ -40,11 +40,10 @@ public class BestPerCategory<K, V> {
 
         for (var category : categories) {
             for (var value : values) {
+
                 temp.put(category, value);
             }
         }
-
-
 
         return temp;
     }

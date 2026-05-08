@@ -31,6 +31,7 @@ public class CargoDrone extends Drone {
         } else if (this.getTaskCost() > this.getBatteryLevel()) {
             return "Not enough battery for cargo delivery.";
         } else {
+            this.useBattery(ajakulu);
             return "Cargo drone " + this.getName() + " delivered supplies.";
         }
     }
