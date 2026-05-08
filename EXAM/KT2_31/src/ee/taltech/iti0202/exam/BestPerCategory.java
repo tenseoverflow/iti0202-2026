@@ -45,6 +45,8 @@ public class BestPerCategory<K, V> {
         }
 
 
+
+        return temp;
     }
 
     /**
@@ -55,7 +57,9 @@ public class BestPerCategory<K, V> {
      * @return list of qualifying categories
      */
     public List<K> categoriesAtLeast(V limit) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        Map<K, V> tempy = bestValues();
+
+        return null;
     }
 
     /**
