@@ -26,7 +26,7 @@ public class CargoDrone extends Drone {
 
     @Override
     public String performTask() {
-        if (isDangerMode()) {
+        if (this.isDangerMode()) {
             return "Cargo drone " + this.getName() + " has returned to mothership.";
         } else if (this.getTaskCost() > this.getBatteryLevel()) {
             return "Not enough battery for cargo delivery.";

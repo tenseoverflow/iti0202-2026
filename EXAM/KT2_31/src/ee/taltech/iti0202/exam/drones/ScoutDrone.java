@@ -45,7 +45,7 @@ public class ScoutDrone extends Drone {
      */
     @Override
     public String getLastReport() {
-        if (isDangerMode()) {
+        if (this.isDangerMode()) {
             return null;
         } else {
             return this.reports.getLast();
