@@ -48,8 +48,11 @@ public class ScoutDrone extends Drone {
         if (this.isDangerMode()) {
             return null;
         } else {
-            return this.reports.getLast();
+            if (reports.isEmpty()) {
+                return null;
+            }
 
+            return this.reports.getLast();
         }
     }
 }
