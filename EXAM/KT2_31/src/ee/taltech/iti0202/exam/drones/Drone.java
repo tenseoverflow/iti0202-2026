@@ -10,7 +10,7 @@ public abstract class Drone implements DroneObserver {
     private final String name;
     private int batteryLevel;
     private final List<String> reports = new ArrayList<>();
-    private String type;
+    protected String type;
     private boolean dangerMode = false;
 
     /**

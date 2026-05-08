@@ -13,6 +13,7 @@ public class ScoutDrone extends Drone {
      */
     public ScoutDrone(String name, int batteryLevel) {
         super(name, batteryLevel);
+        this.type = "Scout";
     }
 
     @Override
