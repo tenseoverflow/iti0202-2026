@@ -1,5 +1,6 @@
 package ee.taltech.iti0202.exam;
 
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -35,7 +36,15 @@ public class BestPerCategory<K, V> {
      * @return map from category to best value
      */
     public Map<K, V> bestValues() {
-        return null;
+        Map<K, V> temp = new HashMap<>();
+
+        for (var category : categories) {
+            for (var value : values) {
+                temp.put(category, value);
+            }
+        }
+
+
     }
 
     /**

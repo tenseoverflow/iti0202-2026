@@ -115,8 +115,10 @@ public abstract class Drone implements DroneObserver {
     @Override
     public void onSignal(String signal) {
         if (signal.equals("CHARGE")) {
+            this.dangerMode = false;
             this.charge(25);
         } else if (signal.equals("STATUS")) {
+            this.dangerMode = false;
             reports.add(this.getType() + " drone " + this.getName() + ": battery " + this.getBatteryLevel() + "%");
         } else if (signal.equals("DANGER")) {
             this.dangerMode = true;
