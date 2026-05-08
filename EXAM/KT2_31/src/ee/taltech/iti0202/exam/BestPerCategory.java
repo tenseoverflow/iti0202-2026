@@ -71,7 +71,7 @@ public class BestPerCategory<K, V> {
      * @return list of top category keys
      */
     public List<K> getTopCategories(int n) {
-
+        return null;
     }
 
     public static void main(String[] args) {
