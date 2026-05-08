@@ -93,6 +93,10 @@ public abstract class Drone implements DroneObserver {
      * @return last status report
      */
     public String getLastReport() {
+        if (reports.isEmpty()) {
+            return null;
+        }
+
         return reports.getLast();
     }
 
