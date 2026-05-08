@@ -1,9 +1,17 @@
 package ee.taltech.iti0202.exam.drones;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Abstract base class for all space drones.
  */
 public abstract class Drone implements DroneObserver {
+    private final String name;
+    private int batteryLevel;
+    private final List<String> reports = new ArrayList<>();
+    private String type;
+    private boolean dangerMode = false;
 
     /**
      * Creates a new drone.
@@ -12,7 +20,15 @@ public abstract class Drone implements DroneObserver {
      * @param batteryLevel initial battery level (0-100)
      */
     protected Drone(String name, int batteryLevel) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        if (batteryLevel > 100 || batteryLevel < 0) {
+            throw new IllegalArgumentException();
+        }
+
+        this.name = name;
+        this.batteryLevel = batteryLevel;
     }
 
     /**
@@ -21,7 +37,7 @@ public abstract class Drone implements DroneObserver {
      * @return drone name
      */
     public String getName() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return name;
     }
 
     /**
@@ -30,7 +46,7 @@ public abstract class Drone implements DroneObserver {
      * @return battery level in percent
      */
     public int getBatteryLevel() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return batteryLevel;
     }
 
     /**
@@ -39,7 +55,15 @@ public abstract class Drone implements DroneObserver {
      * @param amount amount of battery to add (must be positive)
      */
     public void charge(int amount) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (amount > 100 || amount < 0) {
+            throw new IllegalArgumentException();
+        }
+
+        if (batteryLevel + amount > 100) {
+            batteryLevel = 100;
+        } else {
+            batteryLevel += amount;
+        }
     }
 
     /**
@@ -69,7 +93,7 @@ public abstract class Drone implements DroneObserver {
      * @return last status report
      */
     public String getLastReport() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return reports.getLast();
     }
 
     /**
@@ -78,7 +102,7 @@ public abstract class Drone implements DroneObserver {
      * @return true if danger mode is active
      */
     public boolean isDangerMode() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return this.dangerMode;
     }
 
     /**
@@ -90,7 +114,13 @@ public abstract class Drone implements DroneObserver {
      */
     @Override
     public void onSignal(String signal) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (signal.equals("CHARGE")) {
+            this.charge(25);
+        } else if (signal.equals("STATUS")) {
+            reports.add(this.getType() + " drone " + this.getName() + ": battery " + this.getBatteryLevel() + "%");
+        } else if (signal.equals("DANGER")) {
+            this.dangerMode = true;
+        }
     }
 
     /**
@@ -100,6 +130,14 @@ public abstract class Drone implements DroneObserver {
      * @return true if battery was used, false otherwise
      */
     protected boolean useBattery(int amount) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (amount > 100 || amount < 0) {
+            return false;
+        }
+        if (batteryLevel < amount) {
+            return false;
+        }
+
+        this.batteryLevel -= amount;
+        return true;
     }
 }

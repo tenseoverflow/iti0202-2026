@@ -17,7 +17,7 @@ public class ScoutDrone extends Drone {
 
     @Override
     public int getTaskCost() {
-        throw new UnsupportedOperationException("Not implemented yet");
+
     }
 
     @Override

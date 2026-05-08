@@ -3,6 +3,7 @@ package ee.taltech.iti0202.exam;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * A generic class that finds the best value for every category.
@@ -34,7 +35,11 @@ public class BestPerCategory<K, V> {
      * @return map from category to best value
      */
     public Map<K, V> bestValues() {
-        throw new UnsupportedOperationException("Not implemented yet");
+
+
+        for (var category : categories) {
+
+        }
     }
 
     /**
