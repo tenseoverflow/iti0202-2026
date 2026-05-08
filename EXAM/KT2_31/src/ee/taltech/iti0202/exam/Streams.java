@@ -42,7 +42,7 @@ public class Streams {
             return new HashMap<>();
         }
 
-        return books.stream().collect(Collectors.toMap(Book::author, Book::pages));;
+        return books.stream().collect(Collectors.toMap(Book::author, Book::pages));
     }
 
     /**
