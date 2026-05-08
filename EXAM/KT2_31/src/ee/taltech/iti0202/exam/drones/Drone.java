@@ -9,7 +9,7 @@ import java.util.List;
 public abstract class Drone implements DroneObserver {
     private final String name;
     private int batteryLevel;
-    private final List<String> reports = new ArrayList<>();
+    protected final List<String> reports = new ArrayList<>();
     protected String type;
     private boolean dangerMode = false;
 
