@@ -42,7 +42,7 @@ public class Streams {
             return new HashMap<>();
         }
 
-        return books.stream().collect(Collectors.toMap(Book::author, Book::pages));
+        return books.stream().collect(Collectors.toMap(Book::author, Book::pages));;
     }
 
     /**
@@ -58,7 +58,9 @@ public class Streams {
             return new ArrayList<>();
         }
 
-        return null;
+        List<Book> tempy = books.stream().filter(book1 -> books.stream().map(book -> book.author()).filter(book -> book1.author().equals(book)).count() > 1).toList();
+
+        return tempy.stream().map(book -> book.author()).sorted().toList();
     }
 
     /**
