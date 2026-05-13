@@ -2,10 +2,10 @@ package ee.taltech.iti0202.concurrency.warehouse;
 
 public class TransferWorker extends Thread {
 
-    private Warehouse from;
-    private Warehouse to;
-    private int amount;
-    private int repeatCount;
+    private final Warehouse from;
+    private final Warehouse to;
+    private final int amount;
+    private final int repeatCount;
 
     /**
      * Creates a TransferWorker that will transfer {@code amount} units

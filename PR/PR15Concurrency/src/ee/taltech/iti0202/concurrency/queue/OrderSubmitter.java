@@ -1,6 +1,8 @@
 package ee.taltech.iti0202.concurrency.queue;
 
 import ee.taltech.iti0202.concurrency.Order;
+
+import java.util.ArrayList;
 import java.util.List;
 
 public class OrderSubmitter implements Runnable {
@@ -26,6 +28,19 @@ public class OrderSubmitter implements Runnable {
      */
     @Override
     public void run() {
-        throw new UnsupportedOperationException();
+        List<BufferItem.OrderItem> temp = new ArrayList<>();
+
+        for (var ity : orders) {
+            try {
+                buffer.submit(new BufferItem.OrderItem(ity));
+            } catch (InterruptedException e) {
+                return;
+            }
+        }
+
+        try {
+            buffer.submit(new BufferItem.Stop());
+        } catch (InterruptedException ignored) {
+        }
     }
 }

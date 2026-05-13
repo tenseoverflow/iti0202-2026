@@ -1,6 +1,7 @@
 package ee.taltech.iti0202.concurrency.queue;
 
 import ee.taltech.iti0202.concurrency.Order;
+
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
@@ -27,7 +28,11 @@ public class OrderBuffer {
      * @throws InterruptedException if the calling thread is interrupted while waiting
      */
     public synchronized void submit(BufferItem item) throws InterruptedException {
-        throw new UnsupportedOperationException();
+        while (queue.size() >= capacity) {
+            wait();
+        }
+        queue.add(item);
+        notifyAll();
     }
 
     /**
@@ -38,7 +43,12 @@ public class OrderBuffer {
      * @throws InterruptedException if the calling thread is interrupted while waiting
      */
     public synchronized BufferItem take() throws InterruptedException {
-        throw new UnsupportedOperationException();
+        while (queue.isEmpty()) {
+            wait();
+        }
+        BufferItem message = queue.remove();
+        notifyAll();
+        return message;
     }
 
     // Run this once OrderBuffer, OrderSubmitter, and OrderHandler are all implemented.
@@ -47,13 +57,8 @@ public class OrderBuffer {
     public static void main(String[] args) throws InterruptedException {
         final int bufferCapacity = 3;
         OrderBuffer buffer = new OrderBuffer(bufferCapacity);
-        List<Order> orders = List.of(
-                new Order("ORD-1", "apple", 5),
-                new Order("ORD-2", "banana", 2),
-                new Order("ORD-3", "cherry", 8),
-                new Order("ORD-4", "date", 1),
-                new Order("ORD-5", "elderberry", 4)
-        );
+        List<Order> orders = List.of(new Order("ORD-1", "apple", 5), new Order("ORD-2", "banana", 2),
+                new Order("ORD-3", "cherry", 8), new Order("ORD-4", "date", 1), new Order("ORD-5", "elderberry", 4));
 
         OrderSubmitter submitter = new OrderSubmitter(buffer, orders);
         OrderHandler handler = new OrderHandler(buffer);

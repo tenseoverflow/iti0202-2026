@@ -1,6 +1,7 @@
 package ee.taltech.iti0202.concurrency.queue;
 
 import ee.taltech.iti0202.concurrency.Order;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -25,7 +26,13 @@ public class OrderHandler implements Runnable {
      */
     @Override
     public void run() {
-        throw new UnsupportedOperationException();
+        try {
+            BufferItem item = buffer.take();
+            if (item.equals(new BufferItem.Stop)) {
+
+            }
+        } catch (InterruptedException ignored) {
+        }
     }
 
     /**
