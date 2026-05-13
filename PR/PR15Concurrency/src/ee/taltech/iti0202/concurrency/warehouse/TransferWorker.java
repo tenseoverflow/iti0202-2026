@@ -2,6 +2,11 @@ package ee.taltech.iti0202.concurrency.warehouse;
 
 public class TransferWorker extends Thread {
 
+    private Warehouse from;
+    private Warehouse to;
+    private int amount;
+    private int repeatCount;
+
     /**
      * Creates a TransferWorker that will transfer {@code amount} units
      * from {@code from} to {@code to} exactly {@code repeatCount} times.
@@ -12,7 +17,10 @@ public class TransferWorker extends Thread {
      * @param repeatCount number of times to repeat the transfer
      */
     public TransferWorker(Warehouse from, Warehouse to, int amount, int repeatCount) {
-        throw new UnsupportedOperationException();
+        this.from = from;
+        this.to = to;
+        this.amount = amount;
+        this.repeatCount = repeatCount;
     }
 
     /**
@@ -20,6 +28,8 @@ public class TransferWorker extends Thread {
      */
     @Override
     public void run() {
-        throw new UnsupportedOperationException();
+        for (int i = 0; i < repeatCount; i++) {
+            from.transferTo(to, amount);
+        }
     }
 }

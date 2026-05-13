@@ -42,8 +42,12 @@ public class Warehouse {
      * @param amount How much of stock to transfer over
      */
     public void transferTo(Warehouse other, int amount) {
-        synchronized (this) {
-            synchronized (other) {
+        // järjestame lukke
+        Warehouse first = this.getId() < other.getId() ? this : other;
+        Warehouse second = this.getId() < other.getId() ? other : this;
+
+        synchronized (first) {
+            synchronized (second) {
                 if (this.stock >= amount) {
                     this.stock -= amount;
                     other.stock += amount;
