@@ -3,7 +3,7 @@ import ee.taltech.iti0202.di.repository.Car;
 import ee.taltech.iti0202.di.repository.CarRepository;
 import ee.taltech.iti0202.di.service.CarService;
 import org.junit.jupiter.api.Nested;
-import org.junit.jupiter.api.Test;
+import org.testng.annotations.Test;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
