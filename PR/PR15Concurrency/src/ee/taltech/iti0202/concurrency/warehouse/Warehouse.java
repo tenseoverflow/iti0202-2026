@@ -37,9 +37,9 @@ public class Warehouse {
     /**
      * Transfers {@code amount} units of stock to {@code other}.
      * Does nothing if this warehouse does not have enough stock.
-     * 
-     * @param other The warehourse where the transfer is targeted to
-     * @param anount How much of stock to transfer over
+     *
+     * @param other  The warehourse where the transfer is targeted to
+     * @param amount How much of stock to transfer over
      */
     public void transferTo(Warehouse other, int amount) {
         synchronized (this) {
@@ -65,7 +65,8 @@ public class Warehouse {
                 Thread.sleep(5_000);
                 System.err.println("deadlock detected — exiting");
                 System.exit(1);
-            } catch (InterruptedException ignored) { }
+            } catch (InterruptedException ignored) {
+            }
         }, "deadlock-watchdog");
         watchdog.setDaemon(true);
         watchdog.start();

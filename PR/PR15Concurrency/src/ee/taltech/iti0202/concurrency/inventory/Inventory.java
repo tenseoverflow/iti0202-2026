@@ -15,7 +15,7 @@ public class Inventory {
      * @param item the item name
      * @param qty  the quantity to add
      */
-    public void addStock(String item, int qty) {
+    public synchronized void addStock(String item, int qty) {
         stock.put(item, getStock(item) + qty);
     }
 
@@ -27,7 +27,7 @@ public class Inventory {
      * @param qty  the quantity to remove
      * @return {@code true} if the stock was successfully reduced, {@code false} otherwise
      */
-    public boolean tryRemoveStock(String item, int qty) {
+    public synchronized boolean tryRemoveStock(String item, int qty) {
         int current = getStock(item);
         if (current >= qty) {
             stock.put(item, current - qty);
