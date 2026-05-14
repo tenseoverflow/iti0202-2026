@@ -27,9 +27,14 @@ public class OrderHandler implements Runnable {
     @Override
     public void run() {
         try {
-            BufferItem item = buffer.take();
-            if (item.equals(new BufferItem.Stop)) {
-
+            while (true) {
+                BufferItem item = buffer.take();
+                if (item.equals(new BufferItem.Stop())) {
+                    break;
+                } else {
+                    BufferItem.OrderItem item1 = (BufferItem.OrderItem) item;
+                    handledOrders.add(item1.order());
+                }
             }
         } catch (InterruptedException ignored) {
         }
