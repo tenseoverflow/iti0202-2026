@@ -22,5 +22,4 @@ public sealed interface BufferItem permits BufferItem.OrderItem, BufferItem.Stop
      * Poison pill. When a consumer takes one of these, it stops.
      */
     record Stop() implements BufferItem { }
-    
 }

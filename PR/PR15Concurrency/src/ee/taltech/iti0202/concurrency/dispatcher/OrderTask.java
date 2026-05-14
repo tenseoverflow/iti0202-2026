@@ -32,7 +32,7 @@ public class OrderTask implements Callable<Boolean> {
      */
     @Override
     public Boolean call() {
-        for (int i = 0; i < maxRetries; i++) {
+        for (int i = 0; i <= maxRetries; i++) {
             boolean process = processor.process(order);
 
             if (process) {
