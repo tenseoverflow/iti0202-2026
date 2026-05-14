@@ -1,13 +1,16 @@
 package ee.taltech.iti0202.concurrency.dispatcher;
 
 import ee.taltech.iti0202.concurrency.Order;
+
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
 
 public class OrderDispatchService {
 
@@ -36,7 +39,13 @@ public class OrderDispatchService {
      * @return a map of order ID to Future&lt;Boolean&gt;
      */
     public Map<String, Future<Boolean>> submitOrders(List<Order> orders) {
-        throw new UnsupportedOperationException();
+        var tempy = new HashMap<String, Future<Boolean>>();
+
+        for (Order order : orders) {
+            tempy.put(order.orderId(), executorService.submit(new OrderTask(order, processor, MAX_RETRIES)));
+        }
+
+        return tempy;
     }
 
     /**
@@ -46,7 +55,12 @@ public class OrderDispatchService {
      * (or hanging) while worker threads are still draining.
      */
     public void shutdown() {
-        throw new UnsupportedOperationException();
+        executorService.shutdown();
+        try {
+            executorService.awaitTermination(SHUTDOWN_TIMEOUT_SECONDS, TimeUnit.SECONDS);
+        } catch (InterruptedException e) {
+            return;
+        }
     }
 
     // Run this once OrderTask and OrderDispatchService are implemented. Each order
@@ -78,13 +92,14 @@ public class OrderDispatchService {
         for (Future<Boolean> future : futures.values()) {
             try {
                 future.get();
-            } catch (ExecutionException ignored) { }
+            } catch (ExecutionException ignored) {
+            }
         }
         long elapsed = System.currentTimeMillis() - start;
         service.shutdown();
 
-        System.out.println("Processed " + orderCount + " orders of "
-                + processingMillis + "ms each in " + elapsed + "ms");
+        System.out.println(
+                "Processed " + orderCount + " orders of " + processingMillis + "ms each in " + elapsed + "ms");
         System.out.println("Sequential would have taken " + (orderCount * processingMillis) + "ms");
     }
 }

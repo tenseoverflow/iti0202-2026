@@ -1,9 +1,13 @@
 package ee.taltech.iti0202.concurrency.dispatcher;
 
 import ee.taltech.iti0202.concurrency.Order;
+
 import java.util.concurrent.Callable;
 
 public class OrderTask implements Callable<Boolean> {
+    private final Order order;
+    private final OrderProcessor processor;
+    private final int maxRetries;
 
     /**
      * Creates an OrderTask for the given order.
@@ -13,7 +17,9 @@ public class OrderTask implements Callable<Boolean> {
      * @param maxRetries the maximum number of retry attempts after the first failure
      */
     public OrderTask(Order order, OrderProcessor processor, int maxRetries) {
-        throw new UnsupportedOperationException();
+        this.order = order;
+        this.processor = processor;
+        this.maxRetries = maxRetries;
     }
 
     /**
@@ -26,6 +32,13 @@ public class OrderTask implements Callable<Boolean> {
      */
     @Override
     public Boolean call() {
-        throw new UnsupportedOperationException();
+        for (int i = 0; i < maxRetries; i++) {
+            boolean process = processor.process(order);
+
+            if (process) {
+                return true;
+            }
+        }
+        return false;
     }
 }
