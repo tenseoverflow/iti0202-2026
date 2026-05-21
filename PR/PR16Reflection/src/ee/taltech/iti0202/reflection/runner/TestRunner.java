@@ -186,9 +186,9 @@ public class TestRunner {
      */
     private Method findLifecycleMethod(Class<?> testClass, Class<? extends Annotation> annotationClass) {
         try {
-            Method method = testClass.getDeclaredMethod(annotationClass.getName());
-            method.setAccessible(true);
             if (testClass.isAnnotationPresent(annotationClass)) {
+                Method method = testClass.getDeclaredMethod(annotationClass.getName());
+                method.setAccessible(true);
                 return method;
             }
         } catch (NoSuchMethodException _) {
