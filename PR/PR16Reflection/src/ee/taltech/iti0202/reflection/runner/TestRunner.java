@@ -13,6 +13,7 @@ import java.lang.annotation.Annotation;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -206,10 +207,14 @@ public class TestRunner {
      * @return a map from provider name to provider method
      */
     private Map<String, Method> findDataProviders(Class<?> testClass) {
-        if (testClass.isAnnotationPresent(DataProvider.class)) {
-            return null;
+        var temp = new HashMap<String, Method>();
+        for (Method method : testClass.getDeclaredMethods()) {
+            method.setAccessible(true);
+            if (method.isAnnotationPresent(DataProvider.class)) {
+                temp.put(method.getAnnotation(DataProvider.class).value(), method);
+            }
         }
-        return null;
+        return temp;
     }
 
     /**
@@ -222,7 +227,14 @@ public class TestRunner {
      * @return the discovered test methods
      */
     private List<Method> findTestMethods(Class<?> testClass) {
-        throw new UnsupportedOperationException("TODO");
+        var temp = new ArrayList<Method>();
+        for (Method method : testClass.getDeclaredMethods()) {
+            method.setAccessible(true);
+            if (method.isAnnotationPresent(MyTest.class)) {
+                temp.add(method);
+            }
+        }
+        return temp;
     }
 
     /**
@@ -235,7 +247,11 @@ public class TestRunner {
      * @return a map from method name to method
      */
     private Map<String, Method> indexTests(List<Method> testMethods) {
-        throw new UnsupportedOperationException("TODO");
+        var temp = new HashMap<String, Method>();
+        for (var method : testMethods) {
+            temp.put(method.getName(), method);
+        }
+        return temp;
     }
 
     /**
