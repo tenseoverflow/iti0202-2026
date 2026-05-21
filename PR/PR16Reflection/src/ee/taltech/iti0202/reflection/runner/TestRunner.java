@@ -162,8 +162,10 @@ public class TestRunner {
             Constructor<?> temp = testClass.getDeclaredConstructor();
 
             return temp.newInstance();
-        } catch (NoSuchMethodException | IllegalAccessException | InstantiationException |
-                 InvocationTargetException e) {
+            // @formatter:off
+        } catch (NoSuchMethodException | IllegalAccessException | InstantiationException
+                 | InvocationTargetException e) {
+            // @formatter:on
             throw new RuntimeException(e);
         }
     }
@@ -181,7 +183,16 @@ public class TestRunner {
      * @return the matching lifecycle method or {@code null}
      */
     private Method findLifecycleMethod(Class<?> testClass, Class<? extends Annotation> annotationClass) {
-        throw new UnsupportedOperationException("TODO");
+        try {
+            if (testClass.isAnnotationPresent(annotationClass)) {
+                return testClass.getDeclaredMethod(annotationClass.getName());
+            } else {
+                return null;
+            }
+        } catch (NoSuchMethodException e) {
+            throw new RuntimeException(e);
+        }
+
     }
 
     /**
