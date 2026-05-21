@@ -273,6 +273,7 @@ public class TestRunner {
      * @return the ordered test methods
      */
     private List<Method> orderTestsByDependencies(List<Method> testMethods, Map<String, Method> indexedTests) {
+        return null;
         var tempy = new ArrayList<Method>();
 
         for (Method method : testMethods) {
