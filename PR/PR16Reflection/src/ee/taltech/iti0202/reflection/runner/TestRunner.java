@@ -186,9 +186,9 @@ public class TestRunner {
      */
     private Method findLifecycleMethod(Class<?> testClass, Class<? extends Annotation> annotationClass) {
         try {
+            Method method = testClass.getDeclaredMethod(annotationClass.getName());
+            method.setAccessible(true);
             if (testClass.isAnnotationPresent(annotationClass)) {
-                Method method = testClass.getDeclaredMethod(annotationClass.getName());
-                method.setAccessible(true);
                 return method;
             }
         } catch (NoSuchMethodException _) {
@@ -273,7 +273,11 @@ public class TestRunner {
      * @return the ordered test methods
      */
     private List<Method> orderTestsByDependencies(List<Method> testMethods, Map<String, Method> indexedTests) {
-        throw new UnsupportedOperationException("TODO");
+        var tempy = new ArrayList<Method>();
+
+        for (Method method : testMethods) {
+            tempy.add(method);
+        }
     }
 
     /**
