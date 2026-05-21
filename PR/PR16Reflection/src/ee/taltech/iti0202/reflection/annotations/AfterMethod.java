@@ -12,6 +12,6 @@ import java.lang.annotation.Target;
  * This annotation is read through reflection during test execution.
  * In this exercise it must therefore target methods and remain available at runtime.
  */
-@Target({ElementType.PARAMETER})
+@Target({ElementType.METHOD})
 @Retention(RetentionPolicy.RUNTIME)
 public @interface AfterMethod { }
