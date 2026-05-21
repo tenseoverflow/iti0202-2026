@@ -1,5 +1,10 @@
 package ee.taltech.iti0202.reflection.annotations;
 
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
+
 /**
  * Marks a test method that should appear in the report but should not run.
  * <p>
@@ -9,7 +14,8 @@ package ee.taltech.iti0202.reflection.annotations;
  * This annotation is read through reflection during test execution.
  * In this exercise it must therefore target methods and remain available at runtime.
  */
-// TODO: add the correct @Target and @Retention.
+@Target({ElementType.METHOD})
+@Retention(RetentionPolicy.RUNTIME)
 public @interface Disabled {
     /**
      * Returns the reason why the test is disabled.

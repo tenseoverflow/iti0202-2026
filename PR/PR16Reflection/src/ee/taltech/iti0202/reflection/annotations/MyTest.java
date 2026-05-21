@@ -2,13 +2,19 @@ package ee.taltech.iti0202.reflection.annotations;
 
 import ee.taltech.iti0202.reflection.internal.NoException;
 
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
+
 /**
  * Marks a method as a test method.
  * <p>
  * This annotation is read through reflection during test execution.
  * In this exercise it must therefore target methods and remain available at runtime.
  */
-// TODO: add the correct @Target and @Retention.
+@Retention(RetentionPolicy.RUNTIME)
+@Target({ElementType.METHOD})
 public @interface MyTest {
     /**
      * Returns the groups this test belongs to.

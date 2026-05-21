@@ -1,5 +1,10 @@
 package ee.taltech.iti0202.reflection.annotations;
 
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
+
 /**
  * Marks a method that provides rows of arguments for a parameterized test.
  * <p>
@@ -9,7 +14,8 @@ package ee.taltech.iti0202.reflection.annotations;
  * This annotation is read through reflection during test execution.
  * In this exercise it must therefore target methods and remain available at runtime.
  */
-// TODO: add the correct @Target and @Retention.
+@Retention(RetentionPolicy.RUNTIME)
+@Target({ElementType.METHOD})
 public @interface DataProvider {
     /**
      * Returns the name that tests use to reference this provider.

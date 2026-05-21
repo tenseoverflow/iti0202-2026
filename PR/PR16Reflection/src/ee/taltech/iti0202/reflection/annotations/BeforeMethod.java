@@ -1,5 +1,10 @@
 package ee.taltech.iti0202.reflection.annotations;
 
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
+
 /**
  * Marks a method that must run before every test invocation.
  * <p>
@@ -7,6 +12,6 @@ package ee.taltech.iti0202.reflection.annotations;
  * This annotation is read through reflection during test execution.
  * In this exercise it must therefore target methods and remain available at runtime.
  */
-// TODO: add the correct @Target and @Retention.
-public @interface BeforeMethod {
-}
+@Retention(RetentionPolicy.RUNTIME)
+@Target({ElementType.METHOD})
+public @interface BeforeMethod { }
