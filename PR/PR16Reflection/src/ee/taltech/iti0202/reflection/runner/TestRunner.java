@@ -2,6 +2,7 @@ package ee.taltech.iti0202.reflection.runner;
 
 import ee.taltech.iti0202.reflection.annotations.AfterMethod;
 import ee.taltech.iti0202.reflection.annotations.BeforeMethod;
+import ee.taltech.iti0202.reflection.annotations.DataProvider;
 import ee.taltech.iti0202.reflection.annotations.Disabled;
 import ee.taltech.iti0202.reflection.annotations.MyTest;
 import ee.taltech.iti0202.reflection.report.TestReport;
@@ -185,7 +186,9 @@ public class TestRunner {
     private Method findLifecycleMethod(Class<?> testClass, Class<? extends Annotation> annotationClass) {
         try {
             if (testClass.isAnnotationPresent(annotationClass)) {
-                return testClass.getDeclaredMethod(annotationClass.getName());
+                Method method = testClass.getDeclaredMethod(annotationClass.getName());
+                method.setAccessible(true);
+                return method;
             }
         } catch (NoSuchMethodException _) {
         }
@@ -203,7 +206,10 @@ public class TestRunner {
      * @return a map from provider name to provider method
      */
     private Map<String, Method> findDataProviders(Class<?> testClass) {
-        throw new UnsupportedOperationException("TODO");
+        if (testClass.isAnnotationPresent(DataProvider.class)) {
+            return null;
+        }
+        return null;
     }
 
     /**
