@@ -9,6 +9,7 @@ import ee.taltech.iti0202.reflection.report.TestResult;
 import ee.taltech.iti0202.reflection.report.TestStatus;
 
 import java.lang.annotation.Annotation;
+import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.Collection;
@@ -97,16 +98,16 @@ public class TestRunner {
 
             Disabled disabled = testMethod.getAnnotation(Disabled.class);
             if (disabled != null) {
-                report.add(new TestResult(testClass.getSimpleName(), testMethod.getName(),
-                        TestStatus.DISABLED, disabled.value()));
+                report.add(new TestResult(testClass.getSimpleName(), testMethod.getName(), TestStatus.DISABLED,
+                        disabled.value()));
                 methodStatuses.put(testMethod.getName(), TestStatus.DISABLED);
                 continue;
             }
 
             String failedDependency = findFailedDependency(testMethod, methodStatuses);
             if (failedDependency != null) {
-                report.add(new TestResult(testClass.getSimpleName(), testMethod.getName(),
-                        TestStatus.SKIPPED, "Dependency did not pass: " + failedDependency));
+                report.add(new TestResult(testClass.getSimpleName(), testMethod.getName(), TestStatus.SKIPPED,
+                        "Dependency did not pass: " + failedDependency));
                 methodStatuses.put(testMethod.getName(), TestStatus.SKIPPED);
                 continue;
             }
@@ -116,14 +117,9 @@ public class TestRunner {
             TestStatus overallStatus = TestStatus.PASSED;
 
             for (int index = 0; index < argumentRows.size(); index++) {
-                TestResult result = runSingleInvocation(
-                        testClass.getSimpleName(),
-                        testInstance,
-                        beforeMethod,
-                        afterMethod,
-                        testMethod,
-                        argumentRows.get(index),
-                        useInvocationIndex ? index : -1);
+                TestResult result =
+                        runSingleInvocation(testClass.getSimpleName(), testInstance, beforeMethod, afterMethod,
+                                testMethod, argumentRows.get(index), useInvocationIndex ? index : -1);
                 report.add(result);
 
                 if (result.status() == TestStatus.FAILED) {
@@ -145,7 +141,11 @@ public class TestRunner {
      * @return the loaded class
      */
     private Class<?> loadTestClass(String testClassName) {
-        throw new UnsupportedOperationException("TODO");
+        try {
+            return Class.forName(testClassName);
+        } catch (ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     /**
@@ -158,7 +158,14 @@ public class TestRunner {
      * @return a new instance of that class
      */
     private Object createTestInstance(Class<?> testClass) {
-        throw new UnsupportedOperationException("TODO");
+        try {
+            Constructor<?> temp = testClass.getDeclaredConstructor();
+
+            return temp.newInstance();
+        } catch (NoSuchMethodException | IllegalAccessException | InstantiationException |
+                 InvocationTargetException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     /**
@@ -276,9 +283,9 @@ public class TestRunner {
      * Behavior:
      * - if the test does not use a data provider, return a list containing only a zero-length Object array.
      * - if the test uses a data provider, invoke the provider on the current test instance and
-     *   cast the result to {@code (Object[][])}.
+     * cast the result to {@code (Object[][])}.
      * - return the list of entries in {@code Object[][]}, preserving the provider's row order,
-     *   {@code Arrays.asList(entries)} can help here
+     * {@code Arrays.asList(entries)} can help here
      * <p>
      * You may assume that the provider exists and returns a correctly shaped {@code Object[][]}.
      * If reflection throws an exception, wrap it in a runtime exception.
@@ -288,8 +295,7 @@ public class TestRunner {
      * @param testMethod    the test method whose arguments are needed
      * @return a list of argument rows
      */
-    private List<Object[]> getInvocationArguments(Map<String, Method> dataProviders,
-                                                  Object testInstance,
+    private List<Object[]> getInvocationArguments(Map<String, Method> dataProviders, Object testInstance,
                                                   Method testMethod) {
         throw new UnsupportedOperationException("TODO");
     }
@@ -314,11 +320,11 @@ public class TestRunner {
      * - before-method failures should start with {@code @BeforeMethod:}
      * - after-method failures should start with {@code @AfterMethod:}
      * - to get the proper failure message for these, use {@code describeThrowable(extractCause(exception))}
-     *   helper method
+     * helper method
      * - to get the intended test method name including invocation counts, use the {@code buildMethodName()}
-     *   helper method
+     * helper method
      * - if the main test body throws an InvocationTargetException, extract the internal exception
-     *   using {@code .getCause()}
+     * using {@code .getCause()}
      *
      * @param className       the simple class name used in the report
      * @param testInstance    the object on which methods are invoked
@@ -329,12 +335,8 @@ public class TestRunner {
      * @param invocationIndex the zero-based invocation index, or {@code -1} for a non-parameterized test
      * @return the result of this invocation
      */
-    private TestResult runSingleInvocation(String className,
-                                           Object testInstance,
-                                           Method beforeMethod,
-                                           Method afterMethod,
-                                           Method testMethod,
-                                           Object[] arguments,
+    private TestResult runSingleInvocation(String className, Object testInstance, Method beforeMethod,
+                                           Method afterMethod, Method testMethod, Object[] arguments,
                                            int invocationIndex) {
         throw new UnsupportedOperationException("TODO");
     }
@@ -351,9 +353,9 @@ public class TestRunner {
      * - for a passing test, the message should be null
      * - for an unexpected throwable, use the {@code describeThrowable()} method on the throwable
      * - for a missing expected exception, mention {@code Expected exception ...}
-     *   where ... is the expected exception's simple name
+     * where ... is the expected exception's simple name
      * - for a wrong exception type, mention {@code Expected ... but got ...}
-     *   where ... are the exceptions' classes' simple names
+     * where ... are the exceptions' classes' simple names
      * <p>
      * Compare exception types with assignability so subclasses satisfy the expected type.
      *
@@ -363,10 +365,8 @@ public class TestRunner {
      * @param thrown            the actual thrown exception, or {@code null}
      * @return the resulting {@code PASSED} or {@code FAILED} result
      */
-    private TestResult evaluateExpectedException(String className,
-                                                 String methodName,
-                                                 Class<? extends Throwable> expectedException,
-                                                 Throwable thrown) {
+    private TestResult evaluateExpectedException(String className, String methodName,
+                                                 Class<? extends Throwable> expectedException, Throwable thrown) {
         throw new UnsupportedOperationException("TODO");
     }
 
