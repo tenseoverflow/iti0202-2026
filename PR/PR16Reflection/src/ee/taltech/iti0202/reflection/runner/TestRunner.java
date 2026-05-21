@@ -15,6 +15,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -232,7 +233,7 @@ public class TestRunner {
                 temp.add(method);
             }
         }
-        return temp;
+        return temp.stream().sorted(Comparator.comparing(Method::getName)).toList();
     }
 
     /**
