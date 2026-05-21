@@ -186,13 +186,10 @@ public class TestRunner {
         try {
             if (testClass.isAnnotationPresent(annotationClass)) {
                 return testClass.getDeclaredMethod(annotationClass.getName());
-            } else {
-                return null;
             }
-        } catch (NoSuchMethodException e) {
-            throw new RuntimeException(e);
+        } catch (NoSuchMethodException _) {
         }
-
+        return null;
     }
 
     /**
