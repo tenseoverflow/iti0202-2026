@@ -431,9 +431,10 @@ public class TestRunner {
 
         if (beforeMethod != null) {
             try {
-                var beforeObject = beforeMethod.invoke(testInstance);
+                beforeMethod.invoke(testInstance);
             } catch (IllegalAccessException | InvocationTargetException e) {
-                return new TestResult(className, methodName, TestStatus.FAILED, "@BeforeMethod: ");
+                return new TestResult(className, methodName, TestStatus.FAILED,
+                        "@BeforeMethod: " + describeThrowable(extractCause(e)));
             }
         }
 
@@ -449,9 +450,10 @@ public class TestRunner {
 
         if (afterMethod != null) {
             try {
-                var afterObject = afterMethod.invoke(testInstance);
+                afterMethod.invoke(testInstance);
             } catch (IllegalAccessException | InvocationTargetException e) {
-                return new TestResult(className, methodName, TestStatus.FAILED, "@AfterMethod: ");
+                return new TestResult(className, methodName, TestStatus.FAILED,
+                        "@AfterMethod: " + describeThrowable(extractCause(e)));
             }
         }
 
