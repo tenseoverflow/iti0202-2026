@@ -272,7 +272,31 @@ public class TestRunner {
      * @return the ordered test methods
      */
     private List<Method> orderTestsByDependencies(List<Method> testMethods, Map<String, Method> indexedTests) {
-        return null;
+        List<Method> temp = new ArrayList<>();
+        Set<String> already = new HashSet<>();
+
+        for (Method method : testMethods) {
+            visit(method, temp, already, indexedTests);
+        }
+
+        return temp;
+    }
+
+    private void visit(Method method, List<Method> finaly, Set<String> already, Map<String, Method> indexedTests) {
+        if (already.contains(method.getName())) {
+            return;
+        }
+
+        var dependencies = method.getAnnotation(MyTest.class).dependsOnMethods();
+
+        for (var dependency : dependencies) {
+            var dependencyMethod = indexedTests.get(dependency);
+
+            visit(dependencyMethod, finaly, already, indexedTests);
+        }
+
+        already.add(method.getName());
+        finaly.add(method);
     }
 
     /**
@@ -288,7 +312,7 @@ public class TestRunner {
      * @return {@code true} when the test should run
      */
     private boolean shouldRunInGroups(Method testMethod, Set<String> groupsToRun) {
-        throw new UnsupportedOperationException("TODO");
+        return false;
     }
 
     /**
