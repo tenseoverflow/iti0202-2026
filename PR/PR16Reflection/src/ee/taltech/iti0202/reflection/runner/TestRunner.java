@@ -440,7 +440,7 @@ public class TestRunner {
         try {
             var testInstanceObject = testMethod.invoke(testInstance, arguments);
         } catch (IllegalAccessException | InvocationTargetException e) {
-            return evaluateExpectedException(className, methodName, e.getCause().getClass(), e.getCause());
+            return evaluateExpectedException(className, methodName, NoException.class, e.getCause());
         }
 
         TestResult testResult = evaluateExpectedException(className, methodName, NoException.class, null);
