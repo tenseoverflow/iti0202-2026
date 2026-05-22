@@ -341,8 +341,10 @@ public class TestRunner {
         var annotation = testMethod.getAnnotation(MyTest.class);
 
         for (var anno : annotation.dependsOnMethods()) {
-            if (!methodStatuses.get(anno).equals(TestStatus.PASSED)) {
-                return anno;
+            if (methodStatuses.containsKey(anno)) {
+                if (methodStatuses.get(anno) != TestStatus.PASSED) {
+                    return anno;
+                }
             }
         }
         return null;
