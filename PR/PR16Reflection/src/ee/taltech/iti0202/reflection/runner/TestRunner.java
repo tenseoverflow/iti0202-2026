@@ -14,9 +14,7 @@ import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collection;
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -342,7 +340,7 @@ public class TestRunner {
     private String findFailedDependency(Method testMethod, Map<String, TestStatus> methodStatuses) {
         var annotation = testMethod.getAnnotation(MyTest.class);
 
-        for (var anno : annotation.groups()) {
+        for (var anno : annotation.dependsOnMethods()) {
             if (!methodStatuses.get(anno).equals(TestStatus.PASSED)) {
                 return anno;
             }
