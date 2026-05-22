@@ -14,6 +14,7 @@ import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -351,7 +352,7 @@ public class TestRunner {
     /**
      * Resolves the argument rows for one test method.
      * <p>
-     * Behavior:
+     * Behaviour:
      * - if the test does not use a data provider, return a list containing only a zero-length Object array.
      * - if the test uses a data provider, invoke the provider on the current test instance and
      * cast the result to {@code (Object[][])}.
@@ -368,13 +369,23 @@ public class TestRunner {
      */
     private List<Object[]> getInvocationArguments(Map<String, Method> dataProviders, Object testInstance,
                                                   Method testMethod) {
-        if (dataProviders == null || dataProviders.isEmpty()) {
+        var dataProvider = testMethod.getAnnotation(MyTest.class).dataProvider();
+
+        if (dataProviders == null || dataProviders.isEmpty() || dataProvider == null || dataProvider.isBlank()) {
             List<Object[]> theArray = new ArrayList<>();
             theArray.add(new Object[0]);
             return theArray;
         }
 
-        return null;
+        var dataProviderMethod = dataProviders.get(dataProvider);
+
+        try {
+            var objecti = (Object[][]) dataProviderMethod.invoke(testInstance);
+
+            return new ArrayList<>(Arrays.asList(objecti));
+        } catch (IllegalAccessException | InvocationTargetException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     /**
