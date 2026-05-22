@@ -5,6 +5,7 @@ import ee.taltech.iti0202.reflection.annotations.BeforeMethod;
 import ee.taltech.iti0202.reflection.annotations.DataProvider;
 import ee.taltech.iti0202.reflection.annotations.Disabled;
 import ee.taltech.iti0202.reflection.annotations.MyTest;
+import ee.taltech.iti0202.reflection.internal.NoException;
 import ee.taltech.iti0202.reflection.report.TestReport;
 import ee.taltech.iti0202.reflection.report.TestResult;
 import ee.taltech.iti0202.reflection.report.TestStatus;
@@ -420,13 +421,39 @@ public class TestRunner {
      * @param afterMethod     the lifecycle method to run after the test, or {@code null}
      * @param testMethod      the actual test method to invoke
      * @param arguments       the arguments for this invocation
-     * @param invocationIndex the zero-based invocation index, or {@code -1} for a non-parameterized test
+     * @param invocationIndex the zero-based invocation index, or {@code -1} for a non-parameterised test
      * @return the result of this invocation
      */
     private TestResult runSingleInvocation(String className, Object testInstance, Method beforeMethod,
                                            Method afterMethod, Method testMethod, Object[] arguments,
                                            int invocationIndex) {
-        throw new UnsupportedOperationException("TODO");
+        String methodName = buildMethodName(testMethod.getName(), invocationIndex);
+
+        if (beforeMethod != null) {
+            try {
+                var beforeObject = beforeMethod.invoke(testInstance);
+            } catch (IllegalAccessException | InvocationTargetException e) {
+                return new TestResult(className, methodName, TestStatus.FAILED, "@BeforeMethod: ");
+            }
+        }
+
+        try {
+            var testInstanceObject = testMethod.invoke(testInstance, arguments);
+        } catch (IllegalAccessException | InvocationTargetException e) {
+            return evaluateExpectedException(className, methodName, e.getClass(), e.getCause());
+        }
+
+        TestResult testResult = evaluateExpectedException(className, methodName, NoException.class, null);
+
+        if (afterMethod != null) {
+            try {
+                var afterObject = afterMethod.invoke(testInstance);
+            } catch (IllegalAccessException | InvocationTargetException e) {
+                return new TestResult(className, methodName, TestStatus.FAILED, "@AfterMethod: ");
+            }
+        }
+
+        return testResult;
     }
 
     /**
