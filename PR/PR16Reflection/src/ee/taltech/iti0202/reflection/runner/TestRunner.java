@@ -14,7 +14,9 @@ import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -368,7 +370,13 @@ public class TestRunner {
      */
     private List<Object[]> getInvocationArguments(Map<String, Method> dataProviders, Object testInstance,
                                                   Method testMethod) {
-        throw new UnsupportedOperationException("TODO");
+        if (dataProviders == null || dataProviders.isEmpty()) {
+            List<Object[]> theArray = new ArrayList<>();
+            theArray.add(new Object[0]);
+            return theArray;
+        }
+
+        return null;
     }
 
     /**
