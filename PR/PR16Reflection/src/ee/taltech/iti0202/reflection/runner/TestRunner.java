@@ -316,8 +316,10 @@ public class TestRunner {
             return true;
         }
 
-        for (var testy : testMethod.getDeclaredAnnotations()) {
-            if (groupsToRun.contains(testy.toString())) {
+        var annotation = testMethod.getAnnotation(MyTest.class);
+
+        for (var testy : annotation.groups()) {
+            if (groupsToRun.contains(testy)) {
                 return true;
             }
         }
@@ -336,7 +338,7 @@ public class TestRunner {
      * @return the first failing dependency name or {@code null}
      */
     private String findFailedDependency(Method testMethod, Map<String, TestStatus> methodStatuses) {
-        throw new UnsupportedOperationException("TODO");
+        return "";
     }
 
     /**
