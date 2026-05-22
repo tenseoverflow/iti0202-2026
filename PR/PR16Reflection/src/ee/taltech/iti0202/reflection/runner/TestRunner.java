@@ -338,7 +338,14 @@ public class TestRunner {
      * @return the first failing dependency name or {@code null}
      */
     private String findFailedDependency(Method testMethod, Map<String, TestStatus> methodStatuses) {
-        return "";
+        var annotation = testMethod.getAnnotation(MyTest.class);
+
+        for (var anno : annotation.groups()) {
+            if (methodStatuses.get(anno).equals(TestStatus.FAILED)) {
+                return anno;
+            }
+        }
+        return null;
     }
 
     /**
