@@ -312,6 +312,15 @@ public class TestRunner {
      * @return {@code true} when the test should run
      */
     private boolean shouldRunInGroups(Method testMethod, Set<String> groupsToRun) {
+        if (groupsToRun == null || groupsToRun.isEmpty()) {
+            return true;
+        }
+
+        for (var testy : testMethod.getDeclaredAnnotations()) {
+            if (groupsToRun.contains(testy.toString())) {
+                return true;
+            }
+        }
         return false;
     }
 
