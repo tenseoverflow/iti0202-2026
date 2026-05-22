@@ -341,7 +341,7 @@ public class TestRunner {
         var annotation = testMethod.getAnnotation(MyTest.class);
 
         for (var anno : annotation.groups()) {
-            if (methodStatuses.get(anno).equals(TestStatus.FAILED)) {
+            if (!methodStatuses.get(anno).equals(TestStatus.PASSED)) {
                 return anno;
             }
         }
