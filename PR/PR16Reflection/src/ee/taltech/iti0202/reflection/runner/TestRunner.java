@@ -437,13 +437,15 @@ public class TestRunner {
             }
         }
 
+        var annotation = testMethod.getAnnotation(MyTest.class).expected();
+
         try {
             var testInstanceObject = testMethod.invoke(testInstance, arguments);
         } catch (IllegalAccessException | InvocationTargetException e) {
-            return evaluateExpectedException(className, methodName, NoException.class, e.getCause());
+            return evaluateExpectedException(className, methodName, annotation, e.getCause());
         }
 
-        TestResult testResult = evaluateExpectedException(className, methodName, NoException.class, null);
+        TestResult testResult = evaluateExpectedException(className, methodName, annotation, null);
 
         if (afterMethod != null) {
             try {
