@@ -440,7 +440,7 @@ public class TestRunner {
         try {
             var testInstanceObject = testMethod.invoke(testInstance, arguments);
         } catch (IllegalAccessException | InvocationTargetException e) {
-            return evaluateExpectedException(className, methodName, e.getClass(), e.getCause());
+            return evaluateExpectedException(className, methodName, e.getCause().getClass(), e.getCause());
         }
 
         TestResult testResult = evaluateExpectedException(className, methodName, NoException.class, null);
@@ -482,7 +482,26 @@ public class TestRunner {
      */
     private TestResult evaluateExpectedException(String className, String methodName,
                                                  Class<? extends Throwable> expectedException, Throwable thrown) {
-        throw new UnsupportedOperationException("TODO");
+
+        if (expectedException == NoException.class) {
+            if (thrown == null) {
+                return new TestResult(className, methodName, TestStatus.PASSED, null);
+            } else {
+                return new TestResult(className, methodName, TestStatus.FAILED, describeThrowable(thrown));
+            }
+        } else {
+            if (thrown == null) {
+                return new TestResult(className, methodName, TestStatus.FAILED,
+                        "Expected exception " + expectedException.getSimpleName());
+            } else if (thrown.getClass() == expectedException || expectedException.isAssignableFrom(
+                    thrown.getClass())) {
+                return new TestResult(className, methodName, TestStatus.PASSED, null);
+            } else {
+                return new TestResult(className, methodName, TestStatus.FAILED,
+                        "Expected " + expectedException.getSimpleName() + " but got " + thrown.getClass()
+                                .getSimpleName());
+            }
+        }
     }
 
     /**
