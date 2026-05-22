@@ -441,9 +441,10 @@ public class TestRunner {
         var annotation = testMethod.getAnnotation(MyTest.class).expected();
 
         try {
-            var testInstanceObject = testMethod.invoke(testInstance, arguments);
+            testMethod.invoke(testInstance, arguments);
+            var testResult = evaluateExpectedException(className, methodName, annotation, null);
         } catch (IllegalAccessException | InvocationTargetException e) {
-            return evaluateExpectedException(className, methodName, annotation, e.getCause());
+            var testResult = evaluateExpectedException(className, methodName, annotation, e.getCause());
         }
 
         TestResult testResult = evaluateExpectedException(className, methodName, annotation, null);
@@ -452,8 +453,10 @@ public class TestRunner {
             try {
                 afterMethod.invoke(testInstance);
             } catch (IllegalAccessException | InvocationTargetException e) {
-                return new TestResult(className, methodName, TestStatus.FAILED,
-                        "@AfterMethod: " + describeThrowable(extractCause(e)));
+                if (testResult.status() == TestStatus.PASSED) {
+                    return new TestResult(className, methodName, TestStatus.FAILED,
+                            "@AfterMethod: " + describeThrowable(extractCause(e)));
+                }
             }
         }
 
